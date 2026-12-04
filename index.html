@@ -277,7 +277,7 @@ layout: null
         hoverX = hoverY = 0;
       });
       canvas.addEventListener('pointermove', event => {
-        if (drag?.id === event.pointerId) {
+        if (drag && drag.id === event.pointerId) {
           baseX += (event.clientX - drag.x) * .009;
           baseY = clampTilt(baseY + (event.clientY - drag.y) * .008);
           drag.x = event.clientX;
