@@ -5,304 +5,123 @@ layout: null
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Mohammad Kherad, independent 3D character artist and CGI animator. Selected work for games, real-time apps and brands.">
-  <title>Mohammad Kherad — 3D Character Artist & CGI</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Mohammad Kherad. Independent 3D character artist working across games, real-time apps, and cinematic CGI.">
+  <title>Mohammad Kherad | 3D Character Artist</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Space+Mono&amp;display=swap">
+  <link rel="preload" href="{{ '/assets/character-hero.jpg' | relative_url }}" as="image">
   <style>
-    :root { color-scheme: light; --paper: #f2f0e9; --ink: #181918; --muted: #56564f; --line: #c9c6ba; --accent: #ab351d; --mono: 'Space Mono', monospace; }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Space Grotesk', system-ui, sans-serif; }
-    a { color: inherit; }
-    :focus-visible { outline: 2px solid #c44928; outline-offset: 5px; }
-    .wrap { width: min(100% - 90px, 1440px); margin-inline: auto; }
-    .skip { position: fixed; z-index: 10; top: 8px; left: 8px; padding: 12px; background: white; transform: translateY(-150%); }
-    .skip:focus { transform: none; }
-    .top { display: flex; justify-content: space-between; align-items: center; min-height: 82px; gap: 24px; border-bottom: 1px solid var(--line); }
-    .brand { display: inline-flex; align-items: center; gap: 13px; font-weight: 700; text-decoration: none; white-space: nowrap; letter-spacing: -.04em; }
-    .mark { display: grid; place-items: center; width: 32px; height: 32px; background: var(--ink); color: var(--paper); border-radius: 50%; font: 700 11px var(--mono); letter-spacing: -.12em; }
-    nav { display: flex; gap: clamp(15px, 3.4vw, 48px); }
-    nav a { text-decoration: none; font-size: .94rem; font-weight: 600; }
-    nav a:hover, .work-link:hover { color: var(--accent); }
-    .hero { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: clamp(20px, 3.7vw, 60px); padding-block: clamp(24px, 4vw, 58px) clamp(32px, 5vw, 74px); }
-    .intro { padding-block: clamp(28px, 7.4vw, 110px) 24px; align-self: center; }
-    .eyebrow { margin: 0 0 24px; color: var(--accent); font: 700 .75rem var(--mono); text-transform: uppercase; letter-spacing: .065em; }
-    h1, h2, h3, p { overflow-wrap: break-word; }
-    h1 { margin: 0; font-size: clamp(3.2rem, 7.6vw, 8.6rem); letter-spacing: -.106em; line-height: .87; font-weight: 700; }
-    h1 span { display: block; color: var(--accent); }
-    .lede { max-width: 36ch; margin: 28px 0 26px; color: var(--muted); font-size: clamp(1rem, 1.5vw, 1.24rem); line-height: 1.5; }
-    .work-link { display: inline-block; padding-block: 4px; text-decoration-thickness: 1px; text-underline-offset: 7px; font-weight: 700; }
-    .stage { min-width: 0; margin: 0; position: relative; aspect-ratio: 1.13; overflow: hidden; isolation: isolate; color: #eee9d9; background: radial-gradient(ellipse at 48% 52%, #3a2b21 0%, #21211f 54%, #171917 100%); }
-    .stage::before { content: ''; position: absolute; inset: 14px; z-index: 1; pointer-events: none; border: 1px solid #f2ede929; background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), #e8dfd50d calc(25% - 1px) 25%); }
-    .stage::after { content: ''; position: absolute; pointer-events: none; inset: 0; opacity: .22; background: repeating-linear-gradient(0deg, transparent 0 3px, #0002 4px); }
-    .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
-    .stage.ready canvas { cursor: grab; }
-    .stage.ready canvas:active { cursor: grabbing; }
-    .stage-meta, .stage-foot { position: absolute; z-index: 2; left: 28px; right: 28px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font: .68rem var(--mono); letter-spacing: .065em; text-transform: uppercase; pointer-events: none; }
-    .stage-meta { top: 26px; }
-    .stage-foot { bottom: 24px; }
-    .stage-meta span:last-child { color: #ff9c72; }
-    .stage-controls { display: none; }
-    .stage.ready .stage-controls { display: flex; gap: 5px; pointer-events: auto; }
-    .stage button { min-width: 34px; min-height: 32px; padding: 4px 7px; border: 1px solid #e8dfd565; background: #242522; color: #fff5e2; font: inherit; cursor: pointer; }
-    .stage button:hover { background: #613526; }
-    .stage button:focus-visible { outline-color: #ffb28b; outline-offset: 2px; }
-    .stage-hint { display: none; }
-    .stage.ready .stage-hint { display: inline; }
-    .still { position: absolute; inset: 19% 21%; display: grid; place-items: center; }
-    .still::before, .still::after { content: ''; grid-area: 1/1; width: 76%; aspect-ratio: 1.3; border: clamp(16px, 3vw, 44px) solid #c36b48; border-radius: 54% 43% 48% 44%; box-shadow: inset 4px 8px 9px #fff4, 10px 12px 24px #0e0908; transform: rotate(-36deg); }
-    .still::after { border-color: #7f422d; transform: rotate(42deg); }
-    .stage.ready .still { display: none; }
-    .work { border-top: 1px solid var(--line); padding-block: clamp(35px, 5vw, 70px) clamp(60px, 8vw, 108px); }
-    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 14px; margin-bottom: 25px; }
-    h2 { margin: 0; font-size: clamp(2.4rem, 5vw, 5.7rem); line-height: .96; letter-spacing: -.09em; }
-    .section-head .eyebrow { margin: 0 0 3px; }
-    .projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 2vw, 24px); }
-    .project { display: flex; flex-direction: column; min-width: 0; text-decoration: none; border: 1px solid var(--line); transition: background .2s, border-color .2s; }
-    .project:hover { background: #e9e4d9; border-color: #938a79; }
-    .project-cover { width: 100%; aspect-ratio: 1.65; object-fit: cover; display: block; }
-    .project-text { display: flex; flex: 1; flex-direction: column; padding: clamp(16px, 2.3vw, 31px); }
-    .project .eyebrow { margin-bottom: 13px; }
-    .project h3 { margin: 0 0 10px; font-size: clamp(1.42rem, 2.7vw, 2.8rem); line-height: 1; letter-spacing: -.075em; }
-    .project p:not(.eyebrow) { margin: 0 0 22px; color: var(--muted); line-height: 1.5; }
-    .project-cta { margin-top: auto; font-size: .88rem; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
-    .about { padding-block: clamp(48px, 8vw, 100px); border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-    .about .eyebrow { margin-bottom: 12px; }
-    .about .lede { margin: 0; align-self: end; }
-    .contact { background: var(--ink); color: var(--paper); }
-    .contact-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 42px; }
-    .contact h2 { font-size: clamp(2rem, 4.5vw, 4.2rem); }
-    .contact a { flex-shrink: 0; font-weight: 600; text-underline-offset: 5px; }
-    @media (max-width: 960px) { .wrap { width: calc(100% - 48px); } .stage { aspect-ratio: 1; } }
-    @media (max-width: 680px) {
-      .wrap { width: calc(100% - 32px); } .top { min-height: 64px; gap: 10px; } .brand { gap: 7px; font-size: .85rem; } .mark { width: 25px; height: 25px; font-size: .58rem; } nav { gap: 12px; } nav a { font-size: .81rem; }
-      .hero { grid-template-columns: 1fr; gap: 22px; } .intro { padding: 16px 0 3px; } h1 { font-size: clamp(3.38rem, 13vw, 6rem); } .lede { margin-block: 20px; }
-      .stage { aspect-ratio: 1.12; } .stage::before { inset: 9px; } .stage-meta, .stage-foot { left: 18px; right: 18px; } .stage-meta { top: 17px; } .stage-foot { bottom: 17px; }
-      .projects, .about { grid-template-columns: 1fr; } .contact-inner { align-items: flex-start; flex-direction: column; }
+    :root{color-scheme:dark;--background:#111611;--surface:#192019;--text:#f5f6ec;--muted:#b6bfb0;--lime:#d1fa58;--line:#343e31;--mono:'Space Mono',monospace;--sans:'Space Grotesk',system-ui,sans-serif}
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--background);color:var(--text);font:400 1rem/1.5 var(--sans)}
+    a{color:inherit}
+    :focus-visible{outline:2px solid var(--lime);outline-offset:5px}
+    .shell{width:min(100% - 96px,1392px);margin-inline:auto}
+    .skip{position:fixed;z-index:9;top:12px;left:12px;padding:10px 16px;background:var(--lime);color:var(--background);transform:translateY(-150%)}
+    .skip:focus{transform:none}
+    .header{display:flex;justify-content:space-between;align-items:center;gap:22px;min-height:76px}
+    .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:700;letter-spacing:-.035em;white-space:nowrap}
+    .brand-mark{display:grid;place-items:center;width:34px;height:34px;background:var(--lime);color:#171e0a;border-radius:8px;font:700 .75rem var(--sans)}
+    nav{display:flex;gap:clamp(16px,3.2vw,44px);align-items:center}
+    nav a{color:var(--muted);font-size:.93rem;text-decoration:none;font-weight:600}
+    nav a:hover{color:var(--lime)}
+    .hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:clamp(530px,48vw,700px);border:1px solid #465240;border-radius:22px;background:#172318}
+    .hero-scene{position:absolute;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+    .hero-scene img{width:80%;height:100%;margin-left:auto;display:block;object-fit:cover;object-position:65% 48%;transform:translate3d(var(--scene-x,0),var(--scene-y,0),0) scale(1.035);transition:transform .38s cubic-bezier(.2,.75,.25,1)}
+    .hero-scene::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#172318 18%,transparent 48%)}
+    .hero-credit{position:absolute;right:20px;bottom:13px;margin:0;color:#d2dacb;font:.68rem/1.4 var(--mono)}
+    .hero::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#0d140ef0 0%,#0d140edc 26%,#0d140e70 46%,transparent 68%),linear-gradient(0deg,#0b130d78,transparent 26%)}
+    .hero-copy{position:relative;margin:clamp(32px,5.2vw,78px);max-width:min(55%,670px)}
+    .eyebrow{margin:0 0 17px;color:var(--lime);font:.81rem/1.4 var(--mono);letter-spacing:.055em;text-transform:uppercase}
+    h1,h2,h3,p{overflow-wrap:break-word}
+    h1{margin:0;font-size:clamp(3.6rem,7vw,7.9rem);font-weight:700;line-height:.89;letter-spacing:-.093em}
+    h1 span{display:block;color:var(--lime)}
+    .intro{margin:26px 0 28px;max-width:35ch;color:#d2dacb;font-size:clamp(1rem,1.36vw,1.22rem);line-height:1.55}
+    .button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 19px;border:1px solid transparent;border-radius:8px;background:var(--lime);color:#17200a;text-decoration:none;font-weight:700}
+    .button:hover{background:#e4ff9b}
+    .work{padding-block:clamp(45px,6.4vw,92px)}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px}
+    h2{margin:0;font-size:clamp(2.6rem,5vw,5.4rem);font-weight:700;line-height:.94;letter-spacing:-.075em}
+    .profile-link{font-size:.91rem;color:var(--lime);font-weight:600;text-underline-offset:5px}
+    .projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .card{display:flex;flex-direction:column;min-width:0;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:15px;text-decoration:none;transition:transform .2s,border-color .2s,background .2s}
+    .card:hover{transform:translateY(-4px);border-color:#899c57;background:#212b1d}
+    .card-image{width:100%;aspect-ratio:1.62;object-fit:cover;display:block}
+    .card-content{position:relative;border-top:3px solid var(--card-accent,#94be51);display:flex;flex-direction:column;flex:1;padding:clamp(18px,2.1vw,30px);background:radial-gradient(ellipse at top right,#edf8b90c,transparent 52%)}
+    .card:nth-child(2){--card-accent:#d2ad76}.card:nth-child(3){--card-accent:#7fcacf}
+    .card .eyebrow{color:var(--card-accent,#b5d77d);margin-bottom:11px}
+    .card h3{margin:0 0 10px;font-size:clamp(1.55rem,2.6vw,2.75rem);line-height:1;letter-spacing:-.065em}
+    .card p:not(.eyebrow){margin:0 0 22px;color:var(--muted)}
+    .card-action{margin-top:auto;color:var(--text);font-weight:700;font-size:.9rem;text-decoration:underline;text-underline-offset:5px}
+    .about,.contact{border-top:1px solid var(--line);padding-block:clamp(38px,5.8vw,78px);display:flex;align-items:center;justify-content:space-between;gap:28px}
+    .about p:last-child{max-width:42ch;margin:0;color:var(--muted);font-size:1.08rem}
+    .contact .button{flex-shrink:0}
+    @media(max-width:980px){.shell{width:calc(100% - 48px)}.hero-copy{max-width:57%}.hero-scene img{width:100%;object-position:63% 50%}}
+    @media(max-width:700px){
+      .shell{width:calc(100% - 28px)}.header{min-height:62px;gap:10px}.brand{gap:7px;font-size:.86rem}.brand-mark{width:28px;height:28px}nav{gap:12px}nav a{font-size:.8rem}
+      .hero{align-items:flex-end;min-height:650px;border-radius:15px}.hero-copy{margin:24px 24px 43px;max-width:100%}.hero-scene{bottom:auto;height:66%}.hero-scene img{object-position:71% 52%;object-fit:cover}.hero-scene::after{display:none}.hero::after{background:linear-gradient(0deg,#0e170f 3%,#0e170f 32%,#0e170f94 47%,transparent 62%)}.hero-credit{right:auto;left:24px}
+      h1{font-size:clamp(3.3rem,11.3vw,5.7rem)}.intro{margin:15px 0 20px}.hero-copy .eyebrow{margin-bottom:11px}
+      .projects{grid-template-columns:1fr}.section-head{flex-wrap:wrap}.about,.contact{flex-direction:column;align-items:flex-start}
     }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
   </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="top wrap">
-    <a class="brand" href="{{ '/' | relative_url }}"><span class="mark" aria-hidden="true">MK</span> Mohammad Kherad</a>
+  <header class="header shell">
+    <a class="brand" href="{{ '/' | relative_url }}"><span class="brand-mark" aria-hidden="true">MK</span> Mohammad Kherad</a>
     <nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
   </header>
-  <main id="main" class="wrap">
+  <main class="shell" id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="intro">
-        <p class="eyebrow">Independent 3D artist</p>
+      <div class="hero-scene" aria-hidden="true"><img src="{{ '/assets/character-hero.jpg' | relative_url }}" alt="" decoding="async" fetchpriority="high"></div>
+      <div class="hero-copy">
+        <p class="eyebrow">Mohammad Kherad / Independent 3D Artist</p>
         <h1 id="hero-title">Character art <span>&amp; CGI.</span></h1>
-        <p class="lede">I’m Mohammad Kherad. I make characters for games and real-time apps, and cinematic CGI for brands.</p>
-        <a class="work-link" href="#work">View selected work</a>
+        <p class="intro">I build stylized and realistic characters for games, real-time apps, and cinematic work.</p>
+        <a class="button" href="#work">Explore my work</a>
       </div>
-      <figure class="stage" id="sculpture">
-        <div class="still" aria-hidden="true"></div>
-        <canvas aria-hidden="true"></canvas>
-        <figcaption class="stage-meta"><span>Form study</span><span>Burnished copper</span></figcaption>
-        <div class="stage-foot"><span class="stage-hint">Drag to orbit</span><div class="stage-controls" aria-label="Sculpture view"><button type="button" data-turn="-1" aria-label="Rotate sculpture left">−</button><button type="button" data-turn="1" aria-label="Rotate sculpture right">+</button><button type="button" data-turn="0" aria-label="Reset sculpture view">Reset</button></div></div>
-      </figure>
+      <p class="hero-credit">Site mascot � concept art</p>
     </section>
     <section class="work" id="work" aria-labelledby="work-title">
-      <div class="section-head"><h2 id="work-title">Selected work</h2></div>
+      <div class="section-head"><h2 id="work-title">Selected work</h2><a class="profile-link" href="https://www.behance.net/kherad">Portfolio on Behance</a></div>
       <div class="projects">
         {% assign projects = site.projects | sort: 'order' %}
         {% for project in projects %}
-        <a class="project" href="{{ project.url | relative_url }}">
-          {% if project.cover %}<img class="project-cover" src="{{ project.cover | relative_url }}" alt="{{ project.cover_alt | default: project.title | escape }}" loading="lazy">{% endif %}
-          <div class="project-text"><p class="eyebrow">{{ project.category | escape }}</p><h3>{{ project.title | escape }}</h3><p>{{ project.summary | escape }}</p><span class="project-cta">View project</span></div>
+        <a class="card" href="{{ project.url | relative_url }}">
+          {% if project.cover %}<img class="card-image" src="{{ project.cover | relative_url }}" alt="{{ project.cover_alt | default: project.title | escape }}" loading="lazy" decoding="async">{% endif %}
+          <div class="card-content"><p class="eyebrow">{{ project.category | escape }}</p><h3>{{ project.title | escape }}</h3><p>{{ project.summary | escape }}</p><span class="card-action">View project</span></div>
         </a>
         {% endfor %}
       </div>
     </section>
     <section class="about" id="about" aria-labelledby="about-title">
       <div><p class="eyebrow">About me</p><h2 id="about-title">Mohammad Kherad</h2></div>
-      <p class="lede">I’ve spent over eight years building characters and CGI. I work across modeling, texturing, rigging and animation, with a focus on characters that perform in real time.</p>
+      <p>I've spent over eight years building characters and CGI, from modeling and texturing through rigging and animation. My focus is character work that holds up in motion.</p>
     </section>
   </main>
-  <footer class="contact" id="contact"><div class="contact-inner wrap"><h2>Let’s talk about your project.</h2><a href="https://www.behance.net/kherad">Contact on Behance</a></div></footer>
+  <footer class="contact shell" id="contact"><h2>Let's talk about your project.</h2><a class="button" href="https://www.behance.net/kherad">Contact on Behance</a></footer>
   <script>
     (() => {
-      const stage = document.getElementById('sculpture');
-      const canvas = stage.querySelector('canvas');
-      const gl = canvas.getContext('webgl', { alpha: true, antialias: true });
-      if (!gl) return;
-
-      const vertexSource = `
-        attribute vec3 aPosition, aNormal;
-        uniform vec2 uAngles;
-        uniform float uAspect;
-        varying vec3 vNormal, vPosition;
-        mat3 rotateX(float a) { float c=cos(a), s=sin(a); return mat3(1.,0.,0.,0.,c,s,0.,-s,c); }
-        mat3 rotateY(float a) { float c=cos(a), s=sin(a); return mat3(c,0.,-s,0.,1.,0.,s,0.,c); }
-        mat3 rotateZ(float a) { float c=cos(a), s=sin(a); return mat3(c,s,0.,-s,c,0.,0.,0.,1.); }
-        void main() {
-          mat3 rotation = rotateX(uAngles.y) * rotateY(uAngles.x) * rotateZ(-.29);
-          vec3 p = rotation * aPosition;
-          vNormal = rotation * aNormal;
-          vPosition = p;
-          float w = 1. - p.z * .16;
-          float scale = min(1., uAspect) * .44;
-          gl_Position = vec4(p.x * scale / uAspect, p.y * scale, -p.z * .24, w);
-        }`;
-      const fragmentSource = `
-        precision mediump float;
-        varying vec3 vNormal, vPosition;
-        void main() {
-          vec3 normal = normalize(vNormal);
-          vec3 view = normalize(vec3(0.,0.,6.) - vPosition);
-          vec3 reflected = reflect(-view, normal);
-          float left = pow(max(dot(reflected, normalize(vec3(-.73,.63,.5))), 0.), 10.);
-          float right = pow(max(dot(reflected, normalize(vec3(.85,.18,.5))), 0.), 16.);
-          float strip = exp(-22. * abs(reflected.y - .47)) * smoothstep(-.55,.45,reflected.x);
-          float ground = pow(max(dot(reflected, normalize(vec3(-.2,-.96,.2))), 0.), 5.);
-          float diffuse = max(dot(normal, normalize(vec3(-.4,.75,.5))),0.);
-          float rim = pow(1. - max(dot(normal,view),0.), 2.);
-          vec3 color = vec3(.11,.035,.023) + diffuse * vec3(.42,.16,.085);
-          color += left * vec3(1.,.65,.38) + right * vec3(.76,.34,.20) + strip * vec3(.87,.68,.49);
-          color += ground * vec3(.24,.067,.035) + rim * vec3(.20,.095,.065);
-          gl_FragColor = vec4(pow(clamp(color,0.,1.),vec3(.74)),1.);
-        }`;
-
-      function compile(type, source) {
-        const shader = gl.createShader(type);
-        gl.shaderSource(shader, source);
-        gl.compileShader(shader);
-        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-          gl.deleteShader(shader);
-          return null;
-        }
-        return shader;
-      }
-
-      const vertex = compile(gl.VERTEX_SHADER, vertexSource);
-      const fragment = compile(gl.FRAGMENT_SHADER, fragmentSource);
-      if (!vertex || !fragment) return;
-      const program = gl.createProgram();
-      gl.attachShader(program, vertex);
-      gl.attachShader(program, fragment);
-      gl.linkProgram(program);
-      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
-      gl.useProgram(program);
-      gl.deleteShader(vertex);
-      gl.deleteShader(fragment);
-
-      const cross = (a,b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
-      const normalize = a => { const length = Math.hypot(...a); return a.map(value => value / length); };
-      const curve = t => { const radius = 1.15 + .44 * Math.cos(3*t); return [radius*Math.cos(2*t), radius*Math.sin(2*t), .56*Math.sin(3*t)]; };
-      const segments = 240;
-      const sides = 28;
-      const vertices = [];
-      const indices = [];
-      for (let i = 0; i <= segments; i++) {
-        const t = Math.PI * 2 * i / segments;
-        const point = curve(t);
-        const ahead = curve(t + .001);
-        const behind = curve(t - .001);
-        const tangent = normalize(ahead.map((value, axis) => value - behind[axis]));
-        const side = normalize(cross(tangent, [0,0,1]));
-        const up = cross(tangent, side);
-        for (let j = 0; j <= sides; j++) {
-          const angle = Math.PI * 2 * j / sides;
-          const normal = side.map((value, axis) => value * Math.cos(angle) + up[axis] * Math.sin(angle));
-          const thickness = .27 + .075 * Math.cos(3*t + .45) + .025 * Math.sin(6*t);
-          vertices.push(...point.map((value, axis) => value + thickness * normal[axis]), ...normal);
-          if (i < segments && j < sides) {
-            const a = i * (sides + 1) + j;
-            const b = a + sides + 1;
-            indices.push(a, b, a+1, a+1, b, b+1);
-          }
-        }
-      }
-
-      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vertices), gl.STATIC_DRAW);
-      for (const [name, offset] of [['aPosition', 0], ['aNormal', 12]]) {
-        const location = gl.getAttribLocation(program, name);
-        gl.enableVertexAttribArray(location);
-        gl.vertexAttribPointer(location, 3, gl.FLOAT, false, 24, offset);
-      }
-      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
-      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(indices), gl.STATIC_DRAW);
-      gl.enable(gl.DEPTH_TEST);
-      const angles = gl.getUniformLocation(program, 'uAngles');
-      const aspect = gl.getUniformLocation(program, 'uAspect');
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-      const initialX = -.38;
-      const initialY = .30;
-      let baseX = initialX, baseY = initialY, x = initialX, y = initialY;
-      let hoverX = 0, hoverY = 0;
-      let drag = null;
-      let frame = 0;
-      let available = true;
-      const clampTilt = value => Math.max(-1.13, Math.min(1.13, value));
-
-      function draw() {
-        frame = 0;
-        if (!available) return;
-        const targetX = baseX + hoverX;
-        const targetY = clampTilt(baseY + hoverY);
-        const easing = reduced.matches ? 1 : .16;
-        x += (targetX - x) * easing;
-        y += (targetY - y) * easing;
-        const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.7);
-        const width = Math.max(1, Math.round(canvas.clientWidth * pixelRatio));
-        const height = Math.max(1, Math.round(canvas.clientHeight * pixelRatio));
-        if (canvas.width !== width || canvas.height !== height) {
-          canvas.width = width;
-          canvas.height = height;
-        }
-        gl.viewport(0, 0, width, height);
-        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-        gl.uniform2f(angles, x, y);
-        gl.uniform1f(aspect, width / height);
-        gl.drawElements(gl.TRIANGLES, indices.length, gl.UNSIGNED_SHORT, 0);
-        if (Math.abs(targetX-x) + Math.abs(targetY-y) > .001) schedule();
-      }
-
-      function schedule() {
-        if (!frame && available) frame = requestAnimationFrame(draw);
-      }
-
-      canvas.addEventListener('pointerdown', event => {
-        if (!event.isPrimary || event.button !== 0) return;
-        drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
-        canvas.setPointerCapture(event.pointerId);
-        baseX += hoverX;
-        baseY = clampTilt(baseY + hoverY);
-        hoverX = hoverY = 0;
+      const hero = document.querySelector('.hero');
+      const motion = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+      const reset = () => {
+        hero.style.removeProperty('--scene-x');
+        hero.style.removeProperty('--scene-y');
+      };
+      hero.addEventListener('pointermove', event => {
+        if (!motion.matches || event.pointerType !== 'mouse') return;
+        const bounds = hero.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width - .5;
+        const y = (event.clientY - bounds.top) / bounds.height - .5;
+        hero.style.setProperty('--scene-x', `${x * -20}px`);
+        hero.style.setProperty('--scene-y', `${y * -16}px`);
       });
-      canvas.addEventListener('pointermove', event => {
-        if (drag && drag.id === event.pointerId) {
-          baseX += (event.clientX - drag.x) * .009;
-          baseY = clampTilt(baseY + (event.clientY - drag.y) * .008);
-          drag.x = event.clientX;
-          drag.y = event.clientY;
-        } else if (event.pointerType === 'mouse' && !reduced.matches) {
-          const bounds = canvas.getBoundingClientRect();
-          hoverX = ((event.clientX - bounds.left) / bounds.width - .5) * .85;
-          hoverY = ((event.clientY - bounds.top) / bounds.height - .5) * .62;
-        }
-        schedule();
-      });
-      canvas.addEventListener('pointerleave', () => { hoverX = hoverY = 0; schedule(); });
-      canvas.addEventListener('lostpointercapture', () => { drag = null; });
-      canvas.addEventListener('webglcontextlost', () => { available = false; stage.classList.remove('ready'); });
-      stage.querySelectorAll('[data-turn]').forEach(button => button.addEventListener('click', () => {
-        const turn = Number(button.dataset.turn);
-        if (turn) baseX += turn * .55;
-        else { baseX = initialX; baseY = initialY; hoverX = hoverY = 0; }
-        schedule();
-      }));
-      reduced.addEventListener('change', () => { hoverX = hoverY = 0; schedule(); });
-      if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(stage);
-      else window.addEventListener('resize', schedule);
-      draw();
-      stage.classList.add('ready');
+      hero.addEventListener('pointerleave', reset);
+      motion.addEventListener('change', reset);
     })();
   </script>
 </body>
