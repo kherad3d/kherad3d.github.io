@@ -1,0 +1,29 @@
+---
+layout: default
+---
+<article class="shell project">
+  <a class="back" href="{{ '/' | relative_url }}#work">← All projects</a>
+  <p class="label">{{ page.category | escape }}</p>
+  <h1>{{ page.title | escape }}</h1>
+  <p class="intro">{{ page.summary | escape }}</p>
+  {% if page.cover %}
+  <img class="project-cover" src="{{ page.cover | relative_url }}" alt="{{ page.cover_alt | default: page.title | escape }}" fetchpriority="high">
+  {% endif %}
+  <div class="details">
+    <aside>
+      {% if page.role %}<h2>My role</h2><p>{{ page.role | escape }}</p>{% endif %}
+      {% if page.platform %}<h2>Platform</h2><p>{{ page.platform | escape }}</p>{% endif %}
+    </aside>
+    <div class="story">{{ content }}</div>
+  </div>
+  {% if page.youtube_id %}
+  <section class="media"><h2>Video</h2><iframe title="{{ page.title | escape }} video" loading="lazy" src="https://www.youtube-nocookie.com/embed/{{ page.youtube_id | url_encode }}" allowfullscreen></iframe></section>
+  {% endif %}
+  {% if page.gallery and page.gallery.size > 0 %}
+  <section class="media"><h2>Gallery</h2><div class="gallery">
+    {% for image in page.gallery %}
+    <figure><img src="{{ image.src | relative_url }}" alt="{{ image.alt | escape }}" loading="lazy">{% if image.caption %}<figcaption>{{ image.caption | escape }}</figcaption>{% endif %}</figure>
+    {% endfor %}
+  </div></section>
+  {% endif %}
+</article>
