@@ -74,7 +74,6 @@ layout: null
     .disclosure::before { content: "+"; }
     .project[open] .disclosure::before { content: "−"; }
     .project-body { max-width: 52rem; padding: 0 0 1.65rem 11.2rem; }
-    .project-body h2 { margin-bottom: .4rem; font-size: 1.02rem; line-height: 1.35; letter-spacing: normal; }
     .project-body img { display: block; width: 100%; height: auto; margin: 1rem 0; }
     .project-body p { max-width: 62ch; }
     .project-meta { display: flex; flex-wrap: wrap; column-gap: 2rem; row-gap: .65rem; margin-bottom: 0; }
@@ -158,7 +157,8 @@ layout: null
         </summary>
         <div class="project-body">
           {% if project.cover %}<img src="{{ project.cover | relative_url }}" alt="{{ project.cover_alt | default: project.title | escape }}" loading="lazy">{% endif %}
-          {{ project.content | markdownify }}
+          {% assign project_html = project.content | markdownify %}
+          {{ project_html | remove_first: '<h2 id="project-overview">Project overview</h2>' }}
           {% if project.role or project.platform %}
           <dl class="project-meta">
             {% if project.role %}<div><dt>Role</dt><dd>{{ project.role | escape }}</dd></div>{% endif %}
