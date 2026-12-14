@@ -566,7 +566,7 @@ function importEmbeddedWorkshop() {
   return import(workshop).finally(() => [three, geometry, gltf, workshop].forEach((url) => URL.revokeObjectURL(url)));
 }
 const embedded = JSON.parse(document.querySelector("#embedded-assets").textContent);
-const compressedAssets = {"warrior.glb":["./assets/warrior-v2.glb.1.bin","./assets/warrior-v2.glb.2.bin"],"workshop-room.glb":["./assets/workshop-room-v2.glb.1.bin","./assets/workshop-room-v2.glb.2.bin"]};
+const compressedAssets = {"warrior.glb":["./assets/warrior-v2.glb.1.bin","./assets/warrior-v2.glb.2.bin"],"workshop-room.glb":["./assets/workshop-room-v2-tall.glb.1.bin","./assets/workshop-room-v2-tall.glb.2.bin"]};
 async function readCompressedAsset(name, signal) {
   const chunks = await Promise.all(compressedAssets[name].map(async (url) => {
     const response = await fetch(url, {signal});
