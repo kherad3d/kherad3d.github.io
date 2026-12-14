@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap');
 
-:root{color-scheme:dark;--background:#131512;--panel:#1d201b;--line:#353931;--fg:#f0eee5;--muted:#b7bbae;--accent:#f2cdd4;--serif:"Instrument Serif",Georgia,serif;font:16px/1.6 "Instrument Sans",system-ui,sans-serif}
+:root{color-scheme:dark;--background:#131512;--panel:#1d201b;--line:#353931;--fg:#f0eee5;--muted:#b7bbae;--accent:#cf2347;--serif:"Instrument Serif",Georgia,serif;font:16px/1.6 "Instrument Sans",system-ui,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--background);color:var(--fg)}
@@ -8,12 +8,12 @@ a{color:inherit;text-decoration:none}
 a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
 img{display:block;width:100%;height:auto}
 h1,h2,h3,p,figure{margin:0}
-h1,h2{font-family:var(--serif);font-weight:400;line-height:.98}
-h1{font-size:clamp(3.6rem,9.3vw,9rem);letter-spacing:-.04em}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.04;text-transform:uppercase}
+h1{font-size:clamp(2.2rem,5vw,4.75rem);letter-spacing:-.04em}
 h1 em{color:var(--accent)}
-h2{font-size:clamp(2.6rem,5vw,4.65rem)}
-.shell{width:min(90%,73rem);margin-inline:auto}
-.skip{position:absolute;left:1rem;top:1rem;transform:translateY(-200%);background:var(--accent);color:var(--background);padding:.5rem 1rem}
+h2{font-size:clamp(1.6rem,3.2vw,2.7rem)}
+.shell{width:min(90%,67.5rem);margin-inline:auto}
+.skip{position:absolute;left:1rem;top:1rem;transform:translateY(-200%);background:var(--accent);color:#fff;padding:.5rem 1rem}
 .skip:focus{transform:none}
 .header,.footer{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;border-bottom:1px solid var(--line);padding:1.4rem 0}
 .brand{font-weight:700;white-space:nowrap}
@@ -24,9 +24,9 @@ nav a:hover,.back:hover{text-decoration:underline}
 .label{font-size:.73rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
 .hero .label,.project .label{margin-bottom:1rem}
 .intro{color:var(--muted);max-width:41ch;font-size:clamp(1.05rem,2.3vw,1.35rem);margin-top:1.4rem}
-.button{display:inline-block;border:1px solid var(--accent);border-radius:3rem;padding:.66rem 1.2rem;color:var(--accent);white-space:nowrap}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border:1px solid #d85d768c;border-radius:999px;background:linear-gradient(155deg,#b640593d,#411827a6 63%,#251019ae);box-shadow:inset 0 1px #ffb5c123;color:#fff4ef;font:600 .91rem/1 "Instrument Sans",system-ui,sans-serif;white-space:nowrap;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .25s,border-color .25s}
 .hero .button{margin-top:1.6rem}
-.button:hover{background:var(--accent);color:var(--background)}
+.button:hover,.button:focus-visible{background:var(--accent);border-color:#e78b9e;color:#fff}
 .work,.about{border-top:1px solid var(--line);padding:3.2rem 0}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.6rem}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:.6rem;overflow:hidden}
@@ -38,15 +38,15 @@ nav a:hover,.back:hover{text-decoration:underline}
 .card-body p:not(.label),.details aside p,figcaption{color:var(--muted)}
 .arrow{color:var(--accent);margin-top:auto;font-size:1.3rem;align-self:end}
 .footer{border-top:1px solid var(--line);border-bottom:0;padding:2.5rem 0}
-.footer h2{font-size:clamp(2.3rem,4vw,3.5rem)}
+.footer h2{font-size:clamp(1.6rem,3vw,2.4rem)}
 .project{padding:3.5rem 0 4rem}
-.project h1{font-size:clamp(3.25rem,8vw,7rem);max-width:16ch}
+.project h1{font-size:clamp(2.2rem,5vw,4.75rem);max-width:16ch}
 .back{display:inline-block;margin-bottom:2.5rem}
 .project-cover,.media iframe{border-radius:.6rem;width:100%;margin-top:2rem}
 .details{display:grid;grid-template-columns:minmax(10rem,1fr) 3fr;gap:2rem;border-top:1px solid var(--line);margin-top:2.5rem;padding-top:2rem}
 .details aside h2{font:700 .75rem/1.5 "Instrument Sans",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);margin-bottom:.4rem}
 .details aside p{margin-bottom:1rem}
-.story h2,.media h2{font-size:2.85rem;margin-bottom:.85rem}
+.story h2,.media h2{font-size:clamp(1.6rem,3vw,2.4rem);margin-bottom:.85rem}
 .story p{max-width:62ch;margin-bottom:1rem}
 .media{border-top:1px solid var(--line);margin-top:2rem;padding-top:2rem}
 .media iframe{aspect-ratio:16/9;border:0}
