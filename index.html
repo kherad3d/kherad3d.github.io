@@ -400,7 +400,7 @@ const CONFIG = {
      media:["cinematic-character.webp"], tags:["Realistic","Skin & hair","Lighting"],
      description:"A close-up character portrait with detailed skin, facial hair and contrasting warm and cool lighting."},
     {name:"Stylized Fantasy Soldier", category:"Real-time character · Web", size:"m", cover:"warrior-card.jpg", crop:"50% 20%",
-     media:["warrior-hero.jpg","textures.jpg","rig.gif"], tags:["Blender","Substance 3D Painter","Body rig","ARKit 52","Lip sync","Three.js"],
+     media:["warrior-hero.jpg","textures.jpg"], tags:["Blender","Substance 3D Painter","Body rig","ARKit 52","Lip sync","Three.js"],
      description:"A stylized soldier built for the web: game-ready model, PBR textures in Substance 3D Painter, a full body rig and a custom facial rig with 52 ARKit blendshapes for audio-driven lip sync. He’s the character standing in the workshop at the top of this page."},
     {name:"Stylized Character Duo", category:"Stylized 3D characters", size:"m", cover:"stylized-character-duo.webp", crop:"50% 14%",
      media:["stylized-character-duo.webp"], tags:["Stylized","Costume design","Full body"],
@@ -415,7 +415,7 @@ const CONFIG = {
   capabilities: [
     {name:"3D Characters", text:"Stylized and realistic characters, from sculpt and retopology to textures and look development.", tools:"Blender · Substance 3D Painter", image:"cinematic-character.webp"},
     {name:"2D Game Art", text:"Characters, symbols, backgrounds and UI for slot and mobile games, designed in clean layers ready to animate.", tools:"Photoshop · Spine", image:null},
-    {name:"Rigging & Animation", text:"Body and facial rigs, ARKit blendshapes, Spine rigs and game-ready animation sets.", tools:"Blender · Spine", image:"rig.gif"},
+    {name:"Rigging & Animation", text:"Body and facial rigs, ARKit blendshapes, Spine rigs and game-ready animation sets.", tools:"Blender · Spine", image:null},
     {name:"Real-time & Web", text:"Optimised characters for Unreal and the browser, including lip-sync-ready avatars in Three.js.", tools:"Unreal · Three.js", image:"warrior-hero.jpg"}
   ]
 };
@@ -437,7 +437,7 @@ function importEmbeddedWorkshop() {
   return import(workshop).finally(() => [three, geometry, gltf, workshop].forEach((url) => URL.revokeObjectURL(url)));
 }
 const embedded = JSON.parse(document.querySelector("#embedded-assets").textContent);
-const compressedAssets = {"rig.gif":["./assets/rig.gif.1.bin","./assets/rig.gif.2.bin","./assets/rig.gif.3.bin","./assets/rig.gif.4.bin"],"warrior.glb":["./assets/warrior-v2.glb.1.bin","./assets/warrior-v2.glb.2.bin"],"workshop-room.glb":["./assets/workshop-room-v2.glb.1.bin","./assets/workshop-room-v2.glb.2.bin"]};
+const compressedAssets = {"warrior.glb":["./assets/warrior-v2.glb.1.bin","./assets/warrior-v2.glb.2.bin"],"workshop-room.glb":["./assets/workshop-room-v2.glb.1.bin","./assets/workshop-room-v2.glb.2.bin"]};
 async function readCompressedAsset(name, signal) {
   const chunks = await Promise.all(compressedAssets[name].map(async (url) => {
     const response = await fetch(url, {signal});
@@ -446,22 +446,6 @@ async function readCompressedAsset(name, signal) {
   }));
   const stream = new Blob(chunks).stream().pipeThrough(new DecompressionStream("gzip"));
   return new Response(stream).arrayBuffer();
-}
-let rigPreview;
-function setMediaSource(image, name) {
-  if (name !== "rig.gif") {
-    image.dataset.media = name;
-    image.src = embedded[name];
-    return;
-  }
-  image.removeAttribute("src");
-  rigPreview ??= readCompressedAsset(name).then((bytes) =>
-    URL.createObjectURL(new Blob([bytes], {type: "image/gif"}))
-  ).catch((error) => { rigPreview = undefined; throw error; });
-  image.dataset.media = name;
-  rigPreview.then((url) => {
-    if (image.dataset.media === name) image.src = url;
-  }).catch((error) => console.warn("Rig preview unavailable.", error));
 }
 const $ = (s, el = document) => el.querySelector(s);
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -510,7 +494,7 @@ function openProject(project, el) {
   $("#dlg-title").textContent = project.name;
   $("#dlg-desc").textContent = project.description;
   $("#dlg-tags").replaceChildren(...(project.tags || []).map((t) => Object.assign(document.createElement("span"), {textContent: t})));
-  $("#dlg-media").replaceChildren(...project.media.map((name) => { const image = new Image(); image.alt = project.name; setMediaSource(image, name); return image; }));
+  $("#dlg-media").replaceChildren(...project.media.map((name) => { const image = new Image(); image.alt = project.name; image.src = embedded[name]; return image; }));
   dialog.showModal();
   dialog.scrollTop = 0;
 }
@@ -527,7 +511,7 @@ CONFIG.capabilities.forEach((cap, i) => {
   row.querySelector("p").textContent = cap.text;
   row.querySelector(".tools").textContent = cap.tools;
   if (cap.image) {
-    row.addEventListener("pointerenter", () => { setMediaSource(previewImg, cap.image); preview.classList.add("show"); });
+    row.addEventListener("pointerenter", () => { previewImg.src = embedded[cap.image]; preview.classList.add("show"); });
     row.addEventListener("pointerleave", () => preview.classList.remove("show"));
   }
   caps.append(row);
