@@ -56,6 +56,7 @@ a:focus-visible,button:focus-visible{outline:1.5px solid var(--accent);outline-o
 .nav.solid{background:#0b0a0acc;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding-block:14px;border-bottom:1px solid var(--line)}
 .brand{font:600 1.15rem/1 var(--display);letter-spacing:-.02em;display:flex;align-items:center;gap:9px}
 .brand-mark{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 18px var(--accent)}
+.menu-toggle{display:none}
 .nav nav{display:flex;gap:clamp(18px,3vw,40px);font-size:1rem}
 .nav nav a{position:relative;color:#d9d3cc;padding-block:6px}
 .nav nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
@@ -92,11 +93,11 @@ a:focus-visible,button:focus-visible{outline:1.5px solid var(--accent);outline-o
 @keyframes intro-failsafe{to{visibility:hidden;pointer-events:none}}
 @media(prefers-reduced-motion:reduce){.intro-loader:not(.done){animation:intro-failsafe 6s step-end forwards!important}}
 .studio:not(.ready) #scene{visibility:hidden}
-.shade{position:absolute;inset:0;pointer-events:none;
+.shade{--ceiling-color:#140b0e;position:absolute;inset:0;pointer-events:none;
   background:
+    linear-gradient(180deg,var(--ceiling-color) 13%,#140b0ee0 19%,#140b0e63 28%,#140b0e00 38%),
     linear-gradient(90deg,#0d0508cc 0%,#0d050880 26%,transparent 50%),
-    linear-gradient(0deg,var(--bg) 0%,#0b0a0a00 16%),
-    linear-gradient(180deg,#0d05088c 0%,transparent 16%)}
+    linear-gradient(0deg,var(--bg) 0%,#0b0a0a00 16%)}
 .hero-copy{--hero-title-size:clamp(3.8rem,9.2vw,9.2rem);--hero-copy-offset:calc(var(--hero-title-size) * .4);position:absolute;left:calc(max(var(--content-gutter),var(--pad) + clamp(12px,2.3vw,42px)) + var(--hero-copy-offset));bottom:calc(clamp(110px,15vh,170px) + clamp(38px,4vw,78px));max-width:min(630px,46vw);z-index:2}
 .hero-copy .label{margin-bottom:22px;display:flex;align-items:center;gap:12px;color:#e3c9c4}
 .hero-copy .label::before{content:"";width:26px;height:1px;background:var(--accent)}
@@ -202,20 +203,18 @@ a:focus-visible,button:focus-visible{outline:1.5px solid var(--accent);outline-o
 .clients-viewport{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
 .clients-track{display:flex;width:max-content}
 .clients-track.is-looping{animation:client-slide 36s linear infinite}
-.clients-viewport:hover .clients-track,.clients-track.is-paused{animation-play-state:paused}
+@media (hover:hover){.clients-viewport:hover .clients-track{animation-play-state:paused}}
 @keyframes client-slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .clients-list{display:flex;align-items:center;flex:none;gap:var(--client-gap);list-style:none;margin:0;padding:0 var(--client-gap) 0 0}
 .client-mark{display:grid;place-items:center;flex:none}
 .client-mark img{width:clamp(112px,11.5vw,156px);height:auto}
 .client-mark-compact img{width:clamp(85px,8.25vw,118px)}
 .client-mark-stc img{width:calc(clamp(85px,8.25vw,118px) * .85)}
-.clients-control{display:flex;align-items:center;justify-content:center;margin:10px 0 0 auto;width:34px;height:34px;border:1px solid var(--line-2);border-radius:50%;color:var(--text);font-size:.85rem}
-.clients-control:hover{border-color:var(--accent)}
 @media(prefers-reduced-motion:reduce){
   .clients-viewport{mask-image:none}
   .clients-track{width:auto}
   .clients-list{flex:1;flex-wrap:wrap;justify-content:center;gap:18px 36px;padding:0}
-  .clients-list[aria-hidden="true"],.clients-control{display:none}
+  .clients-list[aria-hidden="true"]{display:none}
 }
 
 /* ---------- Contact / footer ---------- */
@@ -252,6 +251,8 @@ dialog[open]{animation:dlg .7s var(--ease)}
 /* ---------- Reveal ---------- */
 .motion .reveal{opacity:0;transform:translateY(50px);transition:opacity 1s var(--ease),transform 1.3s var(--ease)}
 .motion .reveal.in{opacity:1;transform:none}
+.motion :is(.project,.services-layout,.about,.clients-rail).reveal{transition-duration:.35s,.45s;transform:translateY(14px)}
+.motion :is(.project,.services-layout,.about,.clients-rail).reveal.in{transform:none}
 .split-line{display:block;overflow:hidden;padding-bottom:.06em}
 .split-line>span{display:block}
 .motion .split .split-line>span{transform:translateY(105%);transition:transform 1.2s var(--ease)}
@@ -263,18 +264,26 @@ dialog[open]{animation:dlg .7s var(--ease)}
 @media (max-width:900px){
   .hero{min-height:600px}
   .hero-copy{--hero-title-size:clamp(2.75rem,13vw,5.8rem);left:calc(var(--pad) + clamp(8px,2vw,18px) + var(--hero-copy-offset));right:var(--pad);max-width:none;bottom:auto;top:clamp(80px,11.5vh,104px)}
-  .shade{background:linear-gradient(180deg,#0d0508f0 0%,#0d0508b3 32%,transparent 56%),linear-gradient(0deg,var(--bg) 0%,transparent 14%)}
+  .shade{background:
+    linear-gradient(180deg,var(--ceiling-color) 35%,#140b0e9e 42%,#140b0e32 49%,#140b0e00 57%),
+    linear-gradient(0deg,var(--bg) 0%,transparent 14%)}
   .hero-copy p.lede{margin-top:16px;font-size:.95rem}
   .actions{margin-top:22px}
   .hint{display:none}
   .dlg-top{grid-template-columns:1fr}
 }
-@media (max-width:620px){
-  .nav,.nav.solid{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding-block:11px 7px}
-  .nav nav{grid-row:2;grid-column:1 / -1;justify-content:space-between;gap:clamp(8px,3vw,18px);font-size:.94rem}
-  .nav .status{grid-row:1;grid-column:2;padding:4px 9px}
-}
 @media (max-width:700px){
+  .nav,.nav.solid{gap:10px;padding-block:9px}
+  .nav .brand{margin-inline-end:auto}
+  .nav .status{padding:5px 9px}
+  .menu-toggle{display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid var(--line-2);border-radius:50%;background:#161013;color:var(--text)}
+  .menu-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+  .nav nav{display:none;position:absolute;inset:100% var(--content-gutter) auto auto;min-width:min(226px,calc(100vw - 2 * var(--pad)));padding:8px;gap:2px;flex-direction:column;background:#171013;border:1px solid var(--line-2);border-radius:16px;box-shadow:0 14px 32px #0008}
+  .nav nav a{display:flex;align-items:center;min-height:44px;padding-inline:13px;border-radius:8px}
+  .nav nav a:hover,.nav nav a:focus-visible{background:#521d2d}
+  .nav nav a::after{display:none}
+  .nav .menu-toggle[aria-expanded="true"] + nav{display:flex}
+  .nav .menu-toggle{order:1}
   .contact{padding-top:38px}
   .contact-main{display:block;min-height:clamp(385px,110vw,555px)}
   .contact-copy{width:100%}
@@ -289,12 +298,12 @@ dialog[open]{animation:dlg .7s var(--ease)}
   .work-grid{grid-template-columns:1fr;row-gap:18px}
   .project,.project:first-child{grid-row:auto;aspect-ratio:4/3.2}
   .project-title{font-size:clamp(1.5rem,5vw,2.4rem)}
-  .stats{grid-template-columns:1fr;padding:4px 20px;margin-block:20px 26px}
-  .stat{padding:13px 54px 13px 0;row-gap:7px;border-inline-end:0;border-block-end:1px solid #dc536844}
-  .stat:last-child{border-block-end:0}
-  .stat strong{font-size:clamp(2rem,6.5vw,2.8rem)}
-  .stat dt{font-size:.9rem;white-space:normal}
-  .stat-icon{inset-inline-end:2px;width:46px;height:35px}
+  .stats{padding-block:12px;margin-block:20px 26px}
+  .stat{min-width:0;grid-template-rows:auto 1fr;align-content:start;row-gap:7px;padding-inline:clamp(4px,1.4vw,12px);text-align:center}
+  .stat dd{display:flex;flex-direction:column-reverse;align-items:center;gap:10px}
+  .stat strong{font-size:clamp(1.5rem,6.5vw,2.4rem)}
+  .stat dt{font-size:clamp(.75rem,2.75vw,.9rem);white-space:normal;text-wrap:balance;overflow-wrap:anywhere}
+  .stat-icon{position:static;width:clamp(25px,7vw,40px);height:24px;transform:none}
 }
 @media (max-width:560px){
 }
@@ -313,7 +322,10 @@ dialog[open]{animation:dlg .7s var(--ease)}
 
 <header class="nav" id="nav">
   <a class="brand" href="#top" aria-label="Kherad, back to top"><span class="brand-mark"></span>KHERAD</a>
-  <nav aria-label="Main">
+  <button class="menu-toggle" type="button" aria-label="Menu" aria-controls="main-menu" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  <nav id="main-menu" aria-label="Main">
     <a href="#work">Work</a><a href="#capabilities">Services</a><a href="#about">About</a><a href="#contact">Contact</a>
   </nav>
   <span class="status"><i></i>Available</span>
@@ -322,7 +334,7 @@ dialog[open]{animation:dlg .7s var(--ease)}
 <main id="top">
   <section class="hero" id="hero" aria-labelledby="hero-title">
     <div class="studio" id="studio">
-      <img class="studio-poster" src="./assets/workshop-poster.jpg" alt="" fetchpriority="high">
+      <img class="studio-poster" src="./assets/workshop-poster-1440.webp" srcset="./assets/workshop-poster-960.webp 960w, ./assets/workshop-poster-1440.webp 1440w" sizes="(max-width:700px) 640px, 100vw" alt="" fetchpriority="high">
       <div id="scene" aria-hidden="true"></div>
       <div class="shade" aria-hidden="true"></div>
     </div>
@@ -371,7 +383,7 @@ dialog[open]{animation:dlg .7s var(--ease)}
     <div class="services-layout reveal">
       <div class="services-list" id="services-list" role="group" aria-label="Choose a service"></div>
       <figure class="service-preview" id="service-preview" aria-labelledby="service-title">
-        <img id="service-image" alt="" loading="lazy" decoding="async">
+        <img id="service-image" alt="" decoding="async">
         <figcaption class="service-info">
           <h3 id="service-title"></h3>
           <p id="service-description"></p>
@@ -394,7 +406,7 @@ dialog[open]{animation:dlg .7s var(--ease)}
         </div>
         <a class="btn" href="#contact">Get in touch <span class="arrow" aria-hidden="true">→</span></a>
       </div>
-      <img class="about-art" src="./assets/about-workbench.webp" width="1328" height="1184" alt="Warm studio workbench with a character sculpt, sketches, and a drawing tablet" loading="lazy" decoding="async">
+      <img class="about-art" src="./assets/about-workbench.webp" srcset="./assets/about-workbench-640.webp 640w, ./assets/about-workbench-960.webp 960w, ./assets/about-workbench-1280.webp 1280w, ./assets/about-workbench.webp 1328w" sizes="(max-width:700px) 92vw, min(52vw, 780px)" width="1328" height="1184" alt="Warm studio workbench with a character sculpt, sketches, and a drawing tablet" fetchpriority="low" decoding="async">
     </div>
   </section>
   <section class="section clients" id="clients" aria-labelledby="clients-title">
@@ -402,7 +414,7 @@ dialog[open]{animation:dlg .7s var(--ease)}
       <h2 id="clients-title">Good work is a team sport</h2>
     </div>
     <div class="clients-rail reveal">
-      <div class="clients-viewport" id="clients-viewport">
+      <div class="clients-viewport">
         <div class="clients-track">
           <ul class="clients-list" aria-label="Client and studio logos">
             <li class="client-mark"><img src="./assets/clients/air-arabia.webp" alt="Air Arabia" width="500" height="264" decoding="async"></li>
@@ -418,13 +430,12 @@ dialog[open]{animation:dlg .7s var(--ease)}
           </ul>
         </div>
       </div>
-      <button class="clients-control" type="button" aria-label="Pause client logos" aria-controls="clients-viewport" hidden><span aria-hidden="true">Ⅱ</span></button>
     </div>
   </section>
 </main>
 
 <footer class="contact" id="contact" aria-labelledby="contact-title">
-  <img class="contact-background" src="./assets/contact-motion-art.webp" width="2017" height="780" alt="" loading="lazy" decoding="async">
+  <img class="contact-background" src="./assets/contact-motion-art.webp" srcset="./assets/contact-motion-art-800.webp 800w, ./assets/contact-motion-art-1280.webp 1280w, ./assets/contact-motion-art-1920.webp 1920w" sizes="(max-width:700px) 640px, 100vw" width="2017" height="780" alt="" fetchpriority="low" decoding="async">
   <div class="contact-main">
     <div class="contact-copy reveal">
       <div class="line-head">
@@ -567,7 +578,13 @@ const motion = matchMedia("(prefers-reduced-motion: reduce)");
 const pad = (n) => String(n).padStart(2, "0");
 
 /* ---------- Projects ---------- */
-function renderProjectTitle(title, project, loading = "eager") {
+function setResponsiveImage(image, source, widths, sizes) {
+  image.sizes = sizes;
+  image.srcset = widths.map((width) => source.replace(/\.webp$/, `-${width}.webp ${width}w`)).join(", ");
+  image.src = source;
+}
+
+function renderProjectTitle(title, project, compact = false) {
   const label = document.createElement("span");
   label.className = "project-title-label";
   label.textContent = project.name;
@@ -579,13 +596,14 @@ function renderProjectTitle(title, project, loading = "eager") {
   artwork.className = "project-title-image";
   artwork.alt = "";
   artwork.decoding = "async";
-  artwork.loading = loading;
+  artwork.fetchPriority = "low";
   artwork.addEventListener("load", () => {
     if (artwork.parentNode === title) title.classList.add("has-image");
   }, {once: true});
   artwork.addEventListener("error", () => artwork.remove(), {once: true});
   title.append(artwork);
-  artwork.src = embedded[project.titleImage] ?? project.titleImage;
+  const source = embedded[project.titleImage] ?? project.titleImage;
+  setResponsiveImage(artwork, source, [400, 600], compact ? "clamp(116px, 12.5vw, 180px)" : "340px");
 }
 const list = $("#project-list");
 let lastProject;
@@ -603,7 +621,7 @@ CONFIG.projects.slice(0, 3).forEach((project, i) => {
       <span class="project-categories"></span>
     </span></span>
   </span>`;
-  renderProjectTitle(card.querySelector(".project-title"), project, "lazy");
+  renderProjectTitle(card.querySelector(".project-title"), project, true);
   card.querySelector(".project-summary").textContent = project.summary;
   card.querySelector(".project-categories").replaceChildren(...project.categories.map((name) =>
     Object.assign(document.createElement("span"), {textContent: name})
@@ -612,9 +630,10 @@ CONFIG.projects.slice(0, 3).forEach((project, i) => {
   img.className = "project-cover";
   img.alt = "";
   img.decoding = "async";
-  img.loading = "lazy";
+  img.fetchPriority = "low";
   if (project.crop) img.style.objectPosition = project.crop;
-  img.src = embedded[project.cover] ?? project.cover;
+  setResponsiveImage(img, embedded[project.cover] ?? project.cover, [640, 960, 1440],
+    i === 0 ? "(max-width:700px) 92vw, min(54vw, 825px)" : "(max-width:700px) 92vw, min(39vw, 600px)");
   card.prepend(img);
   card.addEventListener("click", () => openProject(project, card));
   list.append(card);
@@ -636,12 +655,24 @@ dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(
 
 /* ---------- Services ---------- */
 const servicesList = $("#services-list");
-const serviceImage = $("#service-image");
+let serviceImage = $("#service-image");
 const serviceTitle = $("#service-title");
 const serviceDescription = $("#service-description");
 const serviceTools = $("#service-tools");
 
-function showService(index) {
+const serviceImages = CONFIG.services.map((service) => {
+  const image = new Image();
+  image.id = "service-image";
+  image.alt = service.alt;
+  image.decoding = "async";
+  image.fetchPriority = "low";
+  const source = embedded[service.image] ?? `./assets/${service.image}`;
+  setResponsiveImage(image, source, [640, 960, 1280], "(max-width:700px) 92vw, min(62vw, 960px)");
+  return image;
+});
+let requestedService = 0;
+
+function renderService(index) {
   const service = CONFIG.services[index];
   [...servicesList.children].forEach((option, i) => {
     option.setAttribute("aria-pressed", String(i === index));
@@ -649,8 +680,20 @@ function showService(index) {
   serviceTitle.textContent = service.name;
   serviceDescription.textContent = service.description;
   serviceTools.textContent = service.tools.join(" · ");
-  serviceImage.alt = service.alt;
-  serviceImage.src = embedded[service.image] ?? `./assets/${service.image}`;
+  const image = serviceImages[index];
+  serviceImage.replaceWith(image);
+  serviceImage = image;
+}
+
+async function showService(index) {
+  requestedService = index;
+  const image = serviceImages[index];
+  try {
+    await image.decode();
+  } catch {
+    if (!image.naturalWidth) return;
+  }
+  if (requestedService === index) renderService(index);
 }
 
 CONFIG.services.forEach((service, i) => {
@@ -664,21 +707,15 @@ CONFIG.services.forEach((service, i) => {
   option.addEventListener("click", () => showService(i));
   servicesList.append(option);
 });
-showService(0);
+renderService(0);
+for (const image of serviceImages) image.decode().catch(() => {});
 
 /* ---------- Client logo loop ---------- */
 const clientTrack = $(".clients-track");
-const clientControl = $(".clients-control");
 const clientDuplicate = clientTrack.firstElementChild.cloneNode(true);
 clientDuplicate.setAttribute("aria-hidden", "true");
 clientTrack.append(clientDuplicate);
 clientTrack.classList.add("is-looping");
-clientControl.hidden = false;
-clientControl.addEventListener("click", () => {
-  const paused = clientTrack.classList.toggle("is-paused");
-  clientControl.setAttribute("aria-label", paused ? "Play client logos" : "Pause client logos");
-  clientControl.firstElementChild.textContent = paused ? "▶" : "Ⅱ";
-});
 
 /* ---------- Contact ---------- */
 const contactLinks = $("#contact-links");
@@ -721,6 +758,28 @@ function countUp(el){
 
 /* ---------- Nav background after the hero ---------- */
 const nav = $("#nav"), heroEl = $("#hero");
+const menuButton = $(".menu-toggle");
+const mainMenu = $("#main-menu");
+const mobileMenu = matchMedia("(max-width:700px)");
+function setMenuOpen(open) {
+  menuButton.setAttribute("aria-expanded", String(open));
+}
+menuButton.addEventListener("click", () => setMenuOpen(menuButton.getAttribute("aria-expanded") === "false"));
+mainMenu.addEventListener("click", (event) => {
+  if (!mobileMenu.matches || !event.target.closest("a")) return;
+  menuButton.focus({preventScroll: true});
+  setMenuOpen(false);
+});
+document.addEventListener("click", (event) => {
+  if (!nav.contains(event.target)) setMenuOpen(false);
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape" || menuButton.getAttribute("aria-expanded") !== "true") return;
+  menuButton.focus();
+  setMenuOpen(false);
+});
+mobileMenu.addEventListener("change", () => setMenuOpen(false));
+
 function onScroll(){ nav.classList.toggle("solid", scrollY > heroEl.offsetHeight - 90); }
 addEventListener("scroll", onScroll, {passive: true});
 addEventListener("resize", onScroll);
