@@ -1,4 +1,5 @@
 import * as THREE from "./three.js?v=954c1c22";
+import {MeshoptDecoder} from "./meshopt_decoder.js?v=3cf7dd4c";
 import {GLTFLoader} from "./loader.js?v=c6adf90e";
 
 const v = (x,y,z) => new THREE.Vector3(x,y,z);
@@ -595,7 +596,7 @@ export async function startWorkshop(studio, talk, intro, motion, models, onFirst
   });
 
   /* ----- Load ----- */
-  const loader = new GLTFLoader();
+  const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
   const [model, room] = await Promise.all([loader.parseAsync(models[0], ""), loader.parseAsync(models[1], "")]);
 
   /* ----- Baked room: show the Blender bake exactly, no live lighting ----- */

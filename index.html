@@ -5,7 +5,7 @@
 (function(){var c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
 var weak=!!(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||"")))||!!(navigator.deviceMemory&&navigator.deviceMemory<=1);
 window.__keepPoster=weak;if(weak)return;
-var h=document.head;[["modulepreload","./assets/js/three.js?v=954c1c22"],["modulepreload","./assets/js/geometry.js?v=d89cfac0"],["modulepreload","./assets/js/loader.js?v=c6adf90e"],["modulepreload","./assets/js/workshop.js?v=03e4d38a"],["preload","./assets/warrior-v2.glb.1.bin"],["preload","./assets/warrior-v2.glb.2.bin"],["preload","./assets/workshop-room-v2-tall.glb.1.bin"],["preload","./assets/workshop-room-v2-tall.glb.2.bin"]].forEach(function(a){var l=document.createElement("link");l.rel=a[0];if(a[0]==="preload"){l.as="fetch";l.crossOrigin="anonymous"}l.href=a[1];h.appendChild(l)})})();
+var h=document.head;[["modulepreload","./assets/js/three.js?v=954c1c22"],["modulepreload","./assets/js/geometry.js?v=d89cfac0"],["modulepreload","./assets/js/loader.js?v=c6adf90e"],["modulepreload","./assets/js/meshopt_decoder.js?v=3cf7dd4c"],["modulepreload","./assets/js/workshop.js?v=7c15e403"],["preload","./assets/warrior-v3.glb.1.bin"],["preload","./assets/workshop-room-v3.glb.1.bin"]].forEach(function(a){var l=document.createElement("link");l.rel=a[0];if(a[0]==="preload"){l.as="fetch";l.crossOrigin="anonymous"}l.href=a[1];h.appendChild(l)})})();
 </script>
 
 <meta name="description" content="Kherad: senior game artist and animator. 2D and 3D characters, rigging and animation for games and the real-time web.">
@@ -558,10 +558,10 @@ const INTRO = "Hey, I'm Kherad. I'm a game artist. I design characters and game 
 
 /* ============================================================ */
 function importEmbeddedWorkshop() {
-  return import("./assets/js/workshop.js?v=03e4d38a");
+  return import("./assets/js/workshop.js?v=7c15e403");
 }
 const embedded = JSON.parse(document.querySelector("#embedded-assets").textContent);
-const compressedAssets = {"warrior.glb":["./assets/warrior-v2.glb.1.bin","./assets/warrior-v2.glb.2.bin"],"workshop-room.glb":["./assets/workshop-room-v2-tall.glb.1.bin","./assets/workshop-room-v2-tall.glb.2.bin"]};
+const compressedAssets = {"warrior.glb":["./assets/warrior-v3.glb.1.bin"],"workshop-room.glb":["./assets/workshop-room-v3.glb.1.bin"]};
 const assetProgress = {};
 function setAssetProgress(name, value) { assetProgress[name] = value; }
 async function readCompressedAsset(name, signal) {
@@ -865,13 +865,13 @@ function showIntroProgress(value) {
   introCount.textContent = value;
   introLoader.style.setProperty("--intro-progress", value / 100);
 }
-// Real progress: models are ~3.9 MB compressed; code and scene start-up fill the rest.
-const MODEL_BYTES = 3.9e6;
+// Real progress: models are ~1.8 MB compressed; code and scene start-up fill the rest.
+const MODEL_BYTES = 1.84e6;
 let sceneStage = 0;
 let shownProgress = 0;
 const introTicker = setInterval(() => {
-  const bytes = (typeof assetProgress["warrior.glb"] === "number" ? assetProgress["warrior.glb"] : assetProgress["warrior.glb"] === "done" ? 2.36e6 : 0)
-    + (typeof assetProgress["workshop-room.glb"] === "number" ? assetProgress["workshop-room.glb"] : assetProgress["workshop-room.glb"] === "done" ? 1.5e6 : 0);
+  const bytes = (typeof assetProgress["warrior.glb"] === "number" ? assetProgress["warrior.glb"] : assetProgress["warrior.glb"] === "done" ? 0.78e6 : 0)
+    + (typeof assetProgress["workshop-room.glb"] === "number" ? assetProgress["workshop-room.glb"] : assetProgress["workshop-room.glb"] === "done" ? 1.06e6 : 0);
   const target = Math.min(0.9, bytes / MODEL_BYTES * 0.8 + sceneStage * 0.1);
   shownProgress += (target * 100 - shownProgress) * 0.12;
   const idle = Math.round(Math.min(35, 35 * (1 - Math.exp(-(performance.now() - introStart) / 1500))));
