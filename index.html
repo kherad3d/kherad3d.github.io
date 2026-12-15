@@ -147,7 +147,7 @@ a:focus-visible,button:focus-visible{outline:1.5px solid var(--accent);outline-o
 .line-head h2{font:700 clamp(1.8rem,3.3vw,2.6rem)/1 "Barlow Condensed",var(--display);letter-spacing:.01em;text-transform:uppercase;color:#f5e9df}
 
 /* ---------- Latest projects ---------- */
-#work{padding-top:clamp(40px,6.8vw,104px)}
+#work{padding-top:clamp(40px,6.8vw,104px);overflow-x:clip}
 .work-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(12px,1.45vw,22px)}
 .project{position:relative;isolation:isolate;display:block;overflow:hidden;text-align:left;aspect-ratio:1.9;border:1px solid var(--line-2);border-radius:clamp(12px,1.5vw,20px);background:var(--card)}
 .project:first-child{grid-row:span 2;aspect-ratio:auto}
@@ -845,6 +845,7 @@ if (!motion.matches && "IntersectionObserver" in window) {
   const pendingCards = [...document.querySelectorAll(".project.reveal")];
   /* Explicit Web Animations instead of a CSS transition: iOS Safari sometimes skipped the transition
      and showed the card already finished. Images are decoded first so the layer is never painted empty. */
+  const wideCards = matchMedia("(min-width:701px)");
   const revealCard = (el, delay) => {
     const imgs = [...el.querySelectorAll("img")];
     Promise.race([Promise.all(imgs.map(imageReady)), new Promise((r) => setTimeout(r, 350))]).then(() =>
@@ -853,7 +854,11 @@ if (!motion.matches && "IntersectionObserver" in window) {
         el.classList.add("in");
         if (!el.animate) return;
         const ease = "cubic-bezier(.22,.9,.3,1)";
-        el.animate([{opacity: 0, transform: "translate3d(0,64px,0) scale(.96)"}, {opacity: 1, transform: "none"}],
+        /* Wide layout: the big card on the left slides in from the left, the two on the right from the right. */
+        const from = wideCards.matches
+          ? `translate3d(${el.matches(":first-child") ? "-72px" : "72px"},0,0) scale(.97)`
+          : "translate3d(0,64px,0) scale(.96)";
+        el.animate([{opacity: 0, transform: from}, {opacity: 1, transform: "none"}],
           {duration: 1400, delay, easing: ease, fill: "backwards"});
         if (cover) cover.animate([{scale: "1.14"}, {scale: "1"}], {duration: 2200, delay, easing: ease, fill: "backwards"});
       })));
@@ -862,12 +867,22 @@ if (!motion.matches && "IntersectionObserver" in window) {
   const checkCards = () => {
     cardsQueued = false;
     const vh = (window.visualViewport && window.visualViewport.height) || innerHeight;
-    let k = 0;
-    for (const el of pendingCards.slice()) {
+    const seen = (el) => {
       const r = el.getBoundingClientRect();
-      if (r.top < vh - Math.min(150, r.height * .35) && r.bottom > 0) {
-        pendingCards.splice(pendingCards.indexOf(el), 1);
-        revealCard(el, k++ * 120);
+      return r.top < vh - Math.min(150, r.height * .35) && r.bottom > 0;
+    };
+    if (wideCards.matches) {
+      /* Side by side: all cards enter together once the row is on screen, a few hundredths apart. */
+      if (pendingCards.length && seen(pendingCards[0])) {
+        pendingCards.splice(0).forEach((el, i) => revealCard(el, [0, 90, 170][i] || 170));
+      }
+    } else {
+      let k = 0;
+      for (const el of pendingCards.slice()) {
+        if (seen(el)) {
+          pendingCards.splice(pendingCards.indexOf(el), 1);
+          revealCard(el, k++ * 120);
+        }
       }
     }
     if (!pendingCards.length) removeEventListener("scroll", queueCards);
