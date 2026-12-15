@@ -280,9 +280,9 @@ dialog[open]{animation:dlg .7s var(--ease)}
 .motion .reveal{opacity:0;transform:translate3d(0,56px,0) scale(.97);transition:opacity 1.3s var(--fade) var(--rd,0s),transform 1.8s var(--glide) var(--rd,0s)}
 .motion .reveal.in{opacity:1;transform:none}
 .motion .line-head.reveal,.motion .clients-head.reveal{transform:none}
-.motion .project.reveal{--project-rise:16px;opacity:0;transform:translate3d(0,var(--project-rise),0);transition:opacity .9s ease-in-out,transform .9s ease-in-out}
-.motion .project.reveal.in{opacity:1;transform:translate3d(0,0,0)}
-.motion .project.reveal .project-cover{scale:1.06;transition:transform .75s var(--ease),scale .95s var(--glide),opacity .45s ease-out}
+.motion .project.reveal{opacity:.001;transform:translate3d(0,64px,0) scale(.96);will-change:opacity,transform;transition:opacity 1.3s var(--fade) var(--rd,0s),transform 1.8s var(--glide) var(--rd,0s)}
+.motion .project.reveal.in{opacity:1;transform:none;will-change:auto}
+.motion .project.reveal .project-cover{scale:1.14;transition:transform .75s var(--ease),scale 2.2s var(--glide) var(--rd,0s),opacity 1s var(--fade)}
 .motion .project-cover:not(.ready),.motion .project .project-title-image:not(.ready){opacity:0}
 .motion .project .project-title-image{transition:opacity 1s var(--fade) .15s}
 .motion .project .project-title.has-art .project-title-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -830,51 +830,38 @@ if (!motion.matches && "IntersectionObserver" in window) {
     const batch = entries.filter((entry) => entry.isIntersecting);
     batch.forEach((entry, k) => {
       const el = entry.target;
+      if (el.matches(".project")) return;
       io.unobserve(el);
       el.style.setProperty("--rd", (k * 0.12).toFixed(2) + "s");
-      Promise.all([introDone, sectionImagesReady(el)]).then(() => requestAnimationFrame(() => {
+      Promise.all([introDone, el.matches(".project") ? 0 : sectionImagesReady(el)]).then(() => requestAnimationFrame(() => {
         el.classList.add("in");
         el.querySelectorAll("[data-count]").forEach(countUp);
       }));
     });
   }, {threshold: .12, rootMargin: "0px 0px -6% 0px"});
-  document.querySelectorAll(".reveal:not(.project),.split").forEach((el) => io.observe(el));
-  // Use the visible viewport so Safari's collapsing toolbar cannot shift the trigger.
-  const viewport = window.visualViewport;
-  const pendingCards = new Set(document.querySelectorAll(".project.reveal"));
-  let cardFrame = 0;
-
-  function checkCards() {
-    cardFrame = 0;
-    const top = viewport?.offsetTop ?? 0;
-    const bottom = top + (viewport?.height ?? innerHeight);
-    for (const card of pendingCards) {
-      const bounds = card.getBoundingClientRect();
-      const rise = Number.parseFloat(getComputedStyle(card).getPropertyValue("--project-rise")) || 0;
-      const visibleHeight = Math.min(bounds.bottom - rise, bottom) - Math.max(bounds.top - rise, top);
-      if (visibleHeight < bounds.height / 3) continue;
-      pendingCards.delete(card);
-      card.classList.add("in");
+  document.querySelectorAll(".reveal,.split").forEach((el) => io.observe(el));
+  /* Project cards are revealed from the real scroll position (visual viewport), not IntersectionObserver:
+     on iPhone the observer fired well before the card was on screen, so it finished animating off-screen. */
+  const pendingCards = [...document.querySelectorAll(".project.reveal")];
+  let cardsQueued = false;
+  const checkCards = () => {
+    cardsQueued = false;
+    const vh = (window.visualViewport && window.visualViewport.height) || innerHeight;
+    let k = 0;
+    for (const el of pendingCards.slice()) {
+      const r = el.getBoundingClientRect();
+      if (r.top < vh - Math.min(150, r.height * .35) && r.bottom > 0) {
+        pendingCards.splice(pendingCards.indexOf(el), 1);
+        el.style.setProperty("--rd", (k++ * 0.12).toFixed(2) + "s");
+        el.classList.add("in");
+      }
     }
-    if (!pendingCards.size) {
-      removeEventListener("scroll", queueCards);
-      removeEventListener("resize", queueCards);
-      viewport?.removeEventListener("scroll", queueCards);
-      viewport?.removeEventListener("resize", queueCards);
-    }
-  }
-
-  function queueCards() {
-    if (!cardFrame) cardFrame = requestAnimationFrame(checkCards);
-  }
-
-  introDone.then(() => {
-    addEventListener("scroll", queueCards, { passive: true });
-    addEventListener("resize", queueCards);
-    viewport?.addEventListener("scroll", queueCards, { passive: true });
-    viewport?.addEventListener("resize", queueCards);
-    queueCards();
-  });
+    if (!pendingCards.length) removeEventListener("scroll", queueCards);
+  };
+  const queueCards = () => { if (!cardsQueued) { cardsQueued = true; requestAnimationFrame(checkCards); } };
+  addEventListener("scroll", queueCards, {passive: true});
+  addEventListener("resize", queueCards);
+  introDone.then(queueCards);
 } else {
   document.querySelectorAll("[data-count]").forEach((el) => { el.firstChild.textContent = el.dataset.count; });
 }
