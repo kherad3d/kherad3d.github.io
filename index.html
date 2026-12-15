@@ -280,9 +280,9 @@ dialog[open]{animation:dlg .7s var(--ease)}
 .motion .reveal{opacity:0;transform:translate3d(0,56px,0) scale(.97);transition:opacity 1.3s var(--fade) var(--rd,0s),transform 1.8s var(--glide) var(--rd,0s)}
 .motion .reveal.in{opacity:1;transform:none}
 .motion .line-head.reveal,.motion .clients-head.reveal{transform:none}
-.motion .project.reveal{opacity:.001;transform:translate3d(0,64px,0) scale(.96);will-change:opacity,transform;transition:opacity 1.3s var(--fade) var(--rd,0s),transform 1.8s var(--glide) var(--rd,0s)}
-.motion .project.reveal.in{opacity:1;transform:none;will-change:auto}
-.motion .project.reveal .project-cover{scale:1.14;transition:transform .75s var(--ease),scale 2.2s var(--glide) var(--rd,0s),opacity 1s var(--fade)}
+.motion .project.reveal{opacity:0;transform:translate3d(0,64px,0) scale(.96)}
+.motion .project.reveal.in{opacity:1;transform:none}
+.motion .project.reveal .project-cover{scale:1.14;transition:transform .75s var(--ease),opacity 1s var(--fade)}
 .motion .project-cover:not(.ready),.motion .project .project-title-image:not(.ready){opacity:0}
 .motion .project .project-title-image{transition:opacity 1s var(--fade) .15s}
 .motion .project .project-title.has-art .project-title-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -843,6 +843,21 @@ if (!motion.matches && "IntersectionObserver" in window) {
   /* Project cards are revealed from the real scroll position (visual viewport), not IntersectionObserver:
      on iPhone the observer fired well before the card was on screen, so it finished animating off-screen. */
   const pendingCards = [...document.querySelectorAll(".project.reveal")];
+  /* Explicit Web Animations instead of a CSS transition: iOS Safari sometimes skipped the transition
+     and showed the card already finished. Images are decoded first so the layer is never painted empty. */
+  const revealCard = (el, delay) => {
+    const imgs = [...el.querySelectorAll("img")];
+    Promise.race([Promise.all(imgs.map(imageReady)), new Promise((r) => setTimeout(r, 350))]).then(() =>
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        const cover = el.querySelector(".project-cover");
+        el.classList.add("in");
+        if (!el.animate) return;
+        const ease = "cubic-bezier(.22,.9,.3,1)";
+        el.animate([{opacity: 0, transform: "translate3d(0,64px,0) scale(.96)"}, {opacity: 1, transform: "none"}],
+          {duration: 1400, delay, easing: ease, fill: "backwards"});
+        if (cover) cover.animate([{scale: "1.14"}, {scale: "1"}], {duration: 2200, delay, easing: ease, fill: "backwards"});
+      })));
+  };
   let cardsQueued = false;
   const checkCards = () => {
     cardsQueued = false;
@@ -852,8 +867,7 @@ if (!motion.matches && "IntersectionObserver" in window) {
       const r = el.getBoundingClientRect();
       if (r.top < vh - Math.min(150, r.height * .35) && r.bottom > 0) {
         pendingCards.splice(pendingCards.indexOf(el), 1);
-        el.style.setProperty("--rd", (k++ * 0.12).toFixed(2) + "s");
-        el.classList.add("in");
+        revealCard(el, k++ * 120);
       }
     }
     if (!pendingCards.length) removeEventListener("scroll", queueCards);
