@@ -91,8 +91,8 @@ a:focus-visible,button:focus-visible{outline:1.5px solid var(--accent);outline-o
 .studio-poster{object-fit:cover;object-position:62% 50%;transition:opacity 1s}
 .studio.ready .studio-poster{opacity:0}
 .intro-active .studio-poster{transition:none}
-.intro-loader{position:fixed;inset:0;z-index:80;background:radial-gradient(ellipse at 50% 46%,#2a0d16 0,var(--bg) 62%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(22px,4vh,38px);padding:var(--pad);clip-path:inset(0);transition:clip-path .8s var(--ease);animation:intro-failsafe 20s step-end forwards}
-.intro-loader.done{animation:none;clip-path:inset(0 0 100% 0);pointer-events:none}
+.intro-loader{position:fixed;inset:0;z-index:80;background:radial-gradient(ellipse at 50% 46%,#2a0d16 0,var(--bg) 62%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(22px,4vh,38px);padding:var(--pad);transition:opacity .9s cubic-bezier(.4,0,.2,1);animation:intro-failsafe 20s step-end forwards}
+.intro-loader.done{animation:none;opacity:0;pointer-events:none}
 .intro-stage{position:relative;width:clamp(150px,22vmin,210px);aspect-ratio:1;display:grid;place-items:center;perspective:720px;transition:transform .7s var(--ease),opacity .5s ease}
 .intro-loader.done .intro-stage{transform:scale(.55);opacity:0}
 .intro-cube{--s:clamp(72px,11vmin,100px);position:relative;width:var(--s);height:var(--s);transform-style:preserve-3d;animation:intro-bob 1.8s ease-in-out infinite}
@@ -280,8 +280,13 @@ dialog[open]{animation:dlg .7s var(--ease)}
 .motion .reveal{opacity:0;transform:translate3d(0,56px,0) scale(.97);transition:opacity 1.3s var(--fade) var(--rd,0s),transform 1.8s var(--glide) var(--rd,0s)}
 .motion .reveal.in{opacity:1;transform:none}
 .motion .line-head.reveal,.motion .clients-head.reveal{transform:none}
-.motion .project.reveal{clip-path:inset(7% 4% 7% 4% round clamp(12px,1.5vw,20px));transition:opacity 1.3s var(--fade) var(--rd,0s),transform 1.8s var(--glide) var(--rd,0s),clip-path 1.7s var(--glide) var(--rd,0s)}
-.motion .project.reveal.in{clip-path:inset(0 round clamp(12px,1.5vw,20px))}
+.motion .project.reveal{opacity:.001;transform:translate3d(0,64px,0) scale(.96);will-change:opacity,transform;transition:opacity 1.3s var(--fade) var(--rd,0s),transform 1.8s var(--glide) var(--rd,0s)}
+.motion .project.reveal.in{opacity:1;transform:none;will-change:auto}
+.motion .project.reveal .project-cover{scale:1.14;transition:transform .75s var(--ease),scale 2.2s var(--glide) var(--rd,0s),opacity 1s var(--fade)}
+.motion .project-cover:not(.ready),.motion .project .project-title-image:not(.ready){opacity:0}
+.motion .project .project-title-image{transition:opacity 1s var(--fade) .15s}
+.motion .project .project-title.has-art .project-title-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.motion .project.reveal.in .project-cover{scale:1}
 @keyframes fade-in{from{opacity:0}}
 @keyframes move-up{from{transform:translate3d(0,30px,0)}}
 @keyframes unveil{from{clip-path:inset(0 0 100% 0 round clamp(14px,1.8vw,22px));transform:scale(1.05)}}
@@ -641,7 +646,7 @@ function renderProjectTitle(title, project, compact = false) {
   const label = document.createElement("span");
   label.className = "project-title-label";
   label.textContent = project.name;
-  title.classList.remove("has-image");
+  title.classList.remove("has-image","has-art");
   title.replaceChildren(label);
   if (!project.titleImage) return;
 
@@ -649,12 +654,12 @@ function renderProjectTitle(title, project, compact = false) {
   artwork.className = "project-title-image";
   artwork.alt = "";
   artwork.decoding = "async";
-  artwork.fetchPriority = "low";
   artwork.addEventListener("load", () => {
     if (artwork.parentNode === title) title.classList.add("has-image");
   }, {once: true});
-  artwork.addEventListener("error", () => artwork.remove(), {once: true});
+  artwork.addEventListener("error", () => { artwork.remove(); title.classList.remove("has-art"); }, {once: true});
   title.append(artwork);
+  title.classList.add("has-art");
   const source = embedded[project.titleImage] ?? project.titleImage;
   setResponsiveImage(artwork, source, [400, 600], compact ? "clamp(116px, 12.5vw, 180px)" : "340px");
 }
@@ -683,7 +688,6 @@ CONFIG.projects.slice(0, 3).forEach((project, i) => {
   img.className = "project-cover";
   img.alt = "";
   img.decoding = "async";
-  img.fetchPriority = "low";
   if (project.crop) img.style.objectPosition = project.crop;
   setResponsiveImage(img, embedded[project.cover] ?? project.cover, [640, 960, 1440],
     i === 0 ? "(max-width:700px) 92vw, min(54vw, 825px)" : "(max-width:700px) 92vw, min(39vw, 600px)");
@@ -718,7 +722,6 @@ const serviceImages = CONFIG.services.map((service) => {
   image.id = "service-image";
   image.alt = service.alt;
   image.decoding = "async";
-  image.fetchPriority = "low";
   const source = embedded[service.image] ?? `./assets/${service.image}`;
   setResponsiveImage(image, source, [640, 960, 1280], "(max-width:700px) 92vw, min(62vw, 960px)");
   return image;
@@ -808,6 +811,7 @@ function warmImages() {
     if (img.complete && img.naturalWidth && img.decode) img.decode().catch(() => {});
   }
 }
+document.querySelectorAll(".project-cover,.project-title-image").forEach((img) => imageReady(img).then(() => img.classList.add("ready")));
 document.querySelectorAll(".line-head h2,.clients-head h2").forEach((h) => {
   if (h.querySelector(".title-line")) return;
   const text = h.textContent.trim(), outer = document.createElement("span"), inner = document.createElement("span");
@@ -959,7 +963,7 @@ function finishIntro() {
   document.body.classList.remove("intro-active");
   window.__introResolve && window.__introResolve();
   setTimeout(warmImages, 400);
-  setTimeout(() => { introLoader.hidden = true; }, 850);
+  setTimeout(() => { introLoader.hidden = true; }, 1000);
 }
 addEventListener("pagehide", () => {
   stopIntro();
