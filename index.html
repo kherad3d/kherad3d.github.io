@@ -689,8 +689,12 @@ CONFIG.projects.slice(0, 3).forEach((project, i) => {
   img.alt = "";
   img.decoding = "async";
   if (project.crop) img.style.objectPosition = project.crop;
-  setResponsiveImage(img, embedded[project.cover] ?? project.cover, [640, 960, 1440],
-    i === 0 ? "(max-width:700px) 92vw, min(54vw, 825px)" : "(max-width:700px) 92vw, min(39vw, 600px)");
+  {
+    const cover = embedded[project.cover] ?? project.cover;
+    img.sizes = i === 0 ? "(max-width:700px) 92vw, min(54vw, 825px)" : "(max-width:700px) 92vw, min(39vw, 600px)";
+    img.srcset = [480, 720].map((w) => cover.replace(/\.webp$/, `-card${w}.webp ${w}w`)).join(", ");
+    img.src = cover.replace(/\.webp$/, "-card720.webp");
+  }
   card.prepend(img);
   card.addEventListener("click", () => openProject(project, card));
   list.append(card);
