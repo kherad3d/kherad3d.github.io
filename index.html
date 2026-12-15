@@ -91,14 +91,37 @@ a:focus-visible,button:focus-visible{outline:1.5px solid var(--accent);outline-o
 .studio-poster{object-fit:cover;object-position:62% 50%;transition:opacity 1s}
 .studio.ready .studio-poster{opacity:0}
 .intro-active .studio-poster{transition:none}
-.intro-loader{position:fixed;inset:0;z-index:80;background:var(--bg);display:flex;flex-direction:column;justify-content:flex-end;padding:var(--pad);clip-path:inset(0);transition:clip-path .7s var(--ease);animation:intro-failsafe 6s step-end forwards}
+.intro-loader{position:fixed;inset:0;z-index:80;background:radial-gradient(ellipse at 50% 46%,#2a0d16 0,var(--bg) 62%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(22px,4vh,38px);padding:var(--pad);clip-path:inset(0);transition:clip-path .8s var(--ease);animation:intro-failsafe 20s step-end forwards}
 .intro-loader.done{animation:none;clip-path:inset(0 0 100% 0);pointer-events:none}
-.intro-row{display:flex;margin-top:18px;justify-content:space-between;align-items:flex-end;gap:20px}
-.intro-count{font:600 clamp(5rem,17vw,15rem)/.8 var(--display);letter-spacing:-.06em;font-variant-numeric:tabular-nums}
-.intro-bar{height:1px;background:var(--line);margin-top:28px;overflow:hidden}
-.intro-bar i{display:block;height:100%;background:var(--text);transform-origin:left;transform:scaleX(var(--intro-progress,0));transition:transform .2s linear}
+.intro-stage{position:relative;width:clamp(170px,24vmin,240px);aspect-ratio:1;display:grid;place-items:center;perspective:720px;transition:transform .7s var(--ease),opacity .5s ease}
+.intro-loader.done .intro-stage{transform:scale(.55);opacity:0}
+.intro-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.intro-ring circle{fill:none;stroke-width:1.6}
+.intro-ring .ring-track{stroke:var(--line-2)}
+.intro-ring .ring-fill{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--intro-progress,0) * 100);transition:stroke-dashoffset .35s linear;filter:drop-shadow(0 0 6px #cf2347aa)}
+.intro-cube{--s:clamp(54px,7.4vmin,74px);position:relative;width:var(--s);height:var(--s);transform-style:preserve-3d;animation:intro-bob 3.2s ease-in-out infinite}
+.intro-cube .cube{position:absolute;inset:0;transform-style:preserve-3d;animation:intro-spin 7s linear infinite}
+.intro-cube .cube.inner{inset:25%;animation-duration:4.2s;animation-direction:reverse}
+.intro-cube .cube i{position:absolute;inset:0;border:1.5px solid #e23a5ccc;background:linear-gradient(135deg,#cf234726,#ffffff08);box-shadow:inset 0 0 16px #cf234740,0 0 12px #cf234733}
+.intro-cube .cube.inner i{border-color:#f4e9e3b0;background:linear-gradient(135deg,#ffffff1c,#cf23472b)}
+.intro-cube .cube i:nth-child(1){transform:translateZ(calc(var(--s)/2))}
+.intro-cube .cube i:nth-child(2){transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
+.intro-cube .cube i:nth-child(3){transform:rotateY(90deg) translateZ(calc(var(--s)/2))}
+.intro-cube .cube i:nth-child(4){transform:rotateY(-90deg) translateZ(calc(var(--s)/2))}
+.intro-cube .cube i:nth-child(5){transform:rotateX(90deg) translateZ(calc(var(--s)/2))}
+.intro-cube .cube i:nth-child(6){transform:rotateX(-90deg) translateZ(calc(var(--s)/2))}
+.intro-cube .cube.inner i:nth-child(n){--h:calc(var(--s)/4)}
+.intro-cube .cube.inner i:nth-child(1){transform:translateZ(var(--h))}
+.intro-cube .cube.inner i:nth-child(2){transform:rotateY(180deg) translateZ(var(--h))}
+.intro-cube .cube.inner i:nth-child(3){transform:rotateY(90deg) translateZ(var(--h))}
+.intro-cube .cube.inner i:nth-child(4){transform:rotateY(-90deg) translateZ(var(--h))}
+.intro-cube .cube.inner i:nth-child(5){transform:rotateX(90deg) translateZ(var(--h))}
+.intro-cube .cube.inner i:nth-child(6){transform:rotateX(-90deg) translateZ(var(--h))}
+.intro-label{margin:0;opacity:.8}
+@keyframes intro-spin{from{transform:rotateX(-28deg) rotateY(0) rotateZ(0)}to{transform:rotateX(-28deg) rotateY(360deg) rotateZ(0)}}
+@keyframes intro-bob{50%{transform:translateY(-8px)}}
 @keyframes intro-failsafe{to{visibility:hidden;pointer-events:none}}
-@media(prefers-reduced-motion:reduce){.intro-loader:not(.done){animation:intro-failsafe 6s step-end forwards!important}}
+@media(prefers-reduced-motion:reduce){.intro-cube,.intro-cube .cube{animation:none!important}.intro-cube .cube{transform:rotateX(-28deg) rotateY(35deg)}}
 .studio:not(.ready) #scene{visibility:hidden}
 .shade{--ceiling-color:#140b0e;--ceiling-fade-depth:38%;position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(90deg,#0d0508cc 0%,#0d050880 26%,transparent 50%),linear-gradient(0deg,var(--bg) 0%,transparent 16%)}
@@ -257,10 +280,18 @@ dialog[open]{animation:dlg .7s var(--ease)}
 .close:hover{background:var(--text);color:var(--bg)}
 
 /* ---------- Reveal ---------- */
-.motion .reveal{opacity:0;transform:translateY(50px);transition:opacity 1s var(--ease),transform 1.3s var(--ease)}
+.motion .reveal{opacity:0;transform:translate3d(0,56px,0) scale(.97);transition:opacity 1s var(--ease) var(--rd,0s),transform 1.5s var(--ease) var(--rd,0s)}
 .motion .reveal.in{opacity:1;transform:none}
-.motion :is(.project,.services-layout,.about,.clients-rail).reveal{transition-duration:.35s,.45s;transform:translateY(14px)}
-.motion :is(.project,.services-layout,.about,.clients-rail).reveal.in{transform:none}
+.motion .project.reveal{clip-path:inset(7% 4% 7% 4% round clamp(12px,1.5vw,20px));transition:opacity 1s var(--ease) var(--rd,0s),transform 1.5s var(--ease) var(--rd,0s),clip-path 1.4s var(--ease) var(--rd,0s)}
+.motion .project.reveal.in{clip-path:inset(0 round clamp(12px,1.5vw,20px))}
+@keyframes rise{from{opacity:0;transform:translate3d(0,26px,0)}}
+@keyframes unveil{from{opacity:0;clip-path:inset(0 0 100% 0 round clamp(14px,1.8vw,22px));transform:scale(1.05)}}
+.motion .stats:not(.in) .stat,.motion .clients-rail:not(.in) .client-mark,.motion .services-layout:not(.in) .service-option,.motion .about:not(.in) .about-copy>*{opacity:0}
+.motion .stats.in .stat{animation:rise 1s var(--ease) calc(var(--i,0) * 110ms + .15s) both}
+.motion .clients-rail.in .client-mark{animation:rise .9s var(--ease) calc(var(--i,0) * 70ms + .3s) both}
+.motion .services-layout.in .service-option{animation:rise 1s var(--ease) calc(var(--i,0) * 90ms + .2s) both}
+.motion .about.in .about-copy>*{animation:rise 1s var(--ease) calc(var(--i,0) * 110ms + .15s) both}
+.motion .about.in .about-art{animation:unveil 1.5s var(--ease) .25s both}
 .split-line{display:block;overflow:hidden;padding-bottom:.06em}
 .split-line>span{display:block}
 .motion .split .split-line>span{transform:translateY(105%);transition:transform 1.2s var(--ease)}
@@ -325,9 +356,11 @@ dialog[open]{animation:dlg .7s var(--ease)}
 <a class="skip" href="#work">Skip to work</a>
 <div class="grain" aria-hidden="true"></div>
 <div class="intro-loader" id="intro-loader" aria-hidden="true">
-  <div class="intro-row"><span class="label">Kherad — Portfolio 2026</span><span class="label">Loading the workshop</span></div>
-  <div class="intro-row"><span class="intro-count" id="intro-count">0</span></div>
-  <div class="intro-bar"><i></i></div>
+  <div class="intro-stage">
+    <svg class="intro-ring" viewBox="0 0 200 200" focusable="false"><circle class="ring-track" cx="100" cy="100" r="96" pathLength="100"/><circle class="ring-fill" cx="100" cy="100" r="96" pathLength="100"/></svg>
+    <div class="intro-cube"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cube inner"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  </div>
+  <p class="label intro-label">Kherad — Loading the workshop</p>
 </div>
 
 <header class="nav" id="nav">
@@ -749,15 +782,44 @@ CONFIG.links.forEach((l) => {
   contactLinks.append(a);
 });
 /* ---------- Reveal on scroll + counters ---------- */
+// Sections start their animation only after the intro is gone and their images are decoded,
+// so nothing pops in half-loaded while scrolling.
+const introDone = new Promise((resolve) => { window.__introResolve = resolve; });
+function imageReady(img) {
+  return new Promise((resolve) => {
+    if (!img.getAttribute("src")) return resolve();
+    const decode = () => (img.decode ? img.decode().then(resolve, resolve) : resolve());
+    if (img.complete && img.naturalWidth) return decode();
+    img.addEventListener("load", decode, {once: true});
+    img.addEventListener("error", resolve, {once: true});
+  });
+}
+const sectionImagesReady = (el) => Promise.race([
+  Promise.all([...el.querySelectorAll("img")].map(imageReady)),
+  new Promise((resolve) => setTimeout(resolve, 4000))
+]);
+function warmImages() {
+  for (const img of document.images) {
+    try { img.fetchPriority = "auto"; } catch (e) {}
+    if (img.complete && img.naturalWidth && img.decode) img.decode().catch(() => {});
+  }
+}
+for (const sel of [".stats .stat", ".clients-list > li", ".service-option", ".about-copy > *"]) {
+  document.querySelectorAll(sel).forEach((el, i) => el.style.setProperty("--i", i));
+}
 if (!motion.matches && "IntersectionObserver" in window) {
   document.body.classList.add("motion");
   const io = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add("in");
-      io.unobserve(entry.target);
-      entry.target.querySelectorAll("[data-count]").forEach(countUp);
-    }
+    const batch = entries.filter((entry) => entry.isIntersecting);
+    batch.forEach((entry, k) => {
+      const el = entry.target;
+      io.unobserve(el);
+      el.style.setProperty("--rd", (k * 0.12).toFixed(2) + "s");
+      Promise.all([introDone, sectionImagesReady(el)]).then(() => requestAnimationFrame(() => {
+        el.classList.add("in");
+        el.querySelectorAll("[data-count]").forEach(countUp);
+      }));
+    });
   }, {threshold: .12, rootMargin: "0px 0px -6% 0px"});
   document.querySelectorAll(".reveal,.split").forEach((el) => io.observe(el));
 } else {
@@ -858,11 +920,10 @@ hello.addEventListener("click", () => {
     if (talk.active) speakWithBrowserVoice();
   });
 });
-const introLoader = $("#intro-loader"), introCount = $("#intro-count");
+const introLoader = $("#intro-loader");
 const introStart = performance.now();
 let introFinished = false;
 function showIntroProgress(value) {
-  introCount.textContent = value;
   introLoader.style.setProperty("--intro-progress", value / 100);
 }
 // Real progress: models are ~1.8 MB compressed; code and scene start-up fill the rest.
@@ -887,7 +948,9 @@ function finishIntro() {
   showIntroProgress(100);
   introLoader.classList.add("done");
   document.body.classList.remove("intro-active");
-  setTimeout(() => { introLoader.hidden = true; }, 750);
+  window.__introResolve && window.__introResolve();
+  setTimeout(warmImages, 400);
+  setTimeout(() => { introLoader.hidden = true; }, 850);
 }
 addEventListener("pagehide", () => {
   stopIntro();
