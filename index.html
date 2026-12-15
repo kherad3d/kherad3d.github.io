@@ -874,7 +874,7 @@ if (!motion.matches && "IntersectionObserver" in window) {
     if (wideCards.matches) {
       /* Side by side: all cards enter together once the row is on screen, a few hundredths apart. */
       if (pendingCards.length && seen(pendingCards[0])) {
-        pendingCards.splice(0).forEach((el, i) => revealCard(el, [0, 90, 170][i] || 170));
+        pendingCards.splice(0).forEach((el, i) => revealCard(el, [0, 180, 340][i] || 340));
       }
     } else {
       let k = 0;
