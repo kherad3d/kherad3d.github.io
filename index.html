@@ -261,6 +261,13 @@ a:focus-visible,button:focus-visible{outline:1.5px solid var(--accent);outline-o
 dialog{width:min(1100px,calc(100% - 24px));max-height:92vh;border:1px solid var(--line-2);border-radius:14px;background:var(--bg-2);color:var(--text);padding:0;overflow:auto}
 dialog::backdrop{background:#050404d9;backdrop-filter:blur(8px)}
 dialog[open]{animation:dlg .7s var(--ease)}
+a.project{color:inherit;text-decoration:none}
+#page-dialog{width:min(1480px,calc(100% - 20px));height:calc(100dvh - 20px);max-height:none;overflow:hidden;background:var(--bg)}
+#page-dialog iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
+#page-dialog .pd-tools{position:absolute;z-index:2;top:12px;right:12px;display:flex;gap:8px}
+#page-dialog .pd-tools a,#page-dialog .pd-tools button{height:44px;min-width:44px;padding:0 16px;border-radius:99px;border:1px solid #ffffff38;background:#150b10b8;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;display:grid;place-items:center;font-size:.85rem;text-decoration:none}
+#page-dialog .pd-tools button{padding:0;width:44px;font-size:1.1rem}
+#page-dialog .pd-tools a:hover,#page-dialog .pd-tools button:hover{background:var(--accent)}
 @keyframes dlg{from{opacity:0;transform:translateY(30px)}}
 .dlg-head{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px clamp(18px,3vw,34px);background:#121010ee;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .dlg-body{padding:clamp(22px,3vw,40px) clamp(18px,3vw,34px) 40px}
@@ -503,6 +510,11 @@ dialog[open]{animation:dlg .7s var(--ease)}
   </div>
 </footer>
 
+<dialog id="page-dialog" aria-label="Project">
+  <div class="pd-tools"><a id="pd-open" href="#" target="_blank" rel="noopener">Open page ↗</a><button type="button" id="pd-close" aria-label="Close project">✕</button></div>
+  <iframe id="pd-frame" title="Project" allow="autoplay; fullscreen"></iframe>
+</dialog>
+
 <dialog id="project-dialog" aria-labelledby="dlg-title">
   <div class="dlg-head"><span class="label" id="dlg-cat"></span><form method="dialog"><button class="close" aria-label="Close project">✕</button></form></div>
   <div class="dlg-body">
@@ -548,7 +560,7 @@ const CONFIG = {
     {label: "YouTube", href: "https://www.youtube.com/@kherad3d"}
   ],
   projects: [
-    {name:"Eldrin", category:"Stylized 3D character", summary:"An armored young knight at a sunset citadel.", categories:["Character","3D Art"],
+    {name:"Eldrin", slug:"eldrin", category:"Stylized 3D character", summary:"An armored young knight at a sunset citadel.", categories:["Character","3D Art"],
      cover:"./assets/projects/eldrin.webp", titleImage:"./assets/projects/eldrin-title.webp", crop:"76% 24%",
      description:"A stylized fantasy knight in gold-trimmed armor, framed by castle towers and waterfalls at sunset."},
     {name:"Oni & Genesis Dragons", category:"Stylized 3D creatures", summary:"Two dragon warriors face off in a moonlit temple.", categories:["Character","Creature Art"],
@@ -666,9 +678,9 @@ function renderProjectTitle(title, project, compact = false) {
 const list = $("#project-list");
 let lastProject;
 CONFIG.projects.slice(0, 3).forEach((project, i) => {
-  const card = document.createElement("button");
+  const card = document.createElement(project.slug ? "a" : "button");
   card.className = "project reveal";
-  card.type = "button";
+  if (project.slug) card.href = `/projects/${project.slug}/`; else card.type = "button";
   card.setAttribute("aria-haspopup", "dialog");
   card.setAttribute("aria-labelledby", `project-title-${i}`);
   card.setAttribute("aria-describedby", `project-summary-${i}`);
@@ -696,7 +708,11 @@ CONFIG.projects.slice(0, 3).forEach((project, i) => {
     img.src = cover.replace(/\.webp$/, "-card720.webp");
   }
   card.prepend(img);
-  card.addEventListener("click", () => openProject(project, card));
+  card.addEventListener("click", (e) => {
+    if (!project.slug) return openProject(project, card);
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;   // new tab / window: a normal link to the full page
+    e.preventDefault(); openPage(project.slug, card);
+  });
   list.append(card);
 });
 
@@ -711,6 +727,28 @@ function openProject(project, el) {
   dialog.showModal();
   dialog.scrollTop = 0;
 }
+/* Project pages open in a wide popup (the real page in a frame, so it is identical); the address bar shows the page URL.
+   Opened in a new tab, or reloaded, the same URL is a normal full page. */
+const pageDialog = $("#page-dialog"), pageFrame = $("#pd-frame");
+let pageOpener = null, pushed = false;
+function openPage(slug, opener) {
+  pageOpener = opener; const url = `/projects/${slug}/`;
+  pageFrame.contentWindow.location.replace(url + "?embed=1"); $("#pd-open").href = url;   /* replace: the frame must not add history entries */
+  pageDialog.showModal(); document.documentElement.style.overflow = "hidden";
+  history.pushState({project: slug}, "", url); pushed = true;
+}
+function closePage(fromPop) {
+  if (!pageDialog.open) return;
+  pageDialog.close();
+  if (!fromPop && pushed) history.back();
+  pushed = false;
+}
+pageDialog.addEventListener("close", () => { pageFrame.contentWindow.location.replace("about:blank"); document.documentElement.style.overflow = ""; pageOpener?.focus({preventScroll: true}); });
+$("#pd-close").addEventListener("click", () => closePage(false));
+pageDialog.addEventListener("cancel", (e) => { e.preventDefault(); closePage(false); });
+pageDialog.addEventListener("click", (e) => { if (e.target === pageDialog) closePage(false); });
+addEventListener("popstate", () => { if (pageDialog.open) closePage(true); });
+
 dialog.addEventListener("close", () => { $("#dlg-media").replaceChildren(); lastProject?.focus(); });
 dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
 

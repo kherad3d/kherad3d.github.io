@@ -214,3 +214,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .cv-chips button.on{background:var(--accent);border-color:var(--accent)}
 @media (max-width:700px){.cv-stage{height:min(74vh,640px)}}
 .cv-stage.orbit{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.cv-stage.orbit:active{cursor:grabbing}
+
+/* Shown inside the home-page popup: no site nav (the popup has its own close button) */
+.embed .nav,.embed .skip,.embed .pj .back{display:none}
+.embed .pj-hero{min-height:clamp(300px,72vh,820px)}
