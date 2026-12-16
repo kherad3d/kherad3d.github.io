@@ -3,9 +3,10 @@ order: 10
 category: Stylized 3D character
 summary: An armored young knight at a sunset citadel.
 hero:
-  image: /assets/projects/eldrin.webp
-  position: "76% 24%"
-  alt: Eldrin, an armored young knight, standing before a sunset citadel
+  image: /assets/projects/eldrin/hero.webp
+  fit: contain
+  bg: "#141517"
+  alt: Stylized Medieval Soldier, lipsync-ready character
 # Fields left empty are not shown. To fill from the artist: Role, Year, Duration, Tools.
 facts:
   Type: "Stylized 3D Character - Real-time / Web"

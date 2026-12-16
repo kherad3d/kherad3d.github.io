@@ -1,5 +1,5 @@
 <article class="pj" data-slug="{{ p.slug }}">
-  <div class="pj-hero wm">
+  <div class="pj-hero wm{% if p.hero.fit == 'contain' %} contain{% endif %}"{% if p.hero.bg %} style="background:{{ p.hero.bg }}"{% endif %}>
   {% if p.hero.video %}
     <video src="{{ p.hero.video }}" {% if hero_src %}poster="{{ hero_src }}"{% endif %} muted loop playsinline preload="metadata" data-loop aria-label="{{ p.hero.alt or p.title }}"></video>
   {% else %}

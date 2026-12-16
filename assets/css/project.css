@@ -187,3 +187,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 .pj .back{margin-bottom:6px}
 .pj.in-dialog .back{display:none}
+
+/* Hero picture that already carries its own title: show whole, centered, on its own background */
+.pj-hero.contain img{object-fit:contain;object-position:50% 50%}
+.pj-hero.contain img{inset:72px 0 0;height:calc(100% - 72px)}
