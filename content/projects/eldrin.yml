@@ -21,6 +21,17 @@ overview:
   tasks: [Modeling, Topology, Texturing, Rigging, Face rig, Real-time web test]
 blocks:
   - type: text
+    title: Live 3D character
+    desc: "The final rig running in real time in your browser."
+  - type: viewer
+    tag: "Interactive 3D"
+    glb: /assets/characters/warrior/warrior.glb
+    look: camera
+    framing: upper
+    lipsync:
+      audio: /assets/characters/warrior/hail-traveler.mp3
+      button: Play voice
+  - type: text
     title: Character turnaround
     desc: "Final model in Blender, front, side and back."
   - type: gallery
@@ -66,20 +77,3 @@ blocks:
     items:
       - {src: /assets/projects/eldrin/face-rig-loop.mp4, tag: "Face rig test", alt: Face rig test}
       - {src: /assets/projects/eldrin/web-test-loop.mp4, tag: "Real-time in browser", alt: Eldrin running in the browser}
-  - type: text
-    title: Live 3D character
-    desc: "The final rig running in real time in your browser."
-  - type: viewer
-    tag: "Interactive 3D"
-    glb: /assets/characters/warrior/warrior.glb
-    look: camera
-    framing: upper
-    lipsync:
-      audio: /assets/characters/warrior/hail-traveler.mp3
-      button: Play voice
-  - type: text
-    title: Lip sync in the browser
-    desc: "Idle animation, eye and head follow, and automatic lipsync from audio."
-  - type: video
-    src: /assets/projects/eldrin/lipsync-test.mp4
-    tag: "Lip sync test"

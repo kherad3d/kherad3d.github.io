@@ -124,9 +124,9 @@ def render_block(b):
         import json
         cfg = dict(site.get("viewer_defaults") or {}); cfg.update({k: v for k, v in b.items() if k not in ("type", "tag", "poster", "caption")})
         poster = f'<img class="cv-poster" src="{esc(b["poster"])}" alt="" loading="lazy" decoding="async">' if b.get("poster") else ""
-        inner = (f'<div class="cv" data-cv="{esc(json.dumps(cfg))}"><div class="cv-stage">{poster}'
-                 f'<button class="cv-load" type="button"><span class="cv-ico">▶</span><span>{esc(b.get("load_label", "Load 3D character"))}</span></button>'
-                 f'<div class="cv-msg" role="status"></div></div><div class="cv-bar"></div></div>')
+        inner = (f'<div class="cv{" loading" if cfg.get("autoload") else ""}" data-cv="{esc(json.dumps(cfg))}"><div class="cv-stage">{poster}'
+                 + (f'<button class="cv-load" type="button"><span class="cv-ico">▶</span><span>{esc(b.get("load_label", "Load 3D character"))}</span></button>' if not cfg.get("autoload") else "")
+                 + f'<div class="cv-msg" role="status">{"Loading 3D character…" if cfg.get("autoload") else ""}</div></div><div class="cv-bar"></div></div>')
         return f'<div class="blk blk-viewer">{frame(inner, b)}</div>'
     if t == "text":
         h = ""

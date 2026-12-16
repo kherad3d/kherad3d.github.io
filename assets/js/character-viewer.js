@@ -82,8 +82,8 @@ class Viewer {
     this.V = Object.assign({}, DEFAULT_VISEMES, this.C.visemes || {});
     this.stage = root.querySelector(".cv-stage"); this.state = "idle"; this.visible = false; this.ready = false;
     this.loadBtn = root.querySelector(".cv-load"); this.bar = root.querySelector(".cv-bar");
-    this.loadBtn.addEventListener("click", () => this.start());
-    if (this.C.autoload) new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); this.start(); } }, {rootMargin: "300px"}).observe(root);
+    if (this.loadBtn) this.loadBtn.addEventListener("click", () => this.start());
+    if (this.C.autoload) new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); this.start(); } }, {rootMargin: "1200px"}).observe(root);
   }
   set(msg) { const m = this.root.querySelector(".cv-msg"); if (m) m.textContent = msg || ""; }
   async start() {
