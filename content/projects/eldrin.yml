@@ -6,7 +6,7 @@ hero:
   image: /assets/projects/eldrin.webp
   position: "76% 24%"
   alt: Eldrin, an armored young knight, standing before a sunset citadel
-# Fields left empty are not shown. Fill these from the Behance project.
+# Fields left empty are not shown. To fill from the artist: Role, Year, Duration, Tools.
 facts:
   Type: Stylized 3D character
   Role:
@@ -17,7 +17,56 @@ overview:
   title: Project overview
   text:
     - A stylized fantasy knight in gold-trimmed armor, framed by castle towers and waterfalls at sunset.
+  tasks: [Modeling, Topology, Texturing, Rigging, Face rig, Real-time web test]
 blocks:
+  - type: text
+    title: Turnaround
+    text: ["Front, side and back views."]
+  - type: gallery
+    cols: 3
+    images:
+      - {src: /assets/projects/eldrin/turnaround-front.webp, alt: Eldrin front view}
+      - {src: /assets/projects/eldrin/turnaround-side.webp, alt: Eldrin side view}
+      - {src: /assets/projects/eldrin/turnaround-back.webp, alt: Eldrin back view}
+  - type: text
+    title: Texturing
+    text: ["Texturing progress and the final PBR maps."]
   - type: image
-    src: /assets/projects/eldrin.webp
-    alt: Eldrin final render
+    src: /assets/projects/eldrin/texturing-2.webp
+    alt: Texturing progress on the character
+  - type: gallery
+    cols: 2
+    images:
+      - {src: /assets/projects/eldrin/texturing-1.webp, alt: Texturing progress, front}
+      - {src: /assets/projects/eldrin/texturing-3.webp, alt: Texturing progress, three-quarter}
+  - type: image
+    src: /assets/projects/eldrin/pbr-maps.webp
+    alt: Base color, metallic, normal and roughness maps
+    caption: Base color, metallic, normal and roughness maps.
+  - type: text
+    title: Topology
+    text: ["Head and body topology."]
+  - type: gallery
+    cols: 2
+    images:
+      - {src: /assets/projects/eldrin/topology-head.webp, alt: Head topology}
+      - {src: /assets/projects/eldrin/topology-body.webp, alt: Body topology}
+  - type: text
+    title: Rigging
+    text: ["Body and face rig controllers."]
+  - type: gallery
+    cols: 2
+    images:
+      - {src: /assets/projects/eldrin/rig-body.webp, alt: Body rig controllers}
+      - {src: /assets/projects/eldrin/rig-face.webp, alt: Face rig controllers}
+  - type: loops
+    cols: 2
+    items:
+      - {src: /assets/projects/eldrin/face-rig-loop.mp4, alt: Face rig test, caption: Face rig test.}
+      - {src: /assets/projects/eldrin/web-test-loop.mp4, alt: Eldrin running in the browser, caption: Real-time test in the browser.}
+  - type: text
+    title: Lip sync in the browser
+    text: ["Audio-driven lip sync running in real time in the browser."]
+  - type: video
+    src: /assets/projects/eldrin/lipsync-test.mp4
+    caption: ARKit blendshape lip sync test.

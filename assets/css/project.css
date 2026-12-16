@@ -80,7 +80,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:1.5px solid var
 .blk{margin:0}
 .blk img,.blk video,.cmp{width:100%;height:auto;border-radius:var(--radius);background:var(--card)}
 .blk figcaption{margin-top:10px;font-size:.86rem;color:var(--muted)}
-.blk-gallery{display:grid;gap:clamp(12px,1.6vw,22px);grid-template-columns:repeat(var(--cols,2),minmax(0,1fr))}
+.blk-gallery{align-items:center;display:grid;gap:clamp(12px,1.6vw,22px);grid-template-columns:repeat(var(--cols,2),minmax(0,1fr))}
+.blk-loops{align-items:start}
 .blk-text{padding-top:clamp(18px,3vw,36px)}
 .blk-text h2{margin-bottom:16px;font:700 clamp(1.4rem,2.4vw,1.9rem)/1 "Barlow Condensed",var(--display);text-transform:uppercase;color:#f5e9df}
 .blk-text .pj-text{max-width:66ch}

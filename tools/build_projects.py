@@ -63,7 +63,9 @@ def caption(b):
 def render_block(b):
     t = b["type"]
     if t == "image":
-        return f'<figure class="blk blk-image">{img_tag(b["src"], b.get("alt", ""))}{caption(b)}</figure>'
+        _, _, wh = image_info(b["src"])
+        cap = f' style="max-width:{wh[0]}px;margin-inline:auto"' if wh and wh[0] < 1180 else ""
+        return f'<figure class="blk blk-image"{cap}>{img_tag(b["src"], b.get("alt", ""))}{caption(b)}</figure>'
     if t == "gallery":
         cols = int(b.get("cols", 2))
         items = "".join(f'<figure class="blk">{img_tag(i["src"], i.get("alt", ""), "(max-width:700px) 92vw, "+str(1180//cols)+"px")}{caption(i)}</figure>' for i in b["images"])
@@ -74,6 +76,14 @@ def render_block(b):
         size = f' width="{wh[0]}" height="{wh[1]}"' if wh else ""
         return (f'<figure class="blk blk-loop"><video muted loop playsinline preload="none" data-loop{poster}{size} '
                 f'aria-label="{esc(b.get("alt", ""))}"><source src="{esc(b["src"])}" type="video/mp4"></video>{caption(b)}</figure>')
+    if t == "loops":  # several silent loops side by side
+        cols = int(b.get("cols", 2)); items = []
+        for i in b["items"]:
+            pu, wh = (i.get("poster"), None) if i.get("poster") else video_poster(i["src"])
+            poster = f' poster="{esc(pu)}"' if pu else ""
+            size = f' width="{wh[0]}" height="{wh[1]}"' if wh else ""
+            items.append(f'<figure class="blk blk-loop"><video muted loop playsinline preload="none" data-loop{poster}{size} aria-label="{esc(i.get("alt", ""))}"><source src="{esc(i["src"])}" type="video/mp4"></video>{caption(i)}</figure>')
+        return f'<div class="blk-gallery blk-loops" style="--cols:{cols}">{"".join(items)}</div>'
     if t == "video":  # normal video with controls
         pu, wh = (b.get("poster"), None) if b.get("poster") else video_poster(b["src"])
         poster = f' poster="{esc(pu)}"' if pu else ""
