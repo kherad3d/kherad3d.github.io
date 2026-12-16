@@ -76,4 +76,5 @@
 
   window.initProjectPage = function (root) { root = root || document; initLoops(root); initCompare(root); initLightbox(root); initNav(); };
   window.initProjectPage(document);
+  if (document.querySelector(".cv")) import("/assets/js/character-viewer.js").then(function (m) { m.initCharacterViewers(document); });
 })();

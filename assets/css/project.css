@@ -191,3 +191,26 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* Hero picture that already carries its own title: show whole, centered, on its own background */
 .pj-hero.contain img{object-fit:contain;object-position:50% 50%}
 .pj-hero.contain img{inset:72px 0 0;height:calc(100% - 72px)}
+
+/* 3D character viewer */
+.cv{position:relative;background:radial-gradient(ellipse at 50% 38%,#2a1c24 0,#130d11 55%,#0b0a0a 100%)}
+.cv-stage{position:relative;height:clamp(440px,78vh,820px);display:grid;place-items:center;touch-action:pan-y}
+.cv-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cv-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.cv.ready .cv-poster{display:none}
+.cv-load{position:relative;z-index:2;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:1px solid #ffffff38;border-radius:999px;background:#150b10a6;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font:600 .95rem/1 var(--body);transition:background .3s}
+.cv-load:hover{background:var(--accent)}
+.cv.loading .cv-load,.cv.ready .cv-load{display:none}
+.cv-msg{position:absolute;left:0;right:0;bottom:84px;text-align:center;font-size:.85rem;color:var(--muted);pointer-events:none}
+.cv.loading .cv-msg{top:50%;bottom:auto;color:#fff}
+.cv-bar{position:absolute;left:0;right:0;bottom:clamp(14px,2.4vw,26px);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;padding:0 14px;z-index:2;pointer-events:none}
+.cv-bar > *{pointer-events:auto}
+.cv-btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--accent);color:#fff;font:600 .95rem/1 var(--body);box-shadow:0 10px 26px #cf234755;transition:transform .3s var(--ease),background .3s}
+.cv-btn:hover{transform:translateY(-2px)}
+.cv-btn.on{background:#8f1a35}
+.cv-ico{font-size:.8rem}
+.cv-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.cv-chips button{min-height:38px;padding:0 15px;border:1px solid #ffffff38;border-radius:999px;background:#150b10a6;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:.8rem}
+.cv-chips button.on{background:var(--accent);border-color:var(--accent)}
+@media (max-width:700px){.cv-stage{height:min(74vh,640px)}}
+.cv-stage.orbit{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.cv-stage.orbit:active{cursor:grabbing}

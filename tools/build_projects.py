@@ -120,6 +120,14 @@ def render_block(b):
                 f'<input type="range" min="0" max="100" value="{int(b.get("start", 50))}" aria-label="Compare {bl} and {al}">'
                 f'</div>')
         return f'<div class="blk blk-compare">{frame(inner, b)}</div>'
+    if t == "viewer":  # interactive 3D character (see assets/js/character-viewer.js); options come from site.yml defaults + this block
+        import json
+        cfg = dict(site.get("viewer_defaults") or {}); cfg.update({k: v for k, v in b.items() if k not in ("type", "tag", "poster", "caption")})
+        poster = f'<img class="cv-poster" src="{esc(b["poster"])}" alt="" loading="lazy" decoding="async">' if b.get("poster") else ""
+        inner = (f'<div class="cv" data-cv="{esc(json.dumps(cfg))}"><div class="cv-stage">{poster}'
+                 f'<button class="cv-load" type="button"><span class="cv-ico">▶</span><span>{esc(b.get("load_label", "Load 3D character"))}</span></button>'
+                 f'<div class="cv-msg" role="status"></div></div><div class="cv-bar"></div></div>')
+        return f'<div class="blk blk-viewer">{frame(inner, b)}</div>'
     if t == "text":
         h = ""
         if b.get("title"):

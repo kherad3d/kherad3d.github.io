@@ -1,1 +1,14 @@
 url: https://kherad3d.github.io
+
+# Defaults for every 3D character viewer (a project block can override any of these)
+viewer_defaults:
+  idle: true
+  clip: idle
+  look: camera        # camera | talk | off
+  blink: true
+  eyes: true
+  headMotion: true
+  emotion: neutral
+  emotionPicker: false
+  animationPicker: false
+  framing: upper      # full | upper | face
