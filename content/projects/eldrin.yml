@@ -1,0 +1,23 @@
+title: Eldrin
+order: 10
+category: Stylized 3D character
+summary: An armored young knight at a sunset citadel.
+hero:
+  image: /assets/projects/eldrin.webp
+  position: "76% 24%"
+  alt: Eldrin, an armored young knight, standing before a sunset citadel
+# Fields left empty are not shown. Fill these from the Behance project.
+facts:
+  Type: Stylized 3D character
+  Role:
+  Year:
+  Duration:
+  Tools:
+overview:
+  title: Project overview
+  text:
+    - A stylized fantasy knight in gold-trimmed armor, framed by castle towers and waterfalls at sunset.
+blocks:
+  - type: image
+    src: /assets/projects/eldrin.webp
+    alt: Eldrin final render

@@ -1,0 +1,40 @@
+<article class="pj" data-slug="{{ p.slug }}">
+  <div class="pj-hero">
+  {% if p.hero.video %}
+    <video src="{{ p.hero.video }}" {% if hero_src %}poster="{{ hero_src }}"{% endif %} muted loop playsinline preload="metadata" data-loop aria-label="{{ p.hero.alt or p.title }}"></video>
+  {% else %}
+    <img src="{{ hero_src }}"{% if hero_srcset %} srcset="{{ hero_srcset }}" sizes="100vw"{% endif %} alt="{{ p.hero.alt or p.title }}"{% if hero_wh %} width="{{ hero_wh[0] }}" height="{{ hero_wh[1] }}"{% endif %} style="object-position:{{ p.hero.position or '50% 30%' }}" fetchpriority="high" decoding="async">
+  {% endif %}
+  </div>
+
+  <div class="pj-head">
+    <p class="label">{{ p.category }}</p>
+    <h1>{{ p.title }}</h1>
+    {% if p.summary %}<p class="summary">{{ p.summary }}</p>{% endif %}
+  </div>
+
+  {% if facts %}
+  <dl class="pj-facts">
+    {% for f in facts %}<div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>{% endfor %}
+  </dl>
+  {% endif %}
+
+  {% if p.overview %}
+  <section class="pj-section">
+    <div class="line-head"><h2>{{ p.overview.title or 'Project overview' }}</h2></div>
+    <div class="pj-text">{% for para in p.overview.text %}<p>{{ para }}</p>{% endfor %}</div>
+    {% if p.overview.tasks %}<ul class="pj-tasks">{% for t in p.overview.tasks %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
+  </section>
+  {% endif %}
+
+  <div class="pj-blocks">
+  {% for b in blocks %}{{ b|safe }}{% endfor %}
+  </div>
+
+  {% if prev_p or next_p %}
+  <nav class="pj-more" aria-label="More projects">
+    {% if prev_p %}<a class="prev" href="/projects/{{ prev_p.slug }}/"><span class="label">Previous</span><strong>{{ prev_p.title }}</strong></a>{% else %}<span></span>{% endif %}
+    {% if next_p %}<a class="next" href="/projects/{{ next_p.slug }}/"><span class="label">Next</span><strong>{{ next_p.title }}</strong></a>{% endif %}
+  </nav>
+  {% endif %}
+</article>

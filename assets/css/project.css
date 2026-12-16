@@ -1,0 +1,123 @@
+/* Project page template. Same tokens and components as the home page (glass buttons, accent underline, soft corners). */
+@font-face{font-family:"Inter Display";font-weight:600;font-display:swap;src:url("/assets/fonts/inter-display-600.woff") format("woff")}
+@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url("/assets/fonts/inter-400.woff") format("woff")}
+@font-face{font-family:"Inter";font-weight:500;font-display:swap;src:url("/assets/fonts/inter-500.woff") format("woff")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url("/assets/fonts/barlow-condensed-bold.woff") format("woff")}
+@font-face{font-family:"Crimson";font-style:italic;font-weight:400;font-display:swap;src:url("/assets/fonts/crimson-italic-400.woff") format("woff")}
+
+:root{
+  color-scheme:dark;
+  --bg:#0b0a0a;--bg-2:#121010;--card:#161313;
+  --text:#ece7e1;--muted:#8f8983;--dim:#5d5853;
+  --line:#ffffff17;--line-2:#ffffff2b;
+  --accent:#cf2347;
+  --pad:clamp(20px,4.2vw,64px);
+  --content-width:1180px;
+  --gutter:max(var(--pad),calc((100% - var(--content-width)) / 2));
+  --display:"Inter Display","Inter",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --radius:clamp(12px,1.5vw,20px);
+  --ease:cubic-bezier(.19,1,.22,1);
+  background:var(--bg);color:var(--text);font-family:var(--body);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;overflow-x:hidden;background:var(--bg)}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,figure,ul{margin:0}
+ul{padding:0;list-style:none}
+::selection{background:var(--accent);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:1.5px solid var(--accent);outline-offset:4px;border-radius:4px}
+.skip{position:fixed;top:-60px;left:16px;z-index:100;background:var(--text);color:var(--bg);padding:10px 14px;border-radius:6px}
+.skip:focus{top:16px}
+.label{font:500 .72rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* Top bar */
+.pj-nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px var(--gutter);background:linear-gradient(#0b0a0acc,#0b0a0a00)}
+.pj-brand{font:600 1.05rem/1 var(--display);letter-spacing:-.02em}
+.pj-brand span{color:var(--accent)}
+
+/* Glass button, same as the home page */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 20px;border:1px solid #d85d768c;border-radius:999px;background:linear-gradient(155deg,#b640593d,#411827a6 63%,#251019ae);box-shadow:inset 0 1px #ffb5c123;color:#fff4ef;font:600 .88rem/1 var(--body);white-space:nowrap;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .3s,border-color .3s}
+.btn:hover,.btn:focus-visible{background:var(--accent);border-color:#e78b9e;color:#fff}
+.btn .arrow{transition:transform .35s var(--ease)}
+.btn:hover .arrow{transform:translateX(3px)}
+.btn.back .arrow{display:inline-block}
+.btn.back:hover .arrow{transform:translateX(-3px)}
+
+/* Section heading with the accent underline */
+.line-head{position:relative;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 20px;margin-bottom:clamp(20px,2.8vw,34px);padding-bottom:clamp(12px,1.6vw,19px);border-bottom:1px solid #e66d8687}
+.line-head::after{content:"";position:absolute;inset:auto auto -2px 0;width:clamp(52px,8.5vw,90px);height:4px;background:var(--accent)}
+.line-head h2{font:700 clamp(1.7rem,3.1vw,2.4rem)/1 "Barlow Condensed",var(--display);letter-spacing:.01em;text-transform:uppercase;color:#f5e9df}
+
+/* Hero */
+.pj-hero{position:relative;min-height:clamp(300px,64vh,720px);background:var(--card)}
+.pj-hero img,.pj-hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pj-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b0a0a66 0,transparent 30%,transparent 62%,var(--bg) 100%);pointer-events:none}
+
+/* Title block */
+.pj-head{padding:clamp(26px,4vw,48px) var(--gutter) 0}
+.pj-head h1{margin-top:14px;font:600 clamp(2.5rem,7vw,5.6rem)/.92 var(--display);letter-spacing:-.045em}
+.pj-head .summary{max-width:60ch;margin-top:18px;color:#bdb6ae;line-height:1.65;font-size:clamp(1rem,1.5vw,1.15rem)}
+
+/* Fact sheet */
+.pj-facts{display:flex;flex-wrap:wrap;margin:clamp(24px,3.4vw,40px) var(--gutter) 0;overflow:hidden;border:1px solid var(--line-2);border-radius:var(--radius);background:linear-gradient(112deg,#1f1017,#26121b 65%,#190d13)}
+.pj-facts div{flex:1 1 170px;padding:clamp(14px,1.8vw,22px);box-shadow:0 0 0 .5px var(--line-2)}
+.pj-facts dt{font:500 .68rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#d98a9b}
+.pj-facts dd{margin:9px 0 0;font-size:.98rem;line-height:1.4;color:#f3e9e2}
+
+/* Sections */
+.pj-section{padding:clamp(44px,7vw,92px) var(--gutter) 0}
+.pj-text{max-width:66ch;color:#c9c2ba;line-height:1.75;font-size:clamp(1rem,1.45vw,1.1rem)}
+.pj-text p+p{margin-top:1.1em}
+.pj-tasks{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.pj-tasks li{font-size:.8rem;border:1px solid var(--line-2);border-radius:99px;padding:8px 14px;color:#d4cdc5}
+
+/* Media blocks */
+.pj-blocks{display:grid;gap:clamp(12px,1.6vw,22px);padding:clamp(34px,5vw,64px) var(--gutter) 0}
+.blk{margin:0}
+.blk img,.blk video,.cmp{width:100%;height:auto;border-radius:var(--radius);background:var(--card)}
+.blk figcaption{margin-top:10px;font-size:.86rem;color:var(--muted)}
+.blk-gallery{display:grid;gap:clamp(12px,1.6vw,22px);grid-template-columns:repeat(var(--cols,2),minmax(0,1fr))}
+.blk-text{padding-top:clamp(18px,3vw,36px)}
+.blk-text h2{margin-bottom:16px;font:700 clamp(1.4rem,2.4vw,1.9rem)/1 "Barlow Condensed",var(--display);text-transform:uppercase;color:#f5e9df}
+.blk-text .pj-text{max-width:66ch}
+
+/* Before / after slider */
+.cmp{position:relative;overflow:hidden;--pos:50%;user-select:none;-webkit-user-select:none;aspect-ratio:var(--ar,16/9)}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0}
+.cmp .cmp-top{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.cmp-line{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px #0006;pointer-events:none}
+.cmp-knob{position:absolute;top:50%;left:var(--pos);width:46px;height:46px;margin:-23px 0 0 -23px;display:grid;place-items:center;border:1px solid #ffffffb0;border-radius:50%;background:#1b0d13b8;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font-size:.9rem;pointer-events:none}
+.cmp-tag{position:absolute;top:14px;padding:7px 12px;border:1px solid var(--line-2);border-radius:99px;background:#0b0a0a99;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:500 .68rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;pointer-events:none}
+.cmp-tag.l{left:14px}.cmp-tag.r{right:14px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+
+/* Previous / next */
+.pj-more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);padding:clamp(52px,8vw,104px) var(--gutter) clamp(60px,9vw,120px)}
+.pj-more a{display:block;padding:clamp(18px,2.2vw,28px);border:1px solid var(--line-2);border-radius:var(--radius);background:linear-gradient(112deg,#1f1017,#26121b 65%,#190d13);transition:border-color .3s,transform .5s var(--ease)}
+.pj-more a:hover{border-color:#e78b9e;transform:translateY(-3px)}
+.pj-more strong{display:block;margin-top:12px;font:600 clamp(1.4rem,2.6vw,2.1rem)/1 var(--display);letter-spacing:-.03em}
+.pj-more .next{text-align:right}
+
+/* Entrance: gentle fade on load, text blocks only (media is not animated on scroll) */
+.pj-hero,.pj-head,.pj-facts{animation:pj-in .9s var(--ease) both}
+.pj-head{animation-delay:.1s}.pj-facts{animation-delay:.2s}
+@keyframes pj-in{from{opacity:0;transform:translate3d(0,18px,0)}}
+
+@media (max-width:700px){
+  .pj-facts div{flex-basis:44%}
+  .blk-gallery{grid-template-columns:1fr}
+  .pj-more{grid-template-columns:1fr}
+  .pj-more .next{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .pj-hero,.pj-head,.pj-facts{animation:none}
+}
+
+/* Inside the popup on the home page the article sits in a dialog, not a full page */
+.pj.in-dialog .pj-hero{min-height:clamp(240px,48vh,560px)}
+.pj.in-dialog .pj-more{display:none}

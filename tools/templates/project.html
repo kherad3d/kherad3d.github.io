@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0a0a">
+<title>{{ p.title }} · Mohammad Kherad</title>
+<meta name="description" content="{{ p.summary }}">
+<link rel="canonical" href="{{ site.url }}/projects/{{ p.slug }}/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ p.title }} · Mohammad Kherad">
+<meta property="og:description" content="{{ p.summary }}">
+<meta property="og:url" content="{{ site.url }}/projects/{{ p.slug }}/">
+{% if hero_src %}<meta property="og:image" content="{{ site.url }}{{ hero_src }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="{{ hero_src }}"{% if hero_srcset %} imagesrcset="{{ hero_srcset }}" imagesizes="100vw"{% endif %} fetchpriority="high">{% endif %}
+<link rel="preload" href="/assets/fonts/inter-display-600.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/css/project.css?v={{ css_v }}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="pj-nav">
+  <a class="btn back" href="/#work"><span class="arrow">←</span> Projects</a>
+  <a class="pj-brand" href="/">Mohammad Kherad<span>.</span></a>
+</header>
+<main id="main">
+{{ article|safe }}
+</main>
+<script src="/assets/js/project.js?v={{ js_v }}" defer></script>
+</body>
+</html>

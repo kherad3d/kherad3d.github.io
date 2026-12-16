@@ -1,0 +1,42 @@
+# Test page with every block type. Folder starts with "_" so Jekyll does not publish it.
+title: Template demo
+order: 99
+category: Test page
+summary: Every block type on one page, used to check the template.
+hero:
+  image: /assets/_demo/eldrin-final.webp
+  position: "50% 25%"
+  alt: Demo hero
+facts:
+  Role: Character artist
+  Year: "2025"
+  Duration: 6 weeks
+  Platform: Real-time, Unreal Engine 5
+  Tools: Blender, ZBrush, Substance 3D Painter
+overview:
+  text:
+    - First paragraph of the project description. It explains what the project is and what the brief was.
+    - Second paragraph. It says what was done and why it matters.
+  tasks: [Concept study, Sculpt, Retopology, UVs, Texturing, Rigging, Look development]
+blocks:
+  - type: loop
+    src: /assets/_demo/loop.mp4
+    alt: Looping demo clip
+    caption: A looping clip, muted, no controls.
+  - type: compare
+    before: /assets/_demo/eldrin-wire.webp
+    after: /assets/_demo/eldrin-final.webp
+    before_label: Wireframe
+    after_label: Final
+    caption: Drag to compare wireframe and final render.
+  - type: gallery
+    cols: 2
+    images:
+      - {src: /assets/projects/eldrin.webp, alt: One}
+      - {src: /assets/projects/oni-genesis.webp, alt: Two}
+  - type: text
+    title: Process
+    text: [A free text block between the media.]
+  - type: image
+    src: /assets/projects/thierry-henry.webp
+    alt: Single image
