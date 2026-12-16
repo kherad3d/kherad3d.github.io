@@ -1,5 +1,5 @@
 <article class="pj" data-slug="{{ p.slug }}">
-  <div class="pj-hero">
+  <div class="pj-hero wm">
   {% if p.hero.video %}
     <video src="{{ p.hero.video }}" {% if hero_src %}poster="{{ hero_src }}"{% endif %} muted loop playsinline preload="metadata" data-loop aria-label="{{ p.hero.alt or p.title }}"></video>
   {% else %}
@@ -8,6 +8,7 @@
   </div>
 
   <div class="pj-head">
+    <a class="btn back" href="/#work"><span class="arrow">←</span> All projects</a>
     <p class="label">{{ p.category }}</p>
     <h1>{{ p.title }}</h1>
     {% if p.summary %}<p class="summary">{{ p.summary }}</p>{% endif %}
@@ -21,7 +22,7 @@
 
   {% if p.overview %}
   <section class="pj-section">
-    <div class="line-head"><h2>{{ p.overview.title or 'Project overview' }}</h2></div>
+    <div class="sec-head"><h2>{{ p.overview.title or 'Project overview' }}</h2></div>
     <div class="pj-text">{% for para in p.overview.text %}<p>{{ para }}</p>{% endfor %}</div>
     {% if p.overview.tasks %}<ul class="pj-tasks">{% for t in p.overview.tasks %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
   </section>

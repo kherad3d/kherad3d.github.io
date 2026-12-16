@@ -10,7 +10,7 @@ hero:
 facts:
   Type: Stylized 3D character
   Role:
-  Year:
+  Year: "2026"
   Duration:
   Tools:
 overview:
@@ -21,52 +21,53 @@ overview:
 blocks:
   - type: text
     title: Turnaround
-    text: ["Front, side and back views."]
+    desc: "Front, side and back views of the final character."
   - type: gallery
     cols: 3
     images:
-      - {src: /assets/projects/eldrin/turnaround-front.webp, alt: Eldrin front view}
-      - {src: /assets/projects/eldrin/turnaround-side.webp, alt: Eldrin side view}
-      - {src: /assets/projects/eldrin/turnaround-back.webp, alt: Eldrin back view}
+      - {src: /assets/projects/eldrin/turnaround-front.webp, tag: "Front view", alt: Eldrin front view}
+      - {src: /assets/projects/eldrin/turnaround-side.webp, tag: "Side view", alt: Eldrin side view}
+      - {src: /assets/projects/eldrin/turnaround-back.webp, tag: "Back view", alt: Eldrin back view}
   - type: text
     title: Texturing
-    text: ["Texturing progress and the final PBR maps."]
+    desc: "Texturing progress and the final PBR maps."
   - type: image
     src: /assets/projects/eldrin/texturing-2.webp
+    tag: "Texturing progress"
     alt: Texturing progress on the character
   - type: gallery
     cols: 2
     images:
-      - {src: /assets/projects/eldrin/texturing-1.webp, alt: Texturing progress, front}
-      - {src: /assets/projects/eldrin/texturing-3.webp, alt: Texturing progress, three-quarter}
+      - {src: /assets/projects/eldrin/texturing-1.webp, tag: "Substance Painter", alt: Texturing progress, front}
+      - {src: /assets/projects/eldrin/texturing-3.webp, tag: "Texturing progress", alt: Texturing progress, three-quarter}
   - type: image
     src: /assets/projects/eldrin/pbr-maps.webp
+    tag: "PBR maps"
     alt: Base color, metallic, normal and roughness maps
-    caption: Base color, metallic, normal and roughness maps.
   - type: text
     title: Topology
-    text: ["Head and body topology."]
+    desc: "Clean, deformation-friendly edge flow."
   - type: gallery
     cols: 2
     images:
-      - {src: /assets/projects/eldrin/topology-head.webp, alt: Head topology}
-      - {src: /assets/projects/eldrin/topology-body.webp, alt: Body topology}
+      - {src: /assets/projects/eldrin/topology-head.webp, tag: "Face topology", alt: Head topology}
+      - {src: /assets/projects/eldrin/topology-body.webp, tag: "Body topology", alt: Body topology}
   - type: text
     title: Rigging
-    text: ["Body and face rig controllers."]
+    desc: "Body and face controllers, tested in motion."
   - type: gallery
     cols: 2
     images:
-      - {src: /assets/projects/eldrin/rig-body.webp, alt: Body rig controllers}
-      - {src: /assets/projects/eldrin/rig-face.webp, alt: Face rig controllers}
+      - {src: /assets/projects/eldrin/rig-body.webp, tag: "Body rig", alt: Body rig controllers}
+      - {src: /assets/projects/eldrin/rig-face.webp, tag: "Face rig", alt: Face rig controllers}
   - type: loops
     cols: 2
     items:
-      - {src: /assets/projects/eldrin/face-rig-loop.mp4, alt: Face rig test, caption: Face rig test.}
-      - {src: /assets/projects/eldrin/web-test-loop.mp4, alt: Eldrin running in the browser, caption: Real-time test in the browser.}
+      - {src: /assets/projects/eldrin/face-rig-loop.mp4, tag: "Face rig test", alt: Face rig test}
+      - {src: /assets/projects/eldrin/web-test-loop.mp4, tag: "Real-time in browser", alt: Eldrin running in the browser}
   - type: text
     title: Lip sync in the browser
-    text: ["Audio-driven lip sync running in real time in the browser."]
+    desc: "Audio-driven lip sync running in real time."
   - type: video
     src: /assets/projects/eldrin/lipsync-test.mp4
-    caption: ARKit blendshape lip sync test.
+    tag: "Lip sync test"

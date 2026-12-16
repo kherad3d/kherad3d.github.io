@@ -60,51 +60,74 @@ def video_poster(src):
 def caption(b):
     return f"<figcaption>{esc(b['caption'])}</figcaption>" if b.get("caption") else ""
 
+def tag_html(i):
+    return f'<span class="tag">{esc(i["tag"])}</span>' if i.get("tag") else ""
+
+def wm_for(src):
+    return "https://" not in src
+
+def zoom_img(i, sizes):
+    """Picture inside the frame; the lightbox opens the biggest file."""
+    s, srcset, wh = image_info(i["src"])
+    return img_tag(i["src"], i.get("alt", i.get("tag", "")), sizes, extra=f'data-zoom data-full="{esc(s)}" data-tag="{esc(i.get("tag", ""))}"')
+
+def frame(inner, i, extra_cls="", style=""):
+    st = f' style="{style}"' if style else ""
+    return f'<figure class="frm{extra_cls}"{st}><div class="frm-in">{inner}</div>{tag_html(i)}{caption(i)}</figure>'
+
+def video_el(i, controls=False):
+    pu, wh = (i.get("poster"), None) if i.get("poster") else video_poster(i["src"])
+    poster = f' poster="{esc(pu)}"' if pu else ""
+    size = f' width="{wh[0]}" height="{wh[1]}"' if wh else ""
+    ar = f"{wh[0]/wh[1]:.4f}" if wh else "1"
+    if controls:
+        v = f'<video controls playsinline preload="none"{poster}{size} aria-label="{esc(i.get("alt", ""))}"><source src="{esc(i["src"])}" type="video/mp4"></video>'
+    else:
+        v = f'<video muted loop playsinline preload="none" data-loop{poster}{size} aria-label="{esc(i.get("alt", ""))}"><source src="{esc(i["src"])}" type="video/mp4"></video>'
+    return v, ar
+
 def render_block(b):
     t = b["type"]
     if t == "image":
         _, _, wh = image_info(b["src"])
-        cap = f' style="max-width:{wh[0]}px;margin-inline:auto"' if wh and wh[0] < 1180 else ""
-        return f'<figure class="blk blk-image"{cap}>{img_tag(b["src"], b.get("alt", ""))}{caption(b)}</figure>'
+        cap = f"max-width:{wh[0]}px;margin-inline:auto;" if wh and wh[0] < 1180 else ""
+        return f'<div class="blk blk-image" style="{cap}">{frame(zoom_img(b, "(max-width:700px) 92vw, 1180px"), b)}</div>'
     if t == "gallery":
-        cols = int(b.get("cols", 2))
-        items = "".join(f'<figure class="blk">{img_tag(i["src"], i.get("alt", ""), "(max-width:700px) 92vw, "+str(1180//cols)+"px")}{caption(i)}</figure>' for i in b["images"])
-        return f'<div class="blk-gallery" style="--cols:{cols}">{items}</div>'
-    if t == "loop":  # silent looping video, no controls (replaces GIFs)
-        pu, wh = (b.get("poster"), None) if b.get("poster") else video_poster(b["src"])
-        poster = f' poster="{esc(pu)}"' if pu else ""
-        size = f' width="{wh[0]}" height="{wh[1]}"' if wh else ""
-        return (f'<figure class="blk blk-loop"><video muted loop playsinline preload="none" data-loop{poster}{size} '
-                f'aria-label="{esc(b.get("alt", ""))}"><source src="{esc(b["src"])}" type="video/mp4"></video>{caption(b)}</figure>')
-    if t == "loops":  # several silent loops side by side
-        cols = int(b.get("cols", 2)); items = []
-        for i in b["items"]:
-            pu, wh = (i.get("poster"), None) if i.get("poster") else video_poster(i["src"])
-            poster = f' poster="{esc(pu)}"' if pu else ""
-            size = f' width="{wh[0]}" height="{wh[1]}"' if wh else ""
-            items.append(f'<figure class="blk blk-loop"><video muted loop playsinline preload="none" data-loop{poster}{size} aria-label="{esc(i.get("alt", ""))}"><source src="{esc(i["src"])}" type="video/mp4"></video>{caption(i)}</figure>')
-        return f'<div class="blk-gallery blk-loops" style="--cols:{cols}">{"".join(items)}</div>'
+        cols = int(b.get("cols", 2)); out = []
+        for i in b["images"]:
+            _, _, wh = image_info(i["src"])
+            ar = f"{wh[0]/wh[1]:.4f}" if wh else "1"
+            out.append(frame(zoom_img(i, "(max-width:700px) 92vw, "+str(1180//cols)+"px"), i, style=f"--ar:{ar}"))
+        return f'<div class="blk blk-gallery">{"".join(out)}</div>'
+    if t in ("loop", "loops"):  # silent looping video, no controls (replaces GIFs)
+        items = b["items"] if t == "loops" else [b]; out = []
+        for i in items:
+            v, ar = video_el(i)
+            out.append(frame(v, i, extra_cls=" wm-ctl-off", style=f"--ar:{ar}").replace('class="frm-in"', 'class="frm-in wm"'))
+        return f'<div class="blk blk-gallery blk-loops">{"".join(out)}</div>'
     if t == "video":  # normal video with controls
-        pu, wh = (b.get("poster"), None) if b.get("poster") else video_poster(b["src"])
-        poster = f' poster="{esc(pu)}"' if pu else ""
-        size = f' width="{wh[0]}" height="{wh[1]}"' if wh else ""
-        return (f'<figure class="blk blk-video"><video controls playsinline preload="none"{poster}{size}>'
-                f'<source src="{esc(b["src"])}" type="video/mp4"></video>{caption(b)}</figure>')
+        v, ar = video_el(b, controls=True)
+        return f'<div class="blk blk-video">{frame(v, b).replace(chr(34)+"frm-in"+chr(34), chr(34)+"frm-in wm wm-ctl"+chr(34))}</div>'
     if t == "compare":  # before / after slider
         _, _, wh = image_info(b["after"])
         ar = f"{wh[0]}/{wh[1]}" if wh else "16/9"
         bl, al = esc(b.get("before_label", "Before")), esc(b.get("after_label", "After"))
-        return (f'<figure class="blk blk-compare"><div class="cmp" style="--ar:{ar}">'
+        inner = (f'<div class="cmp" style="--ar:{ar}">'
                 f'{img_tag(b["after"], b.get("after_label", "After"))}'
                 f'{img_tag(b["before"], b.get("before_label", "Before"), extra="class=\"cmp-top\"")}'
                 f'<span class="cmp-tag l">{bl}</span><span class="cmp-tag r">{al}</span>'
                 f'<span class="cmp-line"></span><span class="cmp-knob">↔</span>'
                 f'<input type="range" min="0" max="100" value="{int(b.get("start", 50))}" aria-label="Compare {bl} and {al}">'
-                f'</div>{caption(b)}</figure>')
+                f'</div>')
+        return f'<div class="blk blk-compare">{frame(inner, b)}</div>'
     if t == "text":
-        h = f"<h2>{esc(b['title'])}</h2>" if b.get("title") else ""
-        paras = "".join(f"<p>{esc(x)}</p>" for x in b["text"])
-        return f'<section class="blk blk-text">{h}<div class="pj-text">{paras}</div></section>'
+        h = ""
+        if b.get("title"):
+            d = f"<p>{esc(b['desc'])}</p>" if b.get("desc") else ""
+            h = f'<div class="sec-head"><h2>{esc(b["title"])}</h2>{d}</div>'
+        paras = "".join(f"<p>{esc(x)}</p>" for x in (b.get("text") or []))
+        body = f'<div class="pj-text">{paras}</div>' if paras else ""
+        return f'<section class="blk blk-text">{h}{body}</section>'
     raise SystemExit(f"Unknown block type: {t}")
 
 def load_all():
