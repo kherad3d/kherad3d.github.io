@@ -6,7 +6,7 @@ from pathlib import Path
 from PIL import Image
 SIZES = (480, 720)
 root = Path(__file__).resolve().parent.parent / "assets" / "projects"
-skip = re.compile(r"-(\d+|title(-\d+)?)\.webp$")
+skip = re.compile(r"(-\d+|-card\d+|-title(-\d+)?)(-card\d+)*\.webp$|-card\d+")
 for src in sorted(root.glob("*.webp")):
     if skip.search(src.name): continue
     im = Image.open(src); im.load()
