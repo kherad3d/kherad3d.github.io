@@ -8,29 +8,30 @@ hero:
   alt: Eldrin, an armored young knight, standing before a sunset citadel
 # Fields left empty are not shown. To fill from the artist: Role, Year, Duration, Tools.
 facts:
-  Type: Stylized 3D character
-  Role:
+  Type: "Stylized 3D Character - Real-time / Web"
+  Role: "Cleanup, Texturing, Body & Face Rigging, Lipsync Setup"
   Year: "2026"
   Duration:
-  Tools:
+  Tools: "Blender, Auto-Rig Pro, Substance Painter, Three.js, AI 3D generation"
 overview:
   title: Project overview
   text:
-    - A stylized fantasy knight in gold-trimmed armor, framed by castle towers and waterfalls at sunset.
+    - "A stylized elf soldier built as a real-time, lipsync-ready character. The base model and textures were generated with AI, then fully cleaned up by hand: I fixed the topology, rebuilt the mouth interior (teeth and tongue), filled holes and repaired broken or missing parts of the mesh in Blender, and repainted and cleaned the textures in Substance Painter."
+    - "The body is rigged with Auto-Rig Pro, and the face has its own controller rig plus the full set of 52 ARKit blendshapes. I tested the character in a web viewer: it plays an idle animation, follows the camera with its eyes and head, and talks from an audio file with automatic lipsync, facial expressions and head motion."
   tasks: [Modeling, Topology, Texturing, Rigging, Face rig, Real-time web test]
 blocks:
   - type: text
-    title: Turnaround
-    desc: "Front, side and back views of the final character."
+    title: Character turnaround
+    desc: "Final model in Blender, front, side and back."
   - type: gallery
     cols: 3
     images:
-      - {src: /assets/projects/eldrin/turnaround-front.webp, tag: "Front view", alt: Eldrin front view}
-      - {src: /assets/projects/eldrin/turnaround-side.webp, tag: "Side view", alt: Eldrin side view}
-      - {src: /assets/projects/eldrin/turnaround-back.webp, tag: "Back view", alt: Eldrin back view}
+      - {src: /assets/projects/eldrin/turnaround-front.webp, tag: "Front", alt: Eldrin front view}
+      - {src: /assets/projects/eldrin/turnaround-side.webp, tag: "Side", alt: Eldrin side view}
+      - {src: /assets/projects/eldrin/turnaround-back.webp, tag: "Back", alt: Eldrin back view}
   - type: text
     title: Texturing
-    desc: "Texturing progress and the final PBR maps."
+    desc: "AI textures repainted and cleaned in Substance Painter."
   - type: image
     src: /assets/projects/eldrin/texturing-2.webp
     tag: "Texturing progress"
@@ -45,16 +46,16 @@ blocks:
     tag: "PBR maps"
     alt: Base color, metallic, normal and roughness maps
   - type: text
-    title: Topology
-    desc: "Clean, deformation-friendly edge flow."
+    title: Clean topology
+    desc: "AI base mesh fixed by hand: holes, broken areas and mouth interior rebuilt."
   - type: gallery
     cols: 2
     images:
-      - {src: /assets/projects/eldrin/topology-head.webp, tag: "Face topology", alt: Head topology}
-      - {src: /assets/projects/eldrin/topology-body.webp, tag: "Body topology", alt: Body topology}
+      - {src: /assets/projects/eldrin/topology-head.webp, tag: "Face", alt: Head topology}
+      - {src: /assets/projects/eldrin/topology-body.webp, tag: "Body", alt: Body topology}
   - type: text
-    title: Rigging
-    desc: "Body and face controllers, tested in motion."
+    title: Body & face rig
+    desc: "Auto-Rig Pro body rig, face controllers and ARKit 52 blendshapes."
   - type: gallery
     cols: 2
     images:
@@ -67,7 +68,7 @@ blocks:
       - {src: /assets/projects/eldrin/web-test-loop.mp4, tag: "Real-time in browser", alt: Eldrin running in the browser}
   - type: text
     title: Lip sync in the browser
-    desc: "Audio-driven lip sync running in real time."
+    desc: "Idle animation, eye and head follow, and automatic lipsync from audio."
   - type: video
     src: /assets/projects/eldrin/lipsync-test.mp4
     tag: "Lip sync test"
