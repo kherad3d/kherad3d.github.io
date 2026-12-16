@@ -66,7 +66,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:1.5px solid var
 .line-head h2{font:700 clamp(1.7rem,3.1vw,2.4rem)/1 "Barlow Condensed",var(--display);letter-spacing:.01em;text-transform:uppercase;color:#f5e9df}
 
 /* Hero */
-.pj-hero{position:relative;min-height:clamp(300px,64vh,720px);background:var(--card)}
+.pj-hero{position:relative;min-height:clamp(390px,83vh,936px);background:var(--card)}
 .pj-hero img,.pj-hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
 /* Title block */
@@ -89,8 +89,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:1.5px solid var
 .pj-tasks li{font-size:.8rem;border:1px solid var(--line-2);border-radius:99px;padding:8px 14px;color:#d4cdc5}
 
 /* Section title: vertical bar in the site accent, title, short small description */
-.sec-head{position:relative;margin:0;padding:2px 0 2px clamp(16px,2vw,24px)}
-.sec-head::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:4px;background:linear-gradient(var(--accent),#7a1530);box-shadow:0 0 22px #cf234766}
+.sec-head{position:relative;margin:0;padding:2px 0 2px clamp(22px,2.6vw,32px)}
+.sec-head::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;border-radius:0;background:var(--accent)}
 .sec-head h2{font:600 clamp(1.5rem,2.8vw,2.3rem)/1.05 var(--display);letter-spacing:-.03em;color:#f5e9df}
 .sec-head p{margin-top:9px;max-width:62ch;font-size:.9rem;line-height:1.55;color:var(--muted)}
 .pj-section .sec-head{margin-bottom:clamp(20px,2.8vw,34px)}
@@ -105,15 +105,15 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:1.5px solid var
 
 /* Picture frame: a red-pink card sits behind and peeks out, tag on top, name at the bottom right */
 .frm{position:relative;margin:0;isolation:isolate}
-.frm::before{content:"";position:absolute;z-index:-1;inset:clamp(5px,.7vw,9px) calc(-1 * clamp(5px,.7vw,9px)) calc(-1 * clamp(5px,.7vw,9px)) clamp(5px,.7vw,9px);border-radius:calc(var(--radius) + 2px);background:var(--accent);box-shadow:0 8px 22px #0008}
+.frm::before{content:"";position:absolute;z-index:-1;inset:clamp(4px,.52vw,7px) calc(-1 * clamp(4px,.52vw,7px)) calc(-1 * clamp(4px,.52vw,7px)) clamp(4px,.52vw,7px);border-radius:calc(var(--radius) + 2px);background:var(--accent);box-shadow:0 8px 22px #0008}
 .frm-in{position:relative;overflow:hidden;border-radius:var(--radius);background:var(--card);border:1px solid #ffffff1f}
 .frm-in img,.frm-in video{width:100%;height:auto;display:block}
 .frm-in img[data-zoom]{cursor:zoom-in}
 .wm::after{content:"Kherad3D";position:absolute;right:clamp(10px,1.6vw,18px);bottom:clamp(8px,1.2vw,14px);font:500 clamp(.62rem,.9vw,.78rem)/1 var(--body);letter-spacing:.06em;color:#ffffffb0;text-shadow:0 1px 4px #0009;pointer-events:none}
 .wm-ctl::after{bottom:clamp(54px,6vw,64px)}
 .tag{position:absolute;z-index:2;left:clamp(10px,1.4vw,16px);top:clamp(10px,1.4vw,16px);display:inline-flex;align-items:center;min-height:30px;padding:0 13px;border:0;border-radius:999px;background:var(--accent);font:500 .7rem/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:#fff;pointer-events:none}
-.blk-image{padding-right:clamp(5px,.7vw,9px)}
-.blk-gallery{display:flex;gap:clamp(24px,3.2vw,44px);padding-right:clamp(5px,.7vw,9px)}
+.blk-image{padding-right:clamp(4px,.52vw,7px)}
+.blk-gallery{display:flex;gap:clamp(24px,3.2vw,44px);padding-right:clamp(4px,.52vw,7px)}
 .blk-gallery .frm{flex:var(--ar,1) 1 0;min-width:0}
 .blk-loops{align-items:flex-start}
 
@@ -152,7 +152,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:1.5px solid var
 }
 
 /* Inside the popup on the home page the article sits in a dialog, not a full page */
-.pj.in-dialog .pj-hero{min-height:clamp(240px,48vh,560px)}
+.pj.in-dialog .pj-hero{min-height:clamp(312px,62vh,728px)}
 .pj.in-dialog .pj-more{display:none}
 
 /* Mobile nav, same as the home page */
