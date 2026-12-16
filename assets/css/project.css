@@ -140,7 +140,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:1.5px solid var
 @keyframes pj-in{from{opacity:0;transform:translate3d(0,18px,0)}}
 
 @media (max-width:700px){
-  .pj-facts div{flex-basis:44%}
+  .pj-facts div{flex-basis:100%}
   .blk-gallery{flex-direction:column}
   .blk-gallery .frm{flex:none;width:100%}
   .pj-more{grid-template-columns:1fr}

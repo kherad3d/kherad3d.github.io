@@ -64,7 +64,9 @@
       tag.textContent = s.dataset.tag || ""; tag.hidden = !s.dataset.tag;
       count.textContent = (cur + 1) + " / " + imgs.length;
     }
-    function open(n) { show(n); if (!dlg.open) dlg.showModal(); }
+    function tell(v) { if (parent !== window) try { parent.postMessage({cvLightbox: v}, location.origin); } catch (e) {} }
+    function open(n) { show(n); if (!dlg.open) { dlg.showModal(); tell(true); } }
+    dlg.addEventListener("close", function () { tell(false); });
     imgs.forEach(function (im, n) { im.addEventListener("click", function () { open(n); }); });
     dlg.onclick = function (e) {
       if (e.target.closest(".lb-close") || e.target === dlg || e.target.classList.contains("lb-stage")) dlg.close();
