@@ -9,6 +9,7 @@ viewer_defaults:
   eyes: true
   headMotion: true
   emotion: neutral
-  emotionPicker: false
+  emotionPicker: true
   animationPicker: false
+  emotionAmount: 1    # expression strength (0-1.2)
   framing: upper      # full | upper | face

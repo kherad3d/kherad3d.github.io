@@ -10,7 +10,7 @@
      emotionPicker      show expression buttons to visitors
      animationPicker    show buttons for every animation clip in the file
      framing            "full" | "upper" | "face"
-     orbit              drag to turn the camera, always inside limits: yawLimit/pitchUp/pitchDown (degrees), zoomMin/zoomMax (x the framed distance)
+     orbit              drag to turn the camera: full turn around the character (yawLimit 180 = unlimited), pitch limited by pitchUp/pitchDown (degrees), zoomMin/zoomMax (x the framed distance)
    A character with only an idle clip just needs { glb, idle:true }. */
 import * as THREE from "./three.js?v=954c1c22";
 import {MeshoptDecoder} from "./meshopt_decoder.js?v=3cf7dd4c";
@@ -35,8 +35,8 @@ const EXPR = {
   surprised:{n:'Surprised',k:{browInnerUp:.7,browOuterUpLeft:.7,browOuterUpRight:.7,eyeWideLeft:.5,eyeWideRight:.5,jawOpen:.08},pose:[-.04,0,0]},
   thinking:{n:'Thinking',k:{browDownLeft:.3,browOuterUpRight:.45,mouthPressLeft:.2,mouthLeft:.15,eyeLookUpLeft:.15,eyeLookUpRight:.15},pose:[-.02,.05,.06]}};
 const EXKEYS = [...new Set(Object.values(EXPR).flatMap(e => Object.keys(e.k)))];
-const DEFAULTS = {idle:true, clip:"idle", look:"camera", blink:true, eyes:true, headMotion:true, emotion:"neutral", emotionPicker:false, animationPicker:false,
-  framing:"upper", orbit:true, yawLimit:35, pitchUp:18, pitchDown:8, zoomMin:.7, zoomMax:1.25, intensity:.85, smooth:.3, silence:.08, minShape:5, emotionAmount:.6, headAmount:1, headSpeed:.6, accent:true, facesBack:false};
+const DEFAULTS = {idle:true, clip:"idle", look:"camera", blink:true, eyes:true, headMotion:true, emotion:"neutral", emotionPicker:true, animationPicker:false,
+  framing:"upper", orbit:true, yawLimit:180, pitchUp:70, pitchDown:50, zoomMin:.7, zoomMax:1.25, intensity:.85, smooth:.3, silence:.08, minShape:5, emotionAmount:1, headAmount:1, headSpeed:.6, accent:true, facesBack:false};
 
 function fft(re, im) {
   const n = re.length;
@@ -135,7 +135,7 @@ class Viewer {
   }
   placeCam() {
     const C = this.C, D = Math.PI / 180;
-    this.yaw = THREE.MathUtils.clamp(this.yaw, -C.yawLimit * D, C.yawLimit * D); this.pitch = THREE.MathUtils.clamp(this.pitch, -C.pitchDown * D, C.pitchUp * D); this.zoom = THREE.MathUtils.clamp(this.zoom, C.zoomMin, C.zoomMax);
+    if (C.yawLimit < 180) this.yaw = THREE.MathUtils.clamp(this.yaw, -C.yawLimit * D, C.yawLimit * D); this.pitch = THREE.MathUtils.clamp(this.pitch, -C.pitchDown * D, C.pitchUp * D); this.zoom = THREE.MathUtils.clamp(this.zoom, C.zoomMin, C.zoomMax);
     const r = this.dist * this.zoom, t = this.target;
     this.cam.position.set(t.x + r * Math.sin(this.yaw) * Math.cos(this.pitch), t.y + r * Math.sin(this.pitch), t.z + r * Math.cos(this.yaw) * Math.cos(this.pitch));
     this.cam.lookAt(t); this.cam.updateProjectionMatrix();
