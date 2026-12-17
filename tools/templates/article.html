@@ -32,7 +32,7 @@
 
   {% if others %}
   <section class="pj-more" aria-labelledby="more-t">
-    <div class="line-head line-head-c"><h2 id="more-t">Other projects</h2></div>
+    <div class="line-head"><h2 id="more-t">Other projects</h2></div>
     <div class="pj-more-grid">
       {% for o in others %}<a class="pm" href="/projects/{{ o.slug }}/">
         <div class="frm"><div class="frm-in"><img src="{{ o.thumb }}" alt="{{ o.title }}" loading="lazy" decoding="async"></div></div>
