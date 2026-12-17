@@ -19,6 +19,10 @@ overview:
     - "The result is a production-ready digital human suitable for cinematics, real-time animation, and game environments."
   tasks: [Likeness, Sculpting, Texturing, Look development, MetaHuman integration]
 blocks:
+  - type: loop
+    src: /assets/projects/thierry-henry/talking.mp4
+    tag: "Facial animation"
+    alt: Facial animation test
   - type: text
     title: 1. Reference study & likeness blocking
     desc: "Multi-angle references, facial proportions and bone structure, then the first likeness built in CC5 with headshot tools and custom sculpting."
@@ -74,16 +78,8 @@ blocks:
     title: Project results
     desc: "A highly accurate digital likeness, MetaHuman-ready in Unreal Engine, with clean deformation, expressive facial animation and cinematic-quality results."
   - type: gallery
-    cols: 2
+    cols: 3
     images:
       - {src: /assets/projects/thierry-henry/final-2.webp, tag: "Final render", alt: Final render, three-quarter}
       - {src: /assets/projects/thierry-henry/final-3.webp, tag: "Final render", alt: Final render, profile}
-  - type: gallery
-    cols: 2
-    images:
-      - {src: /assets/projects/thierry-henry/final-4.webp, tag: "Final render", alt: Final render, close-up}
       - {src: /assets/projects/thierry-henry/final-1.webp, tag: "Final render", alt: Final render, full portrait}
-  - type: loop
-    src: /assets/projects/thierry-henry/talking.mp4
-    tag: "Facial animation"
-    alt: Facial animation test
