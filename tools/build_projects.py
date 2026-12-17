@@ -160,11 +160,12 @@ def main():
             hero_src = p["hero"]["poster"]
         facts = [{"label": k, "value": v} for k, v in (p.get("facts") or {}).items() if v not in (None, "")]
         i = next((n for n, x in enumerate(listed) if x["slug"] == p["slug"]), None)
-        prev_p = listed[i - 1] if i not in (None, 0) else None
-        next_p = listed[i + 1] if i is not None and i + 1 < len(listed) else None
+        others = [x for x in listed if x["slug"] != p["slug"] and x.get("thumb")]
+        others.sort(key=lambda x: (x.get("category") != p.get("category"), x.get("order", 99)))
+        others = others[:3]
         blocks = [render_block(b) for b in p.get("blocks", [])]
         article = art_t.render(p=p, facts=facts, blocks=blocks, hero_src=hero_src, hero_srcset=hero_srcset,
-                               hero_wh=hero_wh, prev_p=prev_p, next_p=next_p)
+                               hero_wh=hero_wh, others=others)
         out = OUT / p["slug"]
         out.mkdir(parents=True, exist_ok=True)
         (out / "index.html").write_text(page_t.render(p=p, site=site, article=article, hero_src=hero_src,

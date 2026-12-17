@@ -30,11 +30,16 @@
   {% for b in blocks %}{{ b|safe }}{% endfor %}
   </div>
 
-  {% if prev_p or next_p %}
-  <nav class="pj-more" aria-label="More projects">
-    {% if prev_p %}<a class="prev" href="/projects/{{ prev_p.slug }}/"><span class="label">Previous</span><strong>{{ prev_p.title }}</strong></a>{% else %}<span></span>{% endif %}
-    {% if next_p %}<a class="next" href="/projects/{{ next_p.slug }}/"><span class="label">Next</span><strong>{{ next_p.title }}</strong></a>{% endif %}
-  </nav>
+  {% if others %}
+  <section class="pj-more" aria-labelledby="more-t">
+    <div class="sec-head"><h2 id="more-t">Other projects</h2></div>
+    <div class="pj-more-grid">
+      {% for o in others %}<a class="pm" href="/projects/{{ o.slug }}/">
+        <div class="frm"><div class="frm-in"><img src="{{ o.thumb }}" alt="{{ o.title }}" loading="lazy" decoding="async"></div></div>
+        <strong>{{ o.title }}</strong><span class="label">{{ o.category }}</span>
+      </a>{% endfor %}
+    </div>
+  </section>
   {% endif %}
 
   <footer class="pj-foot">
