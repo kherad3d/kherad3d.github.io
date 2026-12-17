@@ -1,0 +1,89 @@
+title: Thierry Henry
+order: 20
+category: Realistic digital human
+summary: A realistic digital human of Thierry Henry, built in Character Creator 5.
+hero:
+  image: /assets/projects/thierry-henry/hero.webp
+  position: "50% 30%"
+  alt: Thierry Henry cinematic portrait
+facts:
+  Type: "Realistic Character Creation, Digital Human, Unreal Engine Integration"
+  Role: "Character Artist"
+  Year: "2025"
+  Duration: "2 Weeks"
+  Tools: "Character Creator 5, ZBrush, Unreal Engine, Marvelous Designer, Substance Painter, Photoshop"
+overview:
+  title: Project overview
+  text:
+    - "This project involved creating a highly realistic 3D character of Thierry Henry using Character Creator 5 and preparing the model for integration into Unreal Engine's MetaHuman system. The goal was to achieve a believable likeness, accurate facial structure, and full compatibility with MetaHuman's animation, rigging, and performance-capture features."
+    - "The result is a production-ready digital human suitable for cinematics, real-time animation, and game environments."
+  tasks: [Likeness, Sculpting, Texturing, Look development, MetaHuman integration]
+blocks:
+  - type: text
+    title: 1. Reference study & likeness blocking
+    desc: "Multi-angle references, facial proportions and bone structure, then the first likeness built in CC5 with headshot tools and custom sculpting."
+  - type: gallery
+    cols: 3
+    images:
+      - {src: /assets/projects/thierry-henry/base-front.webp, tag: "Front", alt: Base body, front}
+      - {src: /assets/projects/thierry-henry/base-detail.webp, tag: "Base body", alt: Base body, front detail}
+      - {src: /assets/projects/thierry-henry/base-back.webp, tag: "Back", alt: Base body, back}
+  - type: text
+    title: 2. Sculpting & refinement
+    desc: "Facial landmarks, jawline, cheeks, brow ridge and nose adjusted to his real anatomy, while keeping the CC5 facial rig compatible."
+  - type: gallery
+    cols: 3
+    images:
+      - {src: /assets/projects/thierry-henry/head-front.webp, tag: "Front", alt: Head, front}
+      - {src: /assets/projects/thierry-henry/head-34.webp, tag: "Three-quarter", alt: Head, three-quarter}
+      - {src: /assets/projects/thierry-henry/head-side.webp, tag: "Profile", alt: Head, profile}
+  - type: gallery
+    cols: 2
+    images:
+      - {src: /assets/projects/thierry-henry/head-check-1.webp, tag: "Likeness check", alt: Likeness check, front}
+      - {src: /assets/projects/thierry-henry/head-check-2.webp, tag: "Likeness check", alt: Likeness check, three-quarter}
+  - type: text
+    title: 3. Texturing & look development
+    desc: "Realistic PBR skin with pores, roughness and micro details, plus custom eyes, eyebrows and beard stubble."
+  - type: gallery
+    cols: 2
+    images:
+      - {src: /assets/projects/thierry-henry/tex-face-1.webp, tag: "Skin & stubble", alt: Skin and stubble, front}
+      - {src: /assets/projects/thierry-henry/tex-face-2.webp, tag: "Skin & stubble", alt: Skin and stubble, three-quarter}
+  - type: gallery
+    cols: 3
+    images:
+      - {src: /assets/projects/thierry-henry/tex-skin-1.webp, tag: "Skin tone", alt: Skin tone, front}
+      - {src: /assets/projects/thierry-henry/tex-skin-2.webp, tag: "Skin tone", alt: Skin tone, three-quarter}
+      - {src: /assets/projects/thierry-henry/tex-side.webp, tag: "Profile", alt: Profile}
+  - type: gallery
+    cols: 2
+    images:
+      - {src: /assets/projects/thierry-henry/tex-body.webp, tag: "Textured body", alt: Textured body, front}
+      - {src: /assets/projects/thierry-henry/tex-body-34.webp, tag: "Textured body", alt: Textured body, three-quarter}
+  - type: text
+    title: Outfit
+    desc: "Tailored suit, shirt and tie."
+  - type: gallery
+    cols: 3
+    images:
+      - {src: /assets/projects/thierry-henry/suit-front.webp, tag: "Front", alt: Suit, front}
+      - {src: /assets/projects/thierry-henry/suit-34.webp, tag: "Three-quarter", alt: Suit, three-quarter}
+      - {src: /assets/projects/thierry-henry/suit-back.webp, tag: "Back", alt: Suit, back}
+  - type: text
+    title: Project results
+    desc: "A highly accurate digital likeness, MetaHuman-ready in Unreal Engine, with clean deformation, expressive facial animation and cinematic-quality results."
+  - type: gallery
+    cols: 2
+    images:
+      - {src: /assets/projects/thierry-henry/final-2.webp, tag: "Final render", alt: Final render, three-quarter}
+      - {src: /assets/projects/thierry-henry/final-3.webp, tag: "Final render", alt: Final render, profile}
+  - type: gallery
+    cols: 2
+    images:
+      - {src: /assets/projects/thierry-henry/final-4.webp, tag: "Final render", alt: Final render, close-up}
+      - {src: /assets/projects/thierry-henry/final-1.webp, tag: "Final render", alt: Final render, full portrait}
+  - type: loop
+    src: /assets/projects/thierry-henry/talking.mp4
+    tag: "Facial animation"
+    alt: Facial animation test
