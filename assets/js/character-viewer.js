@@ -11,6 +11,8 @@
      animationPicker    show buttons for every animation clip in the file
      framing            "full" | "upper" | "face"
      orbit              drag to turn the camera: full turn around the character (yawLimit 180 = unlimited), pitch limited by pitchUp/pitchDown (degrees), zoomMin/zoomMax (x the framed distance)
+     env                true = image-based lighting + key lights for PBR (metal/roughness) models; false = flat hemisphere light (unlit-style models)
+     variants           [{id,label,required,items:[{label,mesh}]}]  pick-one groups of meshes (e.g. body / outfit); "mesh" is part of the mesh name. required:false adds a "None" button
    A character with only an idle clip just needs { glb, idle:true }. */
 import * as THREE from "./three.js?v=954c1c22";
 import {MeshoptDecoder} from "./meshopt_decoder.js?v=3cf7dd4c";
@@ -97,7 +99,7 @@ class Viewer {
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.NoToneMapping;
     this.stage.prepend(renderer.domElement);
     this.scene = new THREE.Scene(); this.cam = new THREE.PerspectiveCamera(30, 1, 0.01, 1000);
-    this.scene.add(new THREE.HemisphereLight(0xffffff, 0x445566, 1.2));
+    if (C.env) this.setupLight(renderer); else this.scene.add(new THREE.HemisphereLight(0xffffff, 0x445566, 1.2));
     const L = new GLTFLoader(); L.setMeshoptDecoder(MeshoptDecoder);
     const g = await new Promise((res, rej) => L.load(C.glb, res, undefined, rej));
     const model = this.model = g.scene; this.scene.add(model);
@@ -109,12 +111,33 @@ class Viewer {
     if (this.headB) this.headBase.copy(this.headB.quaternion); if (this.neckB) this.neckBase.copy(this.neckB.quaternion);
     this.clips = g.animations || []; this.mixer = this.clips.length ? new THREE.AnimationMixer(model) : null; this.action = null;
     if (this.mixer && C.idle) { let i = this.clips.findIndex(c => c.name === C.clip); if (i < 0) i = this.clips.findIndex(c => /idle/i.test(c.name)); this.playClip(i >= 0 ? i : 0); }
+    this.initVariants();
     this.frame(); this.setupState(); this.buildBar();
     new ResizeObserver(() => this.resize()).observe(this.stage); this.resize();
     new IntersectionObserver(e => { this.visible = e[0].isIntersecting; this.kick(); }, {rootMargin: "100px"}).observe(this.root);
     document.addEventListener("visibilitychange", () => this.kick());
     if (C.lipsync && C.lipsync.audio) this.prepareAudio();
     this.clock = new THREE.Clock(); this.ready = true; this.kick();
+  }
+  setupLight(renderer) {
+    renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = this.C.exposure || 1;
+    const pm = new THREE.PMREMGenerator(renderer), es = new THREE.Scene();
+    es.add(new THREE.Mesh(new THREE.SphereGeometry(50, 32, 16), new THREE.MeshBasicMaterial({color: 0x27303f, side: THREE.BackSide})));
+    const panel = (c, k, w, h, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({color: new THREE.Color(c).multiplyScalar(k), side: THREE.DoubleSide})); m.position.set(x, y, z); m.lookAt(0, 0, 0); es.add(m); };
+    panel(0xfff1e0, 14, 26, 18, -22, 20, 26); panel(0x9fc4ff, 9, 22, 30, 30, 8, -22); panel(0xff7a96, 6, 18, 18, 26, -8, 24); panel(0xffffff, 4, 40, 8, 0, 40, 0);
+    this.scene.environment = pm.fromScene(es, 0.03).texture; pm.dispose();
+    const k = new THREE.DirectionalLight(0xfff1e0, 1.6); k.position.set(-2, 3, 4); this.scene.add(k);
+  }
+  initVariants() {
+    const V = this.C.variants || []; this.vars = {}; if (!V.length) return;
+    const all = []; this.model.traverse(o => { if (o.isMesh) all.push(o); });
+    for (const g of V) { g.items.forEach(it => { it._m = all.filter(m => m.name.toLowerCase().includes(String(it.mesh).toLowerCase())); });
+      const d = g.items.findIndex(it => it.default); this.vars[g.id] = d >= 0 ? d : (g.required === false ? -1 : 0); }
+    this.applyVariants();
+  }
+  applyVariants() {
+    for (const g of this.C.variants || []) g.items.forEach((it, i) => it._m.forEach(m => m.visible = this.vars[g.id] === i));
+    this.bar && this.bar.querySelectorAll("[data-var]").forEach(b => b.classList.toggle("on", this.vars[b.dataset.var] === +b.dataset.item));
   }
   playClip(i) {
     if (!this.mixer) return; if (this.action) this.action.fadeOut(0.4);
@@ -192,10 +215,12 @@ class Viewer {
     if (C.lipsync && C.lipsync.audio) h += `<button class="cv-btn cv-play" type="button"><span class="cv-ico">▶</span><span class="cv-lbl">${(C.lipsync.button || "Play voice").replace(/</g, "&lt;")}</span></button>`;
     if (C.emotionPicker) h += `<div class="cv-chips" data-kind="emo">${Object.entries(EXPR).map(([id, e]) => `<button type="button" data-emo="${id}" class="${id === this.emo ? "on" : ""}">${e.n}</button>`).join("")}</div>`;
     if (C.animationPicker && this.clips.length > 1) h += `<div class="cv-chips" data-kind="clip">${this.clips.map((c, i) => `<button type="button" data-clip="${i}" class="${i === this.clipIndex ? "on" : ""}">${(c.name || "Clip " + (i + 1)).replace(/</g, "&lt;")}</button>`).join("")}</div>`;
+    for (const g of C.variants || []) h += `<div class="cv-chips cv-var"><span class="cv-grp">${String(g.label || g.id).replace(/</g, "&lt;")}</span>${(g.required === false ? [{label: "None", _n: 1}] : []).concat(g.items).map(it => `<button type="button" data-var="${g.id}" data-item="${it._n ? -1 : g.items.indexOf(it)}" class="${this.vars[g.id] === (it._n ? -1 : g.items.indexOf(it)) ? "on" : ""}">${String(it.label).replace(/</g, "&lt;")}</button>`).join("")}</div>`;
     bar.innerHTML = h;
     const play = bar.querySelector(".cv-play"); if (play) play.onclick = () => this.togglePlay();
     bar.onclick = e => { const b = e.target.closest("button"); if (!b) return;
       if (b.dataset.emo) { this.emo = b.dataset.emo; bar.querySelectorAll("[data-emo]").forEach(x => x.classList.toggle("on", x === b)); }
+      if (b.dataset.var) { this.vars[b.dataset.var] = +b.dataset.item; this.applyVariants(); }
       if (b.dataset.clip) this.playClip(+b.dataset.clip); };
   }
   async togglePlay() {

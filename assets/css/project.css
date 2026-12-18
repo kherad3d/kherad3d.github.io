@@ -213,6 +213,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .cv-ico{font-size:.8rem}
 .cv-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
 .cv-chips button{min-height:38px;padding:0 15px;border:1px solid #ffffff38;border-radius:999px;background:#150b10a6;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:.8rem}
+.cv-grp{align-self:center;padding:0 4px 0 2px;color:#ffffffb8;font:600 .68rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase}
+.cv-chips.cv-var{padding:5px 8px;border-radius:999px;background:#0b0608a8}
 .cv-chips button.on{background:var(--accent);border-color:var(--accent)}
 @media (max-width:700px){.cv-stage{height:min(74vh,640px)}}
 .cv-stage.orbit{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.cv-stage.orbit:active{cursor:grabbing}

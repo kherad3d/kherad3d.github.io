@@ -1,0 +1,152 @@
+title: Oni and Genesis Dragonz
+order: 30
+category: Stylized creature collections
+thumb: /assets/projects/dragonz-card720.webp
+summary: Two large collections of modular, low-poly stylized dragons for a web game, with interchangeable bodies, outfits and accessories.
+hero:
+  image: /assets/projects/dragonz/hero.webp
+  position: "50% 50%"
+  alt: Genesis and Oni dragons at night
+facts:
+  Type: "Stylized Creature Collections, Web Game Characters"
+  Role: "3D Team Leader and 3D Character Artist"
+  Year: "2024 - 2025"
+  Duration: "10 Months"
+  Tools: "Blender, ZBrush, Substance Painter, Marvelous Designer, Maya, Photoshop"
+  Scope: "Full Character Development, Asset Modeling, Optimization, Rigging"
+overview:
+  title: Project overview
+  text:
+    - "The Dragonz collection is a large-scale 3D project made of two complete character collections, Genesis Dragonz and Oni Dragonz. Together they form the foundation and the expansion of one stylized creature universe, prepared for a web-based game and also used for marketing, animation and metaverse experiences."
+    - "Over ten months the work covered sculpting and modeling, a modular character system, texturing, posing and final rendering. Both collections share one art direction, while each keeps its own personality."
+    - "Genesis Dragonz are the core, iconic species: clean shapes, readable silhouettes and a strong identity, the main bloodline. Oni Dragonz are a darker, more intense expansion inspired by Japanese Oni mythology, with aggressive shapes, exaggerated horns, masks, armor pieces and powerful silhouettes."
+  tasks: [Sculpting, Modeling, Modular system, Texturing, Optimization, Rigging, Rendering]
+blocks:
+  - type: text
+    title: Live 3D dragons
+    desc: "Pick a body and an outfit. Every combination is built from the same modular parts, and the dragon keeps its animation. Drag to rotate."
+  - type: viewer
+    tag: "Interactive 3D"
+    glb: /assets/characters/dragonz/dragonz.glb
+    env: true
+    idle: true
+    look: "off"
+    blink: false
+    eyes: false
+    headMotion: false
+    emotionPicker: false
+    framing: full
+    zoomMin: .5
+    zoomMax: 1.3
+    variants:
+      - {id: body, label: Body, items: [{label: "Iron Dragon", mesh: Iron_Body}, {label: "Zombie Dragon", mesh: Zombie_Body}]}
+      - {id: outfit, label: Outfit, required: false, items: [{label: "Boku Hoodie", mesh: BokuHoodie}, {label: "Samurai Armor", mesh: Samurai}]}
+  - type: text
+    title: Built for real-time
+    desc: "The collections ran in a web game, so beauty was not enough. Every dragon is low-poly: each body is under 10,000 triangles, and a dragon with its clothes and accessories stays under 15,000."
+  - type: gallery
+    cols: 2
+    images:
+      - {src: /assets/projects/dragonz/wire-front.webp, tag: "Wireframe, front", alt: Dragon wireframe, front}
+      - {src: /assets/projects/dragonz/wire-side.webp, tag: "Wireframe, side", alt: Dragon wireframe, side}
+  - type: text
+    title: Base mesh & anatomy system
+    desc: "Several base bodies per collection with clean, animation-ready topology. Sculpted snouts, horns, scale clusters and wing and tail variations, all built on shared proportion guides so every part fits every body."
+  - type: gallery
+    cols: 2
+    images:
+      - {src: /assets/projects/dragonz/zbrush-1.webp, tag: "ZBrush turnaround", alt: Sculpt turnaround}
+      - {src: /assets/projects/dragonz/zbrush-2.webp, tag: "ZBrush turnaround", alt: Sculpt turnaround, dark}
+  - type: text
+    title: Genesis Dragonz
+    desc: "The core species. Clean heroic palettes, readable shapes and one strong identity, with a different character in every variation."
+  - type: loop
+    src: /assets/projects/dragonz/genesis-a.mp4
+    tag: "Genesis"
+    alt: Genesis dragon turntable
+  - type: gallery
+    cols: 3
+    images:
+      - {src: /assets/projects/dragonz/genesis-3.webp, alt: Genesis dragon 3}
+      - {src: /assets/projects/dragonz/genesis-4.webp, alt: Genesis dragon 4}
+      - {src: /assets/projects/dragonz/genesis-5.webp, alt: Genesis dragon 5}
+      - {src: /assets/projects/dragonz/genesis-6.webp, alt: Genesis dragon 6}
+      - {src: /assets/projects/dragonz/genesis-7.webp, alt: Genesis dragon 7}
+      - {src: /assets/projects/dragonz/genesis-8.webp, alt: Genesis dragon 8}
+      - {src: /assets/projects/dragonz/genesis-9.webp, alt: Genesis dragon 9}
+      - {src: /assets/projects/dragonz/genesis-10.webp, alt: Genesis dragon 10}
+      - {src: /assets/projects/dragonz/genesis-11.webp, alt: Genesis dragon 11}
+  - type: loop
+    src: /assets/projects/dragonz/genesis-b.mp4
+    tag: "Genesis"
+    alt: Genesis dragon turntable
+  - type: text
+    title: Oni Dragonz
+    desc: "A darker, more intense expansion inspired by Japanese Oni mythology: aggressive forms, masks, horns and armor, with dark and powerful palettes."
+  - type: loop
+    src: /assets/projects/dragonz/oni-a.mp4
+    tag: "Oni"
+    alt: Oni dragon turntable
+  - type: gallery
+    cols: 3
+    images:
+      - {src: /assets/projects/dragonz/oni-2.webp, alt: Oni dragon 2}
+      - {src: /assets/projects/dragonz/oni-3.webp, alt: Oni dragon 3}
+      - {src: /assets/projects/dragonz/oni-4.webp, alt: Oni dragon 4}
+      - {src: /assets/projects/dragonz/oni-5.webp, alt: Oni dragon 5}
+      - {src: /assets/projects/dragonz/oni-6.webp, alt: Oni dragon 6}
+      - {src: /assets/projects/dragonz/oni-7.webp, alt: Oni dragon 7}
+      - {src: /assets/projects/dragonz/oni-8.webp, alt: Oni dragon 8}
+      - {src: /assets/projects/dragonz/oni-9.webp, alt: Oni dragon 9}
+      - {src: /assets/projects/dragonz/oni-10.webp, alt: Oni dragon 10}
+      - {src: /assets/projects/dragonz/oni-11.webp, alt: Oni dragon 11}
+      - {src: /assets/projects/dragonz/oni-12.webp, alt: Oni dragon 12}
+      - {src: /assets/projects/dragonz/oni-13.webp, alt: Oni dragon 13}
+  - type: loop
+    src: /assets/projects/dragonz/oni-b.mp4
+    tag: "Oni"
+    alt: Oni dragon turntable
+  - type: text
+    title: Asset creation
+    desc: "A library of interchangeable parts: multiple heads and horn sets, armor pieces, masks, clothes, color variants and rarity-based traits, each with its own material set."
+  - type: image
+    src: /assets/projects/dragonz/accessories.webp
+    tag: "Accessories"
+    alt: Accessory collection
+  - type: gallery
+    cols: 3
+    images:
+      - {src: /assets/projects/dragonz/oni-15.webp, alt: Oni dragon 15}
+      - {src: /assets/projects/dragonz/oni-16.webp, alt: Oni dragon 16}
+      - {src: /assets/projects/dragonz/oni-17.webp, alt: Oni dragon 17}
+      - {src: /assets/projects/dragonz/oni-18.webp, alt: Oni dragon 18}
+      - {src: /assets/projects/dragonz/oni-19.webp, alt: Oni dragon 19}
+      - {src: /assets/projects/dragonz/oni-20.webp, alt: Oni dragon 20}
+  - type: gallery
+    cols: 3
+    images:
+      - {src: /assets/projects/dragonz/oni-22.webp, alt: Oni dragon 22}
+      - {src: /assets/projects/dragonz/oni-23.webp, alt: Oni dragon 23}
+      - {src: /assets/projects/dragonz/oni-24.webp, alt: Oni dragon 24}
+  - type: text
+    title: Texturing & look development
+    desc: "A PBR workflow adapted to stylized fantasy creatures: hand-painted scale details, markings, edge wear and emissive elements. Genesis stays clean and heroic, Oni goes dark and intense."
+  - type: gallery
+    cols: 3
+    images:
+      - {src: /assets/projects/dragonz/oni-25.webp, alt: Oni dragon 25}
+      - {src: /assets/projects/dragonz/oni-26.webp, alt: Oni dragon 26}
+      - {src: /assets/projects/dragonz/oni-27.webp, alt: Oni dragon 27}
+      - {src: /assets/projects/dragonz/oni-28.webp, alt: Oni dragon 28}
+      - {src: /assets/projects/dragonz/oni-29.webp, alt: Oni dragon 29}
+      - {src: /assets/projects/dragonz/oni-30.webp, alt: Oni dragon 30}
+  - type: text
+    title: Final render
+    desc: "Both collections together, rendered as the final key image."
+  - type: image
+    src: /assets/projects/dragonz/render.webp
+    tag: "Final render"
+    alt: Genesis and Oni dragons in a rainy alley
+  - type: text
+    title: Results & impact
+    desc: "A complete stylized creature universe across two major collections, with one consistent visual identity across hundreds of characters. The assets were ready for the web game, social media promotion and animated content, and the production pipeline scales to future expansions. It is one of the most extensive 3D character projects I have led, covering character development, modular asset creation, world-building and the full CGI pipeline."
