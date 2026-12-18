@@ -1,7 +1,13 @@
 title: Eldrin
 order: 10
 category: Stylized 3D character
-thumb: /assets/projects/eldrin-card720.webp
+# Thumbnail card (used on the home page and under other project pages)
+card:
+  image: /assets/projects/eldrin.webp          # any project image; -card480/-card720 are generated from it
+  position: "76% 24%"     # which part of the image stays visible when it is cropped
+  title: ""            # text on the card; empty = the project title
+  title_image: /assets/projects/eldrin-title.webp   # optional logo-style title (a transparent image); used instead of the text
+  line: "An armored young knight at a sunset citadel."
 summary: An armored young knight at a sunset citadel.
 hero:
   image: /assets/projects/eldrin/hero.webp

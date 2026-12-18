@@ -1,7 +1,13 @@
 title: Oni and Genesis Dragonz
-order: 30
+order: 20
 category: Stylized creature collections
-thumb: /assets/projects/dragonz-card720.webp
+# Thumbnail card (used on the home page and under other project pages)
+card:
+  image: /assets/projects/oni-genesis.webp          # any project image; -card480/-card720 are generated from it
+  position: "50% 25%"     # which part of the image stays visible when it is cropped
+  title: ""            # text on the card; empty = the project title
+  title_image: /assets/projects/oni-genesis-title.webp   # optional logo-style title (a transparent image); used instead of the text
+  line: "Two collections of modular, low-poly dragons for a web game."
 summary: Two large collections of modular, low-poly stylized dragons for a web game, with interchangeable bodies, outfits and accessories.
 hero:
   image: /assets/projects/dragonz/hero.webp

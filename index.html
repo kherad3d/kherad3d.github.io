@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head>
+<link rel="stylesheet" href="/assets/css/card.css"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0a0a">
 <script>
 (function(){var c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
@@ -149,30 +150,7 @@ a:focus-visible,button:focus-visible{outline:1.5px solid var(--accent);outline-o
 /* ---------- Latest projects ---------- */
 #work{padding-top:clamp(40px,6.8vw,104px);overflow-x:clip}
 .work-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(12px,1.45vw,22px)}
-.project{position:relative;isolation:isolate;display:block;overflow:hidden;text-align:left;aspect-ratio:1.9;border:1px solid var(--line-2);border-radius:clamp(12px,1.5vw,20px);background:var(--card)}
 .project:first-child{grid-row:span 2;aspect-ratio:auto}
-.project:focus-visible{border-radius:clamp(12px,1.5vw,20px)}
-.project .project-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .75s var(--ease)}
-.project::before,.project::after{content:"";position:absolute;z-index:1;inset:0;pointer-events:none}
-.project::before{background:linear-gradient(180deg,transparent 38%,#0a070b30 60%,#0a070be8 100%)}
-.project::after{background:linear-gradient(180deg,transparent 22%,#0a070b85 66%,#0a070bf5 100%);opacity:0;transition:opacity .4s}
-.project:hover .project-cover,.project:focus-visible .project-cover{transform:scale(1.05)}
-.project:hover::after,.project:focus-visible::after{opacity:1}
-.project-copy{position:absolute;z-index:2;inset:auto 0 0;display:block;padding:clamp(17px,2.2vw,34px)}
-.project-title{display:block;color:#fff8f3;font:600 clamp(1.35rem,2.3vw,2.7rem)/1.05 var(--display);letter-spacing:-.03em;text-wrap:balance}
-.project-title-image{width:auto;height:auto;object-fit:contain;object-position:left bottom;display:block;filter:drop-shadow(0 2px 8px #0009)}
-.project .project-title-image{width:min(100%,clamp(116px,12.5vw,180px));aspect-ratio:8/5}
-.project-title.has-image .project-title-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.project-details{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s var(--ease),opacity .3s}
-.project-details-inner{display:block;min-width:0;min-height:0;overflow:hidden}
-.project:hover .project-details,.project:focus-visible .project-details{grid-template-rows:1fr;opacity:1}
-.project-summary{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e4d7d4;font-size:.88rem;line-height:1.45;margin-top:10px}
-.project-categories{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}
-.project-categories span{display:block;color:#f6e6e7;border:1px solid #e1a5b374;border-radius:999px;padding:4px 9px;font-size:.72rem;line-height:1.2;white-space:nowrap;background:#21101790}
-@media (hover:none){
-  .project .project-details{grid-template-rows:1fr;opacity:1}
-  .project::after{opacity:1}
-}
 
 /* ---------- Services ---------- */
 .services-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:stretch;gap:clamp(14px,2vw,25px)}
@@ -549,6 +527,7 @@ THE SOFTWARE.
 
 -->
 <script id="embedded-assets" type="application/json">{"warrior-hero.jpg":"./assets/warrior-hero.jpg","warrior-cover.jpg":"./assets/warrior-cover.jpg","web-avatar.jpg":"./assets/web-avatar.jpg","textures.jpg":"./assets/textures.jpg","workshop-poster.jpg":"./assets/workshop-poster.jpg","footer-dusk.png":"./assets/footer-dusk.png","cinematic-character.webp":"./assets/cinematic-character.webp","stylized-character-duo.webp":"./assets/stylized-character-duo.webp","rosco.webp":"./assets/rosco.webp","warrior-card.jpg":"./assets/warrior-card.jpg","hello.mp3":"./assets/hello.mp3"}</script>
+<script src="/assets/js/cards-data.js"></script>
 <script type="module">/* ============================================================
    EDIT HERE — everything you will want to change later
    ============================================================ */
@@ -678,7 +657,9 @@ function renderProjectTitle(title, project, compact = false) {
 }
 const list = $("#project-list");
 let lastProject;
-CONFIG.projects.slice(0, 3).forEach((project, i) => {
+/* the first three cards come from each project's own page file (content/projects/*.yml -> assets/js/cards-data.js) */
+const CARDS = (window.PROJECT_CARDS || []).map((c) => ({name: c.title, slug: c.slug, summary: c.line, cover: c.image, titleImage: c.titleImage, crop: c.position, categories: []}));
+(CARDS.length ? CARDS : CONFIG.projects).slice(0, 3).forEach((project, i) => {
   const card = document.createElement(project.slug ? "a" : "button");
   card.className = "project reveal";
   if (project.slug) card.href = `/projects/${project.slug}/`; else card.type = "button";
@@ -689,14 +670,10 @@ CONFIG.projects.slice(0, 3).forEach((project, i) => {
     <span class="project-title" id="project-title-${i}"></span>
     <span class="project-details"><span class="project-details-inner">
       <span class="project-summary" id="project-summary-${i}"></span>
-      <span class="project-categories"></span>
     </span></span>
   </span>`;
   renderProjectTitle(card.querySelector(".project-title"), project, true);
   card.querySelector(".project-summary").textContent = project.summary;
-  card.querySelector(".project-categories").replaceChildren(...project.categories.map((name) =>
-    Object.assign(document.createElement("span"), {textContent: name})
-  ));
   const img = new Image();
   img.className = "project-cover";
   img.alt = "";

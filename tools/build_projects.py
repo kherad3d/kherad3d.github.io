@@ -5,7 +5,7 @@ Run:  python3 tools/build_projects.py
 Every project uses the same template (tools/templates). Fields left empty are simply not shown.
 Slugs that start with "_" are templates/tests: Jekyll does not publish them.
 """
-import hashlib, html, sys
+import hashlib, html, json, sys
 from pathlib import Path
 import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
@@ -138,6 +138,36 @@ def render_block(b):
         return f'<section class="blk blk-text">{h}{body}</section>'
     raise SystemExit(f"Unknown block type: {t}")
 
+def derive(base, suffixes_widths):
+    """Make base-<suffix>.webp (resized to width) from base.webp when missing or older than the source."""
+    src = ROOT / base.lstrip("/")
+    if not src.exists():
+        return
+    im = None
+    for suf, w in suffixes_widths:
+        out = src.with_name(src.stem + suf + ".webp")
+        if out.exists() and out.stat().st_mtime >= src.stat().st_mtime:
+            continue
+        im = im or Image.open(src)
+        v = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS) if im.width > w else im
+        v.save(out, "WEBP", quality=82, method=6)
+
+def card_info(p):
+    """The one thumbnail-card description every page uses (see content/projects/*.yml `card:`)."""
+    c = p.get("card") or {}
+    if not c.get("image"):
+        return None
+    derive(c["image"], [("-card480", 480), ("-card720", 720)])
+    if c.get("title_image"):
+        derive(c["title_image"], [("-400", 400), ("-600", 600)])
+    base = c["image"]
+    return {"slug": p["slug"], "url": f"/projects/{p['slug']}/", "title": c.get("title") or p["title"],
+            "titleImage": c.get("title_image") or "", "image": base, "position": c.get("position") or "50% 50%",
+            "line": c.get("line") or p.get("summary", ""),
+            "src": base[:-5] + "-card720.webp", "srcset": f"{base[:-5]}-card480.webp 480w, {base[:-5]}-card720.webp 720w",
+            "tsrc": (c["title_image"][:-5] + "-400.webp") if c.get("title_image") else "",
+            "tsrcset": (f"{c['title_image'][:-5]}-400.webp 400w, {c['title_image'][:-5]}-600.webp 600w") if c.get("title_image") else ""}
+
 def load_all():
     items = []
     for f in sorted(CONTENT.glob("*.yml")):
@@ -152,6 +182,8 @@ def main():
     projects = load_all()
     listed = sorted([p for p in projects if not p["slug"].startswith("_")], key=lambda p: p.get("order", 99))
     css_v, js_v = md5(ROOT / "assets/css/project.css"), md5(ROOT / "assets/js/project.js")
+    cards = [c for c in (card_info(x) for x in listed) if c]
+    (ROOT / "assets/js/cards-data.js").write_text("window.PROJECT_CARDS=" + json.dumps(cards, ensure_ascii=False) + ";\n", encoding="utf-8")
     for p in projects:
         hero_src = hero_srcset = hero_wh = None
         if p.get("hero", {}).get("image"):
@@ -160,9 +192,9 @@ def main():
             hero_src = p["hero"]["poster"]
         facts = [{"label": k, "value": v} for k, v in (p.get("facts") or {}).items() if v not in (None, "")]
         i = next((n for n, x in enumerate(listed) if x["slug"] == p["slug"]), None)
-        others = [x for x in listed if x["slug"] != p["slug"] and x.get("thumb")]
+        others = [x for x in listed if x["slug"] != p["slug"] and x.get("card")]
         others.sort(key=lambda x: (x.get("category") != p.get("category"), x.get("order", 99)))
-        others = others[:3]
+        others = [card_info(x) for x in others[:3]]
         blocks = [render_block(b) for b in p.get("blocks", [])]
         article = art_t.render(p=p, facts=facts, blocks=blocks, hero_src=hero_src, hero_srcset=hero_srcset,
                                hero_wh=hero_wh, others=others)
