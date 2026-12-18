@@ -98,7 +98,9 @@ def render_block(b):
             _, _, wh = image_info(i["src"])
             ar = f"{wh[0]/wh[1]:.4f}" if wh else "1"
             out.append(frame(zoom_img(i, "(max-width:700px) 92vw, "+str(1180//cols)+"px"), i, style=f"--ar:{ar}"))
-        return f'<div class="blk blk-gallery">{"".join(out)}</div>'
+        rows = [out[k:k + cols] for k in range(0, len(out), cols)]   # at most `cols` per row; extra images go on the next row
+        rows = ["".join(r) + ('<div class="frm-gap" style="flex:1 1 0"></div>' * (cols - len(r)) if len(rows) > 1 else "") for r in rows]
+        return "".join(f'<div class="blk blk-gallery">{r}</div>' for r in rows)
     if t in ("loop", "loops"):  # silent looping video, no controls (replaces GIFs)
         items = b["items"] if t == "loops" else [b]; out = []
         for i in items:
