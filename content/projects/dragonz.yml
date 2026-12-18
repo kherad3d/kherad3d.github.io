@@ -8,6 +8,7 @@ card:
   title: ""            # text on the card; empty = the project title
   title_image: /assets/projects/oni-genesis-title.webp   # optional logo-style title (a transparent image); used instead of the text
   line: "Two collections of modular, low-poly dragons for a web game."
+  tags: ["Creatures", "Stylized", "Low-poly", "Web game"]   # up to 4 short labels shown on hover
 summary: Two large collections of modular, low-poly stylized dragons for a web game, with interchangeable bodies, outfits and accessories.
 hero:
   image: /assets/projects/dragonz/hero.webp
@@ -36,7 +37,8 @@ blocks:
     glb: /assets/characters/dragonz/dragonz.glb
     env: true
     idle: true
-    look: "off"
+    look: camera
+    seamless: true
     blink: false
     eyes: false
     headMotion: false
@@ -75,7 +77,7 @@ blocks:
     title: Genesis Dragonz
     desc: "The core species. Clean heroic palettes, readable shapes and one strong identity, with a different character in every variation."
   - type: gallery
-    cols: 3
+    cols: 4
     images:
       - {src: /assets/projects/dragonz/genesis-3.webp, alt: Genesis dragon 3}
       - {src: /assets/projects/dragonz/genesis-4.webp, alt: Genesis dragon 4}
@@ -85,12 +87,11 @@ blocks:
       - {src: /assets/projects/dragonz/genesis-8.webp, alt: Genesis dragon 8}
       - {src: /assets/projects/dragonz/genesis-9.webp, alt: Genesis dragon 9}
       - {src: /assets/projects/dragonz/genesis-10.webp, alt: Genesis dragon 10}
-      - {src: /assets/projects/dragonz/genesis-11.webp, alt: Genesis dragon 11}
   - type: text
     title: Oni Dragonz
     desc: "A darker, more intense expansion inspired by Japanese Oni mythology: aggressive forms, masks, horns and armor, with dark and powerful palettes."
   - type: gallery
-    cols: 3
+    cols: 4
     images:
       - {src: /assets/projects/dragonz/oni-2.webp, alt: Oni dragon 2}
       - {src: /assets/projects/dragonz/oni-3.webp, alt: Oni dragon 3}
@@ -100,10 +101,6 @@ blocks:
       - {src: /assets/projects/dragonz/oni-7.webp, alt: Oni dragon 7}
       - {src: /assets/projects/dragonz/oni-8.webp, alt: Oni dragon 8}
       - {src: /assets/projects/dragonz/oni-9.webp, alt: Oni dragon 9}
-      - {src: /assets/projects/dragonz/oni-10.webp, alt: Oni dragon 10}
-      - {src: /assets/projects/dragonz/oni-11.webp, alt: Oni dragon 11}
-      - {src: /assets/projects/dragonz/oni-12.webp, alt: Oni dragon 12}
-      - {src: /assets/projects/dragonz/oni-13.webp, alt: Oni dragon 13}
   - type: text
     title: Asset creation
     desc: "A library of interchangeable parts: multiple heads and horn sets, armor pieces, masks, clothes, color variants and rarity-based traits, each with its own material set."
@@ -112,39 +109,22 @@ blocks:
     tag: "Accessories"
     alt: Accessory collection
   - type: gallery
-    cols: 3
+    cols: 4
     images:
       - {src: /assets/projects/dragonz/oni-15.webp, alt: Oni dragon 15}
       - {src: /assets/projects/dragonz/oni-16.webp, alt: Oni dragon 16}
       - {src: /assets/projects/dragonz/oni-17.webp, alt: Oni dragon 17}
       - {src: /assets/projects/dragonz/oni-18.webp, alt: Oni dragon 18}
-      - {src: /assets/projects/dragonz/oni-19.webp, alt: Oni dragon 19}
-      - {src: /assets/projects/dragonz/oni-20.webp, alt: Oni dragon 20}
-  - type: gallery
-    cols: 3
-    images:
-      - {src: /assets/projects/dragonz/oni-22.webp, alt: Oni dragon 22}
-      - {src: /assets/projects/dragonz/oni-23.webp, alt: Oni dragon 23}
-      - {src: /assets/projects/dragonz/oni-24.webp, alt: Oni dragon 24}
   - type: text
     title: Texturing & look development
     desc: "A PBR workflow adapted to stylized fantasy creatures: hand-painted scale details, markings, edge wear and emissive elements. Genesis stays clean and heroic, Oni goes dark and intense."
   - type: gallery
-    cols: 3
+    cols: 4
     images:
       - {src: /assets/projects/dragonz/oni-25.webp, alt: Oni dragon 25}
       - {src: /assets/projects/dragonz/oni-26.webp, alt: Oni dragon 26}
       - {src: /assets/projects/dragonz/oni-27.webp, alt: Oni dragon 27}
       - {src: /assets/projects/dragonz/oni-28.webp, alt: Oni dragon 28}
-      - {src: /assets/projects/dragonz/oni-29.webp, alt: Oni dragon 29}
-      - {src: /assets/projects/dragonz/oni-30.webp, alt: Oni dragon 30}
-  - type: text
-    title: Final render
-    desc: "Both collections together, rendered as the final key image."
-  - type: image
-    src: /assets/projects/dragonz/render.webp
-    tag: "Final render"
-    alt: Genesis and Oni dragons in a rainy alley
   - type: text
     title: Results & impact
     desc: "A complete stylized creature universe across two major collections, with one consistent visual identity across hundreds of characters. The assets were ready for the web game, social media promotion and animated content, and the production pipeline scales to future expansions. It is one of the most extensive 3D character projects I have led, covering character development, modular asset creation, world-building and the full CGI pipeline."

@@ -163,7 +163,7 @@ def card_info(p):
     base = c["image"]
     return {"slug": p["slug"], "url": f"/projects/{p['slug']}/", "title": c.get("title") or p["title"],
             "titleImage": c.get("title_image") or "", "image": base, "position": c.get("position") or "50% 50%",
-            "line": c.get("line") or p.get("summary", ""),
+            "line": c.get("line") or p.get("summary", ""), "tags": (c.get("tags") or [])[:4],
             "src": base[:-5] + "-card720.webp", "srcset": f"{base[:-5]}-card480.webp 480w, {base[:-5]}-card720.webp 720w",
             "tsrc": (c["title_image"][:-5] + "-400.webp") if c.get("title_image") else "",
             "tsrcset": (f"{c['title_image'][:-5]}-400.webp 400w, {c['title_image'][:-5]}-600.webp 600w") if c.get("title_image") else ""}

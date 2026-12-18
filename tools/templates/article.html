@@ -38,7 +38,7 @@
         <img class="project-cover" src="{{ o.src }}" srcset="{{ o.srcset }}" sizes="(max-width:700px) 92vw, 32vw" style="object-position:{{ o.position }}" alt="" loading="lazy" decoding="async">
         <span class="project-copy">
           <span class="project-title{% if o.titleImage %} has-image has-art{% endif %}">{% if o.titleImage %}<img class="project-title-image" src="{{ o.tsrc }}" srcset="{{ o.tsrcset }}" sizes="180px" alt="" loading="lazy">{% endif %}<span class="project-title-label">{{ o.title }}</span></span>
-          <span class="project-details"><span class="project-details-inner"><span class="project-summary">{{ o.line }}</span></span></span>
+          <span class="project-details"><span class="project-details-inner"><span class="project-summary">{{ o.line }}</span>{% if o.tags %}<span class="project-categories">{% for g in o.tags %}<span>{{ g }}</span>{% endfor %}</span>{% endif %}</span></span>
         </span>
       </a>{% endfor %}
     </div>

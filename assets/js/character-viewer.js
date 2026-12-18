@@ -12,6 +12,7 @@
      framing            "full" | "upper" | "face"
      orbit              drag to turn the camera: full turn around the character (yawLimit 180 = unlimited), pitch limited by pitchUp/pitchDown (degrees), zoomMin/zoomMax (x the framed distance)
      env                true = image-based lighting + key lights for PBR (metal/roughness) models; false = flat hemisphere light (unlit-style models)
+     seamless           true = remove the duplicated last frame of looping clips (fixes a small tick at the loop point)
      variants           [{id,label,required,items:[{label,mesh}]}]  pick-one groups of meshes (e.g. body / outfit); "mesh" is part of the mesh name. required:false adds a "None" button
    A character with only an idle clip just needs { glb, idle:true }. */
 import * as THREE from "./three.js?v=954c1c22";
@@ -109,7 +110,7 @@ class Viewer {
     this.headB = pick(/head/i); this.neckB = pick(/neck/i);
     this.headBase = new THREE.Quaternion(); this.neckBase = new THREE.Quaternion();
     if (this.headB) this.headBase.copy(this.headB.quaternion); if (this.neckB) this.neckBase.copy(this.neckB.quaternion);
-    this.clips = g.animations || []; this.mixer = this.clips.length ? new THREE.AnimationMixer(model) : null; this.action = null;
+    this.clips = g.animations || []; if (C.seamless) this.clips.forEach(c => this.makeSeamless(c)); this.mixer = this.clips.length ? new THREE.AnimationMixer(model) : null; this.action = null;
     if (this.mixer && C.idle) { let i = this.clips.findIndex(c => c.name === C.clip); if (i < 0) i = this.clips.findIndex(c => /idle/i.test(c.name)); this.playClip(i >= 0 ? i : 0); }
     this.initVariants();
     this.frame(); this.setupState(); this.buildBar();
@@ -118,6 +119,18 @@ class Viewer {
     document.addEventListener("visibilitychange", () => this.kick());
     if (C.lipsync && C.lipsync.audio) this.prepareAudio();
     this.clock = new THREE.Clock(); this.ready = true; this.kick();
+  }
+  /* Exported loops often end on a copy of their first frame, so the loop shows that pose twice and "ticks".
+     Drop that last frame, start the clip at time 0 and make the loop one frame step longer. */
+  makeSeamless(clip) {
+    const t0 = clip.tracks.map(t => t.times[0]).reduce((a, b) => Math.min(a, b), Infinity), step = clip.tracks[0].times[1] - clip.tracks[0].times[0];
+    for (const tr of clip.tracks) {
+      const n = tr.times.length, k = tr.values.length / n; if (n < 3) continue;
+      let same = true; for (let i = 0; i < k; i++) if (Math.abs(tr.values[i] - tr.values[(n - 1) * k + i]) > 1e-3) same = false;
+      if (same) { tr.times = tr.times.slice(0, n - 1); tr.values = tr.values.slice(0, (n - 1) * k); }
+      tr.times = tr.times.map(x => x - t0);
+    }
+    clip.resetDuration(); clip.duration += step;
   }
   setupLight(renderer) {
     renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = this.C.exposure || 1;

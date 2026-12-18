@@ -8,6 +8,7 @@ card:
   title: ""            # text on the card; empty = the project title
   title_image: /assets/projects/eldrin-title.webp   # optional logo-style title (a transparent image); used instead of the text
   line: "An armored young knight at a sunset citadel."
+  tags: ["Stylized", "Real-time character", "Game character", "Rigged"]   # up to 4 short labels shown on hover
 summary: An armored young knight at a sunset citadel.
 hero:
   image: /assets/projects/eldrin/hero.webp

@@ -21,3 +21,5 @@
   .project .project-details{grid-template-rows:1fr;opacity:1}
   .project::after{opacity:1}
 }
+.project-categories{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.project-categories span{display:block;color:#f6e6e7;border:1px solid #e1a5b374;border-radius:999px;padding:4px 9px;font-size:.72rem;line-height:1.2;white-space:nowrap;background:#21101790}

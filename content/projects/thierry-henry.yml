@@ -8,6 +8,7 @@ card:
   title: ""            # text on the card; empty = the project title
   title_image: /assets/projects/thierry-henry-title.webp   # optional logo-style title (a transparent image); used instead of the text
   line: "A cinematic football portrait of Thierry Henry."
+  tags: ["Realistic", "Digital human", "Unreal Engine"]   # up to 4 short labels shown on hover
 summary: A realistic digital human of Thierry Henry, built in Character Creator 5.
 hero:
   image: /assets/projects/thierry-henry/hero.webp

@@ -658,7 +658,7 @@ function renderProjectTitle(title, project, compact = false) {
 const list = $("#project-list");
 let lastProject;
 /* the first three cards come from each project's own page file (content/projects/*.yml -> assets/js/cards-data.js) */
-const CARDS = (window.PROJECT_CARDS || []).map((c) => ({name: c.title, slug: c.slug, summary: c.line, cover: c.image, titleImage: c.titleImage, crop: c.position, categories: []}));
+const CARDS = (window.PROJECT_CARDS || []).map((c) => ({name: c.title, slug: c.slug, summary: c.line, cover: c.image, titleImage: c.titleImage, crop: c.position, categories: c.tags || []}));
 (CARDS.length ? CARDS : CONFIG.projects).slice(0, 3).forEach((project, i) => {
   const card = document.createElement(project.slug ? "a" : "button");
   card.className = "project reveal";
@@ -670,10 +670,12 @@ const CARDS = (window.PROJECT_CARDS || []).map((c) => ({name: c.title, slug: c.s
     <span class="project-title" id="project-title-${i}"></span>
     <span class="project-details"><span class="project-details-inner">
       <span class="project-summary" id="project-summary-${i}"></span>
+      <span class="project-categories"></span>
     </span></span>
   </span>`;
   renderProjectTitle(card.querySelector(".project-title"), project, true);
   card.querySelector(".project-summary").textContent = project.summary;
+  card.querySelector(".project-categories").replaceChildren(...(project.categories || []).map((name) => Object.assign(document.createElement("span"), {textContent: name})));
   const img = new Image();
   img.className = "project-cover";
   img.alt = "";
