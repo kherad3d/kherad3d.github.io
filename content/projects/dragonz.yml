@@ -41,6 +41,14 @@ blocks:
     variants:
       - {id: body, label: Body, items: [{label: "Iron Dragon", mesh: Iron_Body}, {label: "Zombie Dragon", mesh: Zombie_Body}]}
       - {id: outfit, label: Outfit, required: false, items: [{label: "Boku Hoodie", mesh: BokuHoodie}, {label: "Samurai Armor", mesh: Samurai}]}
+  - type: loop
+    src: /assets/projects/dragonz/genesis-a.mp4
+    tag: "Genesis"
+    alt: Genesis dragon turntable
+  - type: loop
+    src: /assets/projects/dragonz/oni-a.mp4
+    tag: "Oni"
+    alt: Oni dragon turntable
   - type: text
     title: Built for real-time
     desc: "The collections ran in a web game, so beauty was not enough. Every dragon is low-poly: each body is under 10,000 triangles, and a dragon with its clothes and accessories stays under 15,000."
@@ -60,10 +68,6 @@ blocks:
   - type: text
     title: Genesis Dragonz
     desc: "The core species. Clean heroic palettes, readable shapes and one strong identity, with a different character in every variation."
-  - type: loop
-    src: /assets/projects/dragonz/genesis-a.mp4
-    tag: "Genesis"
-    alt: Genesis dragon turntable
   - type: gallery
     cols: 3
     images:
@@ -76,17 +80,9 @@ blocks:
       - {src: /assets/projects/dragonz/genesis-9.webp, alt: Genesis dragon 9}
       - {src: /assets/projects/dragonz/genesis-10.webp, alt: Genesis dragon 10}
       - {src: /assets/projects/dragonz/genesis-11.webp, alt: Genesis dragon 11}
-  - type: loop
-    src: /assets/projects/dragonz/genesis-b.mp4
-    tag: "Genesis"
-    alt: Genesis dragon turntable
   - type: text
     title: Oni Dragonz
     desc: "A darker, more intense expansion inspired by Japanese Oni mythology: aggressive forms, masks, horns and armor, with dark and powerful palettes."
-  - type: loop
-    src: /assets/projects/dragonz/oni-a.mp4
-    tag: "Oni"
-    alt: Oni dragon turntable
   - type: gallery
     cols: 3
     images:
@@ -102,10 +98,6 @@ blocks:
       - {src: /assets/projects/dragonz/oni-11.webp, alt: Oni dragon 11}
       - {src: /assets/projects/dragonz/oni-12.webp, alt: Oni dragon 12}
       - {src: /assets/projects/dragonz/oni-13.webp, alt: Oni dragon 13}
-  - type: loop
-    src: /assets/projects/dragonz/oni-b.mp4
-    tag: "Oni"
-    alt: Oni dragon turntable
   - type: text
     title: Asset creation
     desc: "A library of interchangeable parts: multiple heads and horn sets, armor pieces, masks, clothes, color variants and rarity-based traits, each with its own material set."
