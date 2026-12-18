@@ -110,6 +110,7 @@ class Viewer {
     this.headB = pick(/head/i); this.neckB = pick(/neck/i);
     this.headBase = new THREE.Quaternion(); this.neckBase = new THREE.Quaternion();
     if (this.headB) this.headBase.copy(this.headB.quaternion); if (this.neckB) this.neckBase.copy(this.neckB.quaternion);
+    this.headAnim = this.headBase.clone(); this.neckAnim = this.neckBase.clone();
     this.clips = g.animations || []; if (C.seamless) this.clips.forEach(c => this.makeSeamless(c)); this.mixer = this.clips.length ? new THREE.AnimationMixer(model) : null; this.action = null;
     if (this.mixer && C.idle) { let i = this.clips.findIndex(c => c.name === C.clip); if (i < 0) i = this.clips.findIndex(c => /idle/i.test(c.name)); this.playClip(i >= 0 ? i : 0); }
     this.initVariants();
@@ -249,8 +250,11 @@ class Viewer {
   }
   tick() {
     const C = this.C, dt = Math.min(this.clock.getDelta(), 0.1), T = this.clock.elapsedTime, audio = this.audio, playing = !audio.paused, HF = 0.75;
-    if (this.headB) this.headB.quaternion.copy(this.headBase); if (this.neckB) this.neckB.quaternion.copy(this.neckBase);
+    /* Undo last frame's look / sway on the head, then let the animation write the bone. Restoring the last *animated* pose (not the
+       bind pose) matters: on the one frame where the loop wraps the mixer writes nothing, and the head used to flash to the bind pose. */
+    if (this.headB) this.headB.quaternion.copy(this.headAnim); if (this.neckB) this.neckB.quaternion.copy(this.neckAnim);
     if (this.mixer) this.mixer.update(dt);
+    if (this.headB) this.headAnim.copy(this.headB.quaternion); if (this.neckB) this.neckAnim.copy(this.neckB.quaternion);
     const tgt = {};
     if (playing) { const t = audio.currentTime, c = this.cues.find(c => t >= c.start && t < c.end); Object.assign(tgt, this.V[c ? c.value : 'X'] || {}); }
     const k = 1 - Math.pow(1 - C.smooth, dt * 60), cur = this.cur;
