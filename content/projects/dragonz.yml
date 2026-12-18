@@ -37,7 +37,7 @@ blocks:
     glb: /assets/characters/dragonz/dragonz.glb
     env: true
     idle: true
-    look: camera
+    look: "off"
     seamless: true
     blink: false
     eyes: false
