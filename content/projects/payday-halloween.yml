@@ -1,0 +1,60 @@
+title: Halloween Outfit Set for PAYDAY 2
+order: 130
+category: Game outfits
+card:
+  image: /assets/projects/payday-halloween/gate.webp
+  position: 50% 50%
+  title: ''
+  line: A skeleton-themed Halloween outfit set for PAYDAY 2, in three color variations.
+  tags:
+  - Game outfits
+  - Halloween
+  - PAYDAY 2
+  - Stylized
+summary: 'A skeleton-themed Halloween outfit set for PAYDAY 2: a long coat, vest, trousers and a masked top hat, in three color variations.'
+hero:
+  image: /assets/projects/payday-halloween/hero.webp
+  position: 50% 50%
+  alt: Three skeleton outfits at a graveyard gate
+facts:
+  Type: Halloween Outfit Set for a Video Game
+  Year: '2026'
+  Scope: Outfit Design, Modeling, Texturing, Game-Ready Optimization
+overview:
+  title: Project overview
+  text:
+  - A Halloween outfit set made for PAYDAY 2. Each outfit is a skeleton-themed suit with a long coat, a vest and trousers, plus a top hat worn over a skull mask.
+  - 'The set comes in three color variations: black, maroon and ivory. The bone pattern is shared, and the colors change the mood of each one.'
+  tasks:
+  - Outfit design
+  - Modeling
+  - Texturing
+  - Optimization
+blocks:
+- type: text
+  title: Three variations
+  desc: The same design in black, maroon and ivory, so players can pick the look they like.
+- type: image
+  src: /assets/projects/payday-halloween/outfits.webp
+  tag: Outfits
+  alt: The three outfit variations
+- type: text
+  title: Headwear
+  desc: Each outfit has its own top hat and a skull mask, with the hat color matching the coat.
+- type: image
+  src: /assets/projects/payday-halloween/hats.webp
+  tag: Hats and masks
+  alt: Top hats with skull masks
+- type: text
+  title: Game-ready mesh
+  desc: The mesh is kept clean and light so it works in the game.
+- type: image
+  src: /assets/projects/payday-halloween/wire.webp
+  tag: Wireframe
+  alt: Outfit wireframe
+- type: text
+  title: Final presentation
+  desc: The three outfits in a moonlit graveyard scene.
+- type: image
+  src: /assets/projects/payday-halloween/gate.webp
+  alt: Skeleton outfits at the gate
