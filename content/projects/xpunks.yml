@@ -35,51 +35,21 @@ overview:
   - Optimization
   - Texturing
 blocks:
-- type: text
-  title: Modular characters
-  desc: Outfits are built from separate pieces that can be mixed freely on each base character, so a small set of assets gives many looks.
 - type: image
-  src: /assets/projects/xpunks/male.webp
-  tag: Male base
-  alt: Male character
-- type: text
-  title: Faces and heads
-  desc: Several heads on the same base, including different hair styles and a clean-shaven option, for variety without extra bodies.
+  src: /assets/projects/xpunks/b1.webp
+  alt: Image 1
 - type: image
-  src: /assets/projects/xpunks/faces.webp
-  tag: Head variations
-  alt: Head variations
+  src: /assets/projects/xpunks/b2.webp
+  alt: Image 2
 - type: image
-  src: /assets/projects/xpunks/afro.webp
-  tag: Hair
-  alt: Hair close-up
-- type: text
-  title: Accessories and headwear
-  desc: A library of hats and head attachments, built with the same texture pipeline so they fit any character.
+  src: /assets/projects/xpunks/b3.webp
+  alt: Image 3
 - type: image
-  src: /assets/projects/xpunks/head.webp
-  tag: Headwear
-  alt: Headwear set
-- type: gallery
-  cols: 2
-  images:
-  - src: /assets/projects/xpunks/hat1.webp
-    alt: Cap
-  - src: /assets/projects/xpunks/hat2.webp
-    alt: Hats
-- type: text
-  title: Gear and clothing
-  desc: Vests and clothing were modeled high poly, retopologized, baked and textured to stay light for mobile.
+  src: /assets/projects/xpunks/b4.webp
+  alt: Image 4
 - type: image
-  src: /assets/projects/xpunks/vest.webp
-  tag: Vest
-  alt: Tactical vest
-- type: text
-  title: Final result
-  desc: 'Three outfits on the same base show how the modular system works: casual, tactical and formal.'
+  src: /assets/projects/xpunks/b5.webp
+  alt: Image 5
 - type: image
-  src: /assets/projects/xpunks/line.webp
-  alt: Three outfit variations
-- type: text
-  title: Responsibilities
-  desc: Lead character artist supervision, base characters, modular clothing and accessories, game-ready topology, UVs and texture pipeline for mobile.
+  src: /assets/projects/xpunks/b7.webp
+  alt: Image 6

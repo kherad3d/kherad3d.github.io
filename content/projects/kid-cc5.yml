@@ -37,75 +37,30 @@ overview:
   - Texturing
   - Rigging
 blocks:
-- type: text
-  title: Started from the head
-  desc: 'The project began with the head: modeling, sculpting and texturing to build a solid foundation. Clean topology, clean geometry and detailed textures keep the face close to the reference.'
-- type: gallery
-  cols: 3
-  images:
-  - src: /assets/projects/kid-cc5/h1.webp
-    tag: Head
-    alt: ''
-  - src: /assets/projects/kid-cc5/h2.webp
-    tag: Head
-    alt: ''
-  - src: /assets/projects/kid-cc5/h3.webp
-    tag: Head and hair
-    alt: ''
-- type: text
-  title: Clothing production
-  desc: 'Every garment was created from scratch: high poly sculpt in Marvelous Designer and ZBrush, retopology, UVs, baking and final textures in Substance Painter. The outfit is fully rigged to the Character
-    Creator skeleton, so cloth deforms cleanly during animation.'
-- type: gallery
-  cols: 2
-  images:
-  - src: /assets/projects/kid-cc5/a1.webp
-    tag: Full body
-    alt: ''
-  - src: /assets/projects/kid-cc5/a2.webp
-    tag: Upper body
-    alt: ''
 - type: image
-  src: /assets/projects/kid-cc5/a3.webp
-  tag: Outfit
-  alt: Character outfit
-- type: text
-  title: Hair creation
-  desc: All hair assets were built from scratch with a hair-card workflow in Blender, handcrafted card by card to get a natural, soft result that works in real time.
-- type: text
-  title: Facial performance
-  desc: A facial test confirms the face works with expressions and speech in iClone.
-- type: loop
-  src: /assets/projects/kid-cc5/facial.mp4
-  tag: Facial test
-  alt: Facial animation test
-- type: text
-  title: Final renders
-  desc: The finished character, prepared in Character Creator 5 and ready for any type of animation.
-- type: gallery
-  cols: 2
-  images:
-  - src: /assets/projects/kid-cc5/r1.webp
-    alt: Portrait
-  - src: /assets/projects/kid-cc5/r4.webp
-    alt: Portrait
-- type: gallery
-  cols: 2
-  images:
-  - src: /assets/projects/kid-cc5/r2.webp
-    alt: Full body
-  - src: /assets/projects/kid-cc5/r3.webp
-    alt: Full body
-- type: gallery
-  cols: 2
-  images:
-  - src: /assets/projects/kid-cc5/r6.webp
-    alt: Portrait
-  - src: /assets/projects/kid-cc5/r7.webp
-    alt: Portrait
+  src: /assets/projects/kid-cc5/b1.webp
+  alt: Image 1
 - type: image
-  src: /assets/projects/kid-cc5/r5.webp
-  alt: Front and side
-- type: text
-  title: Responsibilities
-  desc: Face likeness and morph corrections, clothing from scratch, hair cards, texturing, rigging and weight work, and iClone 8 readiness.
+  src: /assets/projects/kid-cc5/b2.webp
+  alt: Image 2
+- type: image
+  src: /assets/projects/kid-cc5/b3.webp
+  alt: Image 3
+- type: image
+  src: /assets/projects/kid-cc5/b4.webp
+  alt: Image 4
+- type: image
+  src: /assets/projects/kid-cc5/b5.webp
+  alt: Image 5
+- type: image
+  src: /assets/projects/kid-cc5/b6.webp
+  alt: Image 6
+- type: image
+  src: /assets/projects/kid-cc5/b7.webp
+  alt: Image 7
+- type: image
+  src: /assets/projects/kid-cc5/b8.webp
+  alt: Image 8
+- type: image
+  src: /assets/projects/kid-cc5/b9.webp
+  alt: Image 9

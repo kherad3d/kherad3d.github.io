@@ -36,44 +36,22 @@ overview:
   - Animation
   - GLB export
 blocks:
-- type: text
-  title: The instructors
-  desc: Two characters with their own outfits, faces and personality, built in a shared stylized look so they feel like one cast.
+- type: image
+  src: /assets/projects/ai-teachers/b1.webp
+  alt: Image 1
 - type: gallery
   cols: 2
   images:
-  - src: /assets/projects/ai-teachers/f1.webp
-    tag: Female instructor
-    alt: Female instructor
-  - src: /assets/projects/ai-teachers/f3.webp
-    tag: Female instructor, face
-    alt: Female instructor close-up
+  - src: /assets/projects/ai-teachers/b2a.webp
+    alt: Image 2
+  - src: /assets/projects/ai-teachers/b2b.webp
+    alt: Image 2
 - type: gallery
   cols: 3
   images:
-  - src: /assets/projects/ai-teachers/m1.webp
-    tag: Male instructor
-    alt: Male instructor
-  - src: /assets/projects/ai-teachers/m2.webp
-    tag: Male instructor, face
-    alt: Male instructor close-up
-  - src: /assets/projects/ai-teachers/m3.webp
-    tag: Male instructor, back
-    alt: Male instructor, back
-- type: text
-  title: Animations
-  desc: 'Each instructor has the motions a teacher needs: walking, talking and presenting, pointing, whiteboard interaction, excited reactions, instructional motions and general gestures.'
-- type: loop
-  src: /assets/projects/ai-teachers/present.mp4
-  tag: Presenting
-  alt: Teaching animation
-- type: loop
-  src: /assets/projects/ai-teachers/rig.mp4
-  tag: Rig test
-  alt: Rig test
-- type: text
-  title: Built for web and mobile
-  desc: The characters are exported as optimized GLB files that load fast and run in real time inside React-based web apps and on mobile.
-- type: text
-  title: Responsibilities
-  desc: Character design and modeling, clothing, texturing, rigging, animation set and optimized GLB export.
+  - src: /assets/projects/ai-teachers/b30.webp
+    alt: Image 3
+  - src: /assets/projects/ai-teachers/b31.webp
+    alt: Image 3
+  - src: /assets/projects/ai-teachers/b32.webp
+    alt: Image 3

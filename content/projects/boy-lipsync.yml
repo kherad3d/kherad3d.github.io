@@ -36,38 +36,19 @@ overview:
   - Lip sync
   - Optimization
 blocks:
-- type: text
-  title: Design and look
-  desc: A soft, friendly stylized look with large readable eyes, simple clothing and clean materials that keep texture cost low.
-- type: gallery
-  cols: 2
-  images:
-  - src: /assets/projects/boy-lipsync/talk1.webp
-    alt: Boy portrait
-  - src: /assets/projects/boy-lipsync/talk2.webp
-    alt: Boy with blend shape panel
 - type: image
-  src: /assets/projects/boy-lipsync/tex.webp
-  tag: Texture maps
-  alt: Hoodie texture maps
-- type: text
-  title: Body rig
-  desc: A clean body rig with a walk test to confirm deformation around the hoodie and shoulders.
-- type: loop
-  src: /assets/projects/boy-lipsync/walk.mp4
-  tag: Walk test
-  alt: Body rig walk test
-- type: text
-  title: Facial rig and real-time lip sync
-  desc: The face uses ARKit-style blend shapes and visemes, so speech drives mouth shapes in real time.
-- type: loop
-  src: /assets/projects/boy-lipsync/face.mp4
-  tag: Face
-  alt: Face talking test
+  src: /assets/projects/boy-lipsync/b1.webp
+  alt: Image 1
 - type: loop
   src: /assets/projects/boy-lipsync/arkit.mp4
-  tag: ARKit
-  alt: ARKit real-time facial test
-- type: text
-  title: Responsibilities
-  desc: Character design and modeling, texturing and look development, body rigging, facial rig and viseme setup, real-time lip sync and optimization for mobile.
+  tag: ''
+  alt: Animation 2
+- type: image
+  src: /assets/projects/boy-lipsync/b3.webp
+  alt: Image 3
+- type: image
+  src: /assets/projects/boy-lipsync/b4.webp
+  alt: Image 4
+- type: image
+  src: /assets/projects/boy-lipsync/b5.webp
+  alt: Image 5

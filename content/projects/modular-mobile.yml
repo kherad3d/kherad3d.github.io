@@ -13,7 +13,7 @@ card:
   - Hard surface
 summary: 'A fully modular character for a mobile game: an egg-shaped base body with interchangeable helmets, armor pieces and accessories.'
 hero:
-  image: /assets/projects/modular-mobile/hero.webp
+  image: /assets/projects/modular-mobile/b1.webp
   position: 50% 50%
   alt: Modular helmets and characters
 facts:
@@ -34,30 +34,21 @@ overview:
   - UVs
   - Texturing
 blocks:
-- type: text
-  title: Modular kit
-  desc: One base body, many parts. Helmets, armor and attachments all fit the same base.
 - type: image
-  src: /assets/projects/modular-mobile/c.webp
-  tag: Helmets
-  alt: Helmet variations
+  src: /assets/projects/modular-mobile/b1.webp
+  alt: Image 1
 - type: image
-  src: /assets/projects/modular-mobile/d.webp
-  tag: Material variations
-  alt: Helmet material variations
-- type: text
-  title: Retopology and UVs
-  desc: Every piece was retopologized and unwrapped, with consistent UVs so materials can be swapped easily.
+  src: /assets/projects/modular-mobile/b2.webp
+  alt: Image 2
 - type: image
-  src: /assets/projects/modular-mobile/b.webp
-  tag: Retopology
-  alt: Retopology and UV work
-- type: text
-  title: Final presentation
-  desc: The finished characters with different armor and finishes.
+  src: /assets/projects/modular-mobile/b3.webp
+  alt: Image 3
 - type: image
-  src: /assets/projects/modular-mobile/a.webp
-  alt: Characters with different helmets
-- type: text
-  title: Responsibilities
-  desc: Lead character artist supervision, modular system design, high-poly sculpting, retopology, UVs and texturing.
+  src: /assets/projects/modular-mobile/b4.webp
+  alt: Image 4
+- type: image
+  src: /assets/projects/modular-mobile/b5.webp
+  alt: Image 5
+- type: image
+  src: /assets/projects/modular-mobile/b6.webp
+  alt: Image 6

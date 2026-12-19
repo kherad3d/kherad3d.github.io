@@ -36,34 +36,18 @@ overview:
   - Textures
   - Optimization
 blocks:
-- type: text
-  title: Three variations
-  desc: The same design in black, maroon and ivory, so players can pick the look they like.
 - type: image
-  src: /assets/projects/payday-halloween/outfits.webp
-  tag: Outfits
-  alt: The three outfit variations
-- type: text
-  title: Headwear
-  desc: Each outfit has its own top hat and a skull mask, with the hat color matching the coat.
+  src: /assets/projects/payday-halloween/b1.webp
+  alt: Image 1
 - type: image
-  src: /assets/projects/payday-halloween/hats.webp
-  tag: Hats and masks
-  alt: Top hats with skull masks
-- type: text
-  title: Game-ready mesh
-  desc: Clean topology, an optimized polygon count, a proper UV layout and game-ready textures, all matching the studio's requirements and the PAYDAY 2 visual style.
+  src: /assets/projects/payday-halloween/b2.webp
+  alt: Image 2
 - type: image
-  src: /assets/projects/payday-halloween/wire.webp
-  tag: Wireframe
-  alt: Outfit wireframe
-- type: text
-  title: Final presentation
-  desc: The three outfits in a moonlit graveyard scene.
+  src: /assets/projects/payday-halloween/b3.webp
+  alt: Image 3
 - type: image
-  src: /assets/projects/payday-halloween/gate.webp
-  alt: Skeleton outfits at the gate
-- type: text
-  title: Responsibilities
-  desc: Costume modeling, retopology based on studio requirements, UV unwrapping, texture preparation, game-ready optimization, following the official production documentation and preparing the asset for
-    in-game use.
+  src: /assets/projects/payday-halloween/b5.webp
+  alt: Image 4
+- type: image
+  src: /assets/projects/payday-halloween/b6.webp
+  alt: Image 5

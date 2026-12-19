@@ -40,127 +40,49 @@ overview:
   - Lip sync
   - Blueprints
 blocks:
-- type: text
-  title: Character development
-  desc: The face was sculpted in ZBrush with age detail, wrinkles and a strong likeness to the reference, then textured in Substance 3D Painter and brought into MetaHuman Creator. Hair, beard and moustache
-    use strand-based grooms, with several groom options tested on the same face.
-- type: gallery
-  cols: 3
-  images:
-  - src: /assets/projects/don-quixote/face-a.webp
-    tag: Skin, front
-    alt: Face, front
-  - src: /assets/projects/don-quixote/face-b.webp
-    tag: Skin, side
-    alt: Face, side
-  - src: /assets/projects/don-quixote/face-c.webp
-    tag: Groom
-    alt: Face with groom
-- type: gallery
-  cols: 2
-  images:
-  - src: /assets/projects/don-quixote/tex-sheet.webp
-    tag: Facial texturing
-    alt: Facial texturing in Substance Painter
-  - src: /assets/projects/don-quixote/bp.webp
-    tag: Strand grooming
-    alt: Grooming setup
-- type: gallery
-  cols: 2
-  images:
-  - src: /assets/projects/don-quixote/groom-a.webp
-    tag: Groom option 1
-    alt: Groom option 1
-  - src: /assets/projects/don-quixote/groom-b.webp
-    tag: Groom option 2
-    alt: Groom option 2
-- type: text
-  title: Armor and outfit
-  desc: The armor was modeled and sculpted in ZBrush, then optimized for real time with clean topology and skinned to the MetaHuman skeleton, with LODs set up for Unreal. Textures follow a PBR workflow
-    with engraved metal, leather and cloth.
-- type: gallery
-  cols: 2
-  images:
-  - src: /assets/projects/don-quixote/wire-1.webp
-    tag: Topology, front
-    alt: Armor topology, front
-  - src: /assets/projects/don-quixote/wire-2.webp
-    tag: Topology, chest
-    alt: Armor chest topology
-- type: gallery
-  cols: 2
-  images:
-  - src: /assets/projects/don-quixote/wire-3.webp
-    tag: Topology, legs
-    alt: Armor leg topology
-  - src: /assets/projects/don-quixote/wire-4.webp
-    tag: Topology, back
-    alt: Armor topology, back
 - type: image
-  src: /assets/projects/don-quixote/skin-ui.webp
-  tag: Texture set
-  alt: Armor texture maps
-- type: gallery
-  cols: 2
-  images:
-  - src: /assets/projects/don-quixote/hat-a.webp
-    tag: Hat and armor
-    alt: Hat and armor close-up
-  - src: /assets/projects/don-quixote/hat-b.webp
-    tag: Hat and armor
-    alt: Hat and armor close-up, dark
-- type: text
-  title: Animation and facial performance
-  desc: 'A full animation set was created in Blender: idle and speaking, whispering, picking up and returning a telephone, and holding it while talking. Body motion mixes AI-assisted motion capture with
-    manual cleanup and hand-keyed work, and the face is driven by Audio2Face-3D lip sync.'
+  src: /assets/projects/don-quixote/s1.webp
+  alt: Project panel 1
+- type: image
+  src: /assets/projects/don-quixote/s2.webp
+  alt: Project panel 2
+- type: image
+  src: /assets/projects/don-quixote/s3.webp
+  alt: Project panel 3
+- type: image
+  src: /assets/projects/don-quixote/s4.webp
+  alt: Project panel 4
+- type: image
+  src: /assets/projects/don-quixote/s5.webp
+  alt: Project panel 5
+- type: image
+  src: /assets/projects/don-quixote/s6.webp
+  alt: Project panel 6
+- type: image
+  src: /assets/projects/don-quixote/s7.webp
+  alt: Project panel 7
+- type: image
+  src: /assets/projects/don-quixote/s8.webp
+  alt: Project panel 8
+- type: image
+  src: /assets/projects/don-quixote/s9.webp
+  alt: Project panel 9
+- type: image
+  src: /assets/projects/don-quixote/s10.webp
+  alt: Project panel 10
+- type: image
+  src: /assets/projects/don-quixote/s11.webp
+  alt: Project panel 11
+- type: image
+  src: /assets/projects/don-quixote/s12.webp
+  alt: Project panel 12
 - type: loop
-  src: /assets/projects/don-quixote/talking.mp4
-  tag: Talking
-  alt: Talking animation with lip sync
-- type: loop
-  src: /assets/projects/don-quixote/pickup.mp4
-  tag: Phone pickup
-  alt: Telephone pickup test
-- type: loop
-  src: /assets/projects/don-quixote/animset.mp4
+  src: /assets/projects/don-quixote/s13.mp4
   tag: Animation set
   alt: Animation set
-- type: text
-  title: Unreal Engine implementation
-  desc: 'Everything was brought into Unreal Engine 5 and wired with Blueprints: the telephone interaction, prop attachment and cable physics, so the character can pick up the phone, talk and put it back.'
-- type: text
-  title: Final result
-  desc: A fully animated, lip-synced realistic character that works inside Unreal Engine, ready for cinematics or interactive use.
-- type: gallery
-  cols: 2
-  images:
-  - src: /assets/projects/don-quixote/r00.webp
-    alt: Close-up render
-  - src: /assets/projects/don-quixote/r01.webp
-    alt: Close-up render
 - type: image
-  src: /assets/projects/don-quixote/r02.webp
-  alt: Face render
-- type: gallery
-  cols: 2
-  images:
-  - src: /assets/projects/don-quixote/r03.webp
-    alt: Half-body render
-  - src: /assets/projects/don-quixote/cine.webp
-    alt: Cinematic render
-- type: gallery
-  cols: 3
-  images:
-  - src: /assets/projects/don-quixote/r04.webp
-    alt: Full body
-  - src: /assets/projects/don-quixote/r05.webp
-    alt: Full body
-  - src: /assets/projects/don-quixote/r06.webp
-    alt: Full body
+  src: /assets/projects/don-quixote/s14.webp
+  alt: Project panel 14
 - type: image
-  src: /assets/projects/don-quixote/r07.webp
-  alt: Full body render
-- type: text
-  title: Responsibilities
-  desc: Modeling and sculpting, facial likeness, skin and armor texturing, strand-based grooming, retopology, MetaHuman integration, rigging and skinning, motion capture cleanup, hand-keyed animation, Audio2Face-3D
-    lip sync, Unreal Engine implementation, Blueprints, prop interaction, cable physics and LOD setup.
+  src: /assets/projects/don-quixote/s15.webp
+  alt: Project panel 15
