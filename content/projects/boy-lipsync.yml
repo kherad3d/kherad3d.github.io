@@ -1,0 +1,73 @@
+title: Stylized Character for Real-Time Lip Sync
+order: 100
+category: Stylized characters
+card:
+  image: /assets/projects/boy-lipsync/talk1.webp
+  position: 50% 30%
+  title: ''
+  line: A stylized boy built for mobile, with a facial rig and viseme-based real-time lip sync.
+  tags:
+  - Stylized
+  - Lip sync
+  - Mobile
+  - Rigged
+summary: A stylized 3D boy for a mobile app, built in one week with a body rig, an ARKit facial rig and real-time lip sync.
+hero:
+  image: /assets/projects/boy-lipsync/hero.webp
+  position: 50% 30%
+  alt: Stylized boy portrait
+facts:
+  Type: Stylized Character, Real-Time Animation, Mobile Optimization
+  Role: 3D Character Artist and Technical Artist
+  Year: '2026'
+  Duration: 1 Week
+  Tools: Blender, Substance Painter
+  Scope: Design, Modeling, Texturing, Body Rig, Facial Rig, Lip Sync, Optimization
+overview:
+  title: Project overview
+  text:
+  - A stylized 3D boy made for a mobile app with real-time lip sync. The goal was a character that looks friendly, talks believably and runs smoothly on phones.
+  - The work covered design and modeling, PBR texturing, a body rig, a facial rig with visemes and blend shapes, and optimization for real-time use.
+  tasks:
+  - Modeling
+  - Texturing
+  - Body rig
+  - Facial rig
+  - Lip sync
+  - Optimization
+blocks:
+- type: text
+  title: Design and look
+  desc: A soft, friendly stylized look with large readable eyes, simple clothing and clean materials that keep texture cost low.
+- type: gallery
+  cols: 2
+  images:
+  - src: /assets/projects/boy-lipsync/talk1.webp
+    alt: Boy portrait
+  - src: /assets/projects/boy-lipsync/talk2.webp
+    alt: Boy with blend shape panel
+- type: image
+  src: /assets/projects/boy-lipsync/tex.webp
+  tag: Texture maps
+  alt: Hoodie texture maps
+- type: text
+  title: Body rig
+  desc: A clean body rig with a walk test to confirm deformation around the hoodie and shoulders.
+- type: loop
+  src: /assets/projects/boy-lipsync/walk.mp4
+  tag: Walk test
+  alt: Body rig walk test
+- type: text
+  title: Facial rig and real-time lip sync
+  desc: The face uses ARKit-style blend shapes and visemes, so speech drives mouth shapes in real time.
+- type: loop
+  src: /assets/projects/boy-lipsync/face.mp4
+  tag: Face
+  alt: Face talking test
+- type: loop
+  src: /assets/projects/boy-lipsync/arkit.mp4
+  tag: ARKit
+  alt: ARKit real-time facial test
+- type: text
+  title: Responsibilities
+  desc: Character design and modeling, texturing and look development, body rigging, facial rig and viseme setup, real-time lip sync and optimization for mobile.
