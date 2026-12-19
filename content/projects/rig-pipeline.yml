@@ -1,0 +1,97 @@
+title: Real-Time Rigging and Animation Pipeline
+order: 110
+category: Technical art
+card:
+  image: /assets/projects/rig-pipeline/hero.webp
+  position: 50% 50%
+  title: ''
+  line: A production rigging and animation pipeline for stylized characters on a Three.js web platform.
+  tags:
+  - Rigging
+  - Animation
+  - Three.js
+  - Pipeline
+summary: A production pipeline that takes a stylized character from rig to animation, lip sync and GLB export for a real-time Three.js platform.
+hero:
+  image: /assets/projects/rig-pipeline/hero.webp
+  position: 50% 40%
+  alt: Character at a desk
+facts:
+  Type: Rigging and Animation Pipeline for a Web Platform
+  Role: Animator and Technical Artist
+  Year: '2026'
+  Tools: Blender, Quick Magic, Mixamo, Three.js
+  Scope: Rigging, Control Rig, Animation, Retargeting, Facial Animation, Lip Sync, GLB Export
+overview:
+  title: Project overview
+  text:
+  - A production pipeline for stylized characters on a real-time Three.js web platform. It covers an improved client rig, a standardized base skeleton, a Control Rig and a default sitting pose.
+  - Animation mixes hand-keyed work with motion capture that is retargeted and cleaned, along with real-time facial animation and lip sync. Everything exports to GLB and is tested in Three.js.
+  tasks:
+  - Rigging
+  - Control Rig
+  - Animation
+  - Retargeting
+  - Lip sync
+  - GLB export
+blocks:
+- type: text
+  title: Rig and Control Rig
+  desc: The client rig was improved and standardized on one base skeleton, so every character works with the same animations. A Control Rig makes hand-keying fast, and a default sitting pose fits the desk
+    scene.
+- type: gallery
+  cols: 3
+  images:
+  - src: /assets/projects/rig-pipeline/rig1.webp
+    tag: Control rig
+    alt: ''
+  - src: /assets/projects/rig-pipeline/rig2.webp
+    tag: Control rig
+    alt: ''
+  - src: /assets/projects/rig-pipeline/rig3.webp
+    tag: Control rig
+    alt: ''
+- type: text
+  title: Animation
+  desc: Animations are hand-keyed, retargeted from motion capture and cleaned, and client assets are retargeted onto the same skeleton. Desk and keyboard interaction works without clipping.
+- type: loop
+  src: /assets/projects/rig-pipeline/talk.mp4
+  tag: Talking
+  alt: Talking animation
+- type: loop
+  src: /assets/projects/rig-pipeline/typing.mp4
+  tag: Typing
+  alt: Typing animation
+- type: loop
+  src: /assets/projects/rig-pipeline/tapping.mp4
+  tag: Screen tapping
+  alt: Screen tapping animation
+- type: loop
+  src: /assets/projects/rig-pipeline/retarget.mp4
+  tag: Retargeting
+  alt: Retargeted motion capture
+- type: loop
+  src: /assets/projects/rig-pipeline/yoga.mp4
+  tag: Yoga
+  alt: Yoga animation
+- type: loop
+  src: /assets/projects/rig-pipeline/highfive.mp4
+  tag: High five
+  alt: High five animation
+- type: loop
+  src: /assets/projects/rig-pipeline/dance.mp4
+  tag: Dance
+  alt: Dance animation
+- type: loop
+  src: /assets/projects/rig-pipeline/sleep.mp4
+  tag: Sleeping
+  alt: Sleeping animation
+- type: text
+  title: Facial animation and export
+  desc: Real-time facial animation and lip sync run on the same characters. Everything exports to GLB and was tested in Three.js to make sure it plays correctly on the platform.
+- type: image
+  src: /assets/projects/rig-pipeline/cover.webp
+  alt: Character at the desk
+- type: text
+  title: Responsibilities
+  desc: Rigging, Control Rig, hand-key animation, motion capture, retargeting, cleanup, facial animation, real-time lip sync, GLB export and Three.js integration.

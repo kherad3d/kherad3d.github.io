@@ -1,0 +1,79 @@
+title: AI-Powered Characters with Animations
+order: 90
+category: Stylized characters
+card:
+  image: /assets/projects/ai-teachers/duo.webp
+  position: 50% 35%
+  title: ''
+  line: Two stylized AI instructors with a full animation set, exported for web and mobile apps.
+  tags:
+  - Stylized
+  - AI characters
+  - Animation
+  - Web and mobile
+summary: Two stylized AI-driven virtual instructors for an educational app, with a full set of teaching animations, exported as optimized GLB for web and mobile.
+hero:
+  image: /assets/projects/ai-teachers/hero.webp
+  position: 50% 40%
+  alt: Two stylized teacher characters
+facts:
+  Type: AI-Powered Educational Characters with Animations
+  Role: Character Artist
+  Year: '2026'
+  Duration: 1 Month
+  Tools: Character Creator 5, ZBrush, Marvelous Designer, Substance Painter, Blender
+  Scope: Character Design, Clothing, Texturing, Rigging, Animation, GLB Export
+overview:
+  title: Project overview
+  text:
+  - Two AI-driven virtual instructors for an educational app, one male and one female, designed to be friendly, clear and easy to read on screen.
+  - Both start from a Character Creator 5 base. The clothing was made in Marvelous Designer, textured in Substance Painter, and everything was exported as optimized GLB files for React-based web apps and
+    mobile.
+  tasks:
+  - Character design
+  - Clothing
+  - Texturing
+  - Animation
+  - GLB export
+blocks:
+- type: text
+  title: The instructors
+  desc: Two characters with their own outfits, faces and personality, built in a shared stylized look so they feel like one cast.
+- type: gallery
+  cols: 2
+  images:
+  - src: /assets/projects/ai-teachers/f1.webp
+    tag: Female instructor
+    alt: Female instructor
+  - src: /assets/projects/ai-teachers/f3.webp
+    tag: Female instructor, face
+    alt: Female instructor close-up
+- type: gallery
+  cols: 3
+  images:
+  - src: /assets/projects/ai-teachers/m1.webp
+    tag: Male instructor
+    alt: Male instructor
+  - src: /assets/projects/ai-teachers/m2.webp
+    tag: Male instructor, face
+    alt: Male instructor close-up
+  - src: /assets/projects/ai-teachers/m3.webp
+    tag: Male instructor, back
+    alt: Male instructor, back
+- type: text
+  title: Animations
+  desc: 'Each instructor has the motions a teacher needs: walking, talking and presenting, pointing, whiteboard interaction, excited reactions, instructional motions and general gestures.'
+- type: loop
+  src: /assets/projects/ai-teachers/present.mp4
+  tag: Presenting
+  alt: Teaching animation
+- type: loop
+  src: /assets/projects/ai-teachers/rig.mp4
+  tag: Rig test
+  alt: Rig test
+- type: text
+  title: Built for web and mobile
+  desc: The characters are exported as optimized GLB files that load fast and run in real time inside React-based web apps and on mobile.
+- type: text
+  title: Responsibilities
+  desc: Character design and modeling, clothing, texturing, rigging, animation set and optimized GLB export.

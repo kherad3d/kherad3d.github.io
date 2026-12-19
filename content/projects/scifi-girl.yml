@@ -1,0 +1,87 @@
+title: AAA Sci-fi Game Character
+order: 70
+category: Realistic characters
+card:
+  image: /assets/projects/scifi-girl/r1.webp
+  position: 50% 25%
+  title: ''
+  line: A production-ready female sci-fi character with hard-surface armor, detailed skin and a hand-built hair groom.
+  tags:
+  - Sci-fi
+  - Realistic
+  - AAA
+  - Female character
+summary: A production-ready female sci-fi game character combining hard-surface armor and fabric, detailed skin and a hand-built hair groom.
+hero:
+  image: /assets/projects/scifi-girl/hero.webp
+  position: 50% 30%
+  alt: Sci-fi character
+facts:
+  Type: AAA Sci-fi Game Character
+  Role: Lead Character Artist
+  Year: '2026'
+  Duration: 1 Month
+  Tools: ZBrush, Marvelous Designer, Substance Painter, Blender
+  Scope: Sculpting, Retopology, UVs, Texturing, Hair, Presentation
+overview:
+  title: Project overview
+  text:
+  - A production-ready female sci-fi character for a game, built from concept to a finished presentation. The design mixes smooth hard-surface armor with soft fabric and glowing detail.
+  - 'The goal was a believable character: pores and freckles on the skin, readable materials, clean topology and a hair groom that suits the design.'
+  tasks:
+  - Armor
+  - Sculpting
+  - Retopology
+  - UVs
+  - Texturing
+  - Hair
+blocks:
+- type: text
+  title: Character development
+  desc: Hard-surface armor and fabric were designed and sculpted together, then the body was sculpted in ZBrush as a base for a clean game-ready mesh.
+- type: image
+  src: /assets/projects/scifi-girl/high.webp
+  tag: High poly
+  alt: High-poly sculpt
+- type: image
+  src: /assets/projects/scifi-girl/retopo.webp
+  tag: Retopology and UVs
+  alt: Retopology and UV layout
+- type: text
+  title: Armor, face and hair
+  desc: Armor pieces were modeled separately. The face carries pores and freckles from a hand-built skin setup, and the hair groom was made for the design.
+- type: image
+  src: /assets/projects/scifi-girl/armor.webp
+  tag: Armor
+  alt: Armor development
+- type: image
+  src: /assets/projects/scifi-girl/face.webp
+  tag: Face
+  alt: Face development
+- type: image
+  src: /assets/projects/scifi-girl/hair.webp
+  tag: Hair
+  alt: Hair groom
+- type: image
+  src: /assets/projects/scifi-girl/hand.webp
+  tag: Gloves
+  alt: Glove development
+- type: text
+  title: Final presentation
+  desc: The final character, shown in a moody sci-fi environment and in a neutral pose.
+- type: image
+  src: /assets/projects/scifi-girl/r2.webp
+  alt: Character in environment
+- type: gallery
+  cols: 2
+  images:
+  - src: /assets/projects/scifi-girl/r1.webp
+    alt: Front view
+  - src: /assets/projects/scifi-girl/r3.webp
+    alt: A-pose
+- type: image
+  src: /assets/projects/scifi-girl/r4.webp
+  alt: Front and back
+- type: text
+  title: Responsibilities
+  desc: Lead character artist supervision, high-poly sculpting, hard-surface armor, fabric, retopology, UVs, skin and material texturing, hair groom and final presentation.

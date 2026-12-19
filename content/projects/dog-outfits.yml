@@ -1,0 +1,98 @@
+title: Fantasy Dog Outfit Set
+order: 50
+category: Stylized outfits
+card:
+  image: /assets/projects/dog-outfits/render.webp
+  position: 50% 40%
+  title: ''
+  line: A stylized outfit collection for a mobile game, built for clean silhouettes and cloth detail.
+  tags:
+  - Stylized
+  - Outfits
+  - Mobile game
+  - Marvelous Designer
+summary: 'A stylized fantasy outfit collection for a mobile game: hoodies and spiked collars with two variations each, built for readable silhouettes and mobile performance.'
+hero:
+  image: /assets/projects/dog-outfits/hero.webp
+  position: 50% 40%
+  alt: Dog hoodies
+facts:
+  Type: Fantasy Dog Outfit Set for Mobile Game
+  Role: Lead Character Artist
+  Year: '2026'
+  Duration: 2 Weeks
+  Tools: ZBrush, Marvelous Designer, Substance Painter, Blender
+  Scope: Outfit Design, Cloth Sculpting, Game-Ready Optimization, Texturing, Presentation
+overview:
+  title: Project overview
+  text:
+  - A stylized outfit collection for a fantasy dog character in a mobile game. The set has two outfit variations, a hoodie and a spiked collar, designed to read clearly at small sizes while still showing
+    believable cloth folds and stitching.
+  - The focus was silhouette readability, cloth detail, mobile performance and clean topology, with the lead role covering supervision of the work as well as modeling and texturing.
+  tasks:
+  - Outfit design
+  - Cloth sculpting
+  - Optimization
+  - Texturing
+  - Rendering
+blocks:
+- type: text
+  title: Cloth and form
+  desc: Garments were simulated in Marvelous Designer for natural folds, then sculpted in ZBrush to push shape and stylization.
+- type: image
+  src: /assets/projects/dog-outfits/mvl.webp
+  tag: Marvelous Designer
+  alt: Garment base in Marvelous Designer
+- type: image
+  src: /assets/projects/dog-outfits/sculpt.webp
+  tag: ZBrush sculpt
+  alt: Hoodie sculpt
+- type: image
+  src: /assets/projects/dog-outfits/high.webp
+  tag: High poly
+  alt: High-poly hoodies
+- type: text
+  title: Collar and accessories
+  desc: 'The spiked collar adds hard-surface detail to the soft cloth: stitched leather, brass rings and metal spikes.'
+- type: gallery
+  cols: 2
+  images:
+  - src: /assets/projects/dog-outfits/collar-a.webp
+    tag: Collar
+    alt: ''
+  - src: /assets/projects/dog-outfits/collar-b.webp
+    tag: Collar
+    alt: ''
+- type: image
+  src: /assets/projects/dog-outfits/neck.webp
+  tag: Collar sets
+  alt: Collar variations
+- type: text
+  title: Texturing
+  desc: Materials were painted in Substance Painter with stitching, wear and fabric detail, keeping to a mobile-friendly texture budget.
+- type: gallery
+  cols: 2
+  images:
+  - src: /assets/projects/dog-outfits/tex-a.webp
+    tag: Hoodie, grey
+    alt: Textured hoodie
+  - src: /assets/projects/dog-outfits/tex-b.webp
+    tag: Hoodie, grey
+    alt: Textured hoodie, detail
+- type: image
+  src: /assets/projects/dog-outfits/final.webp
+  tag: Hoodie, orange
+  alt: Orange hoodie
+- type: text
+  title: The collection
+  desc: The full set with its color variations, ready for the game.
+- type: image
+  src: /assets/projects/dog-outfits/sets.webp
+  tag: Outfit collection
+  alt: Full collection
+- type: image
+  src: /assets/projects/dog-outfits/render.webp
+  alt: Final presentation render
+- type: text
+  title: Responsibilities
+  desc: Lead artist supervision, 3D outfit modeling, outfit design, stylized cloth sculpting, game-ready optimization, material and texture development and the final presentation renders.

@@ -1,0 +1,69 @@
+title: Halloween Outfit Set for PAYDAY 2
+order: 130
+category: Game outfits
+card:
+  image: /assets/projects/payday-halloween/gate.webp
+  position: 50% 50%
+  title: ''
+  line: A Halloween outfit set for PAYDAY 2, built to the studio's guidelines and used in the game.
+  tags:
+  - Game outfits
+  - Halloween
+  - PAYDAY 2
+  - Stylized
+summary: A Halloween outfit set for PAYDAY 2, built to the studio's technical guidelines and used inside the game.
+hero:
+  image: /assets/projects/payday-halloween/hero.webp
+  position: 50% 50%
+  alt: Three skeleton outfits at a graveyard gate
+facts:
+  Type: Halloween Outfit Set, Game-Ready Costume Design
+  Role: 3D Character Artist
+  Year: '2021'
+  Duration: 2 Weeks
+  Tools: ZBrush, Blender, Marvelous Designer, Substance Painter, Photoshop
+  Scope: Costume Modeling, Retopology, UVs, Texturing, Game-Ready Optimization
+overview:
+  title: Project overview
+  text:
+  - I created a Halloween outfit set for PAYDAY 2, following the studio's official technical documentation for topology, polygon count, UVs, textures and game-ready optimization.
+  - The final asset was prepared for real-time gameplay and used inside the game. The set is a skeleton-themed suit with a long coat, vest, trousers and a top hat over a skull mask, in black, maroon and
+    ivory.
+  tasks:
+  - Costume modeling
+  - Retopology
+  - UVs
+  - Textures
+  - Optimization
+blocks:
+- type: text
+  title: Three variations
+  desc: The same design in black, maroon and ivory, so players can pick the look they like.
+- type: image
+  src: /assets/projects/payday-halloween/outfits.webp
+  tag: Outfits
+  alt: The three outfit variations
+- type: text
+  title: Headwear
+  desc: Each outfit has its own top hat and a skull mask, with the hat color matching the coat.
+- type: image
+  src: /assets/projects/payday-halloween/hats.webp
+  tag: Hats and masks
+  alt: Top hats with skull masks
+- type: text
+  title: Game-ready mesh
+  desc: Clean topology, an optimized polygon count, a proper UV layout and game-ready textures, all matching the studio's requirements and the PAYDAY 2 visual style.
+- type: image
+  src: /assets/projects/payday-halloween/wire.webp
+  tag: Wireframe
+  alt: Outfit wireframe
+- type: text
+  title: Final presentation
+  desc: The three outfits in a moonlit graveyard scene.
+- type: image
+  src: /assets/projects/payday-halloween/gate.webp
+  alt: Skeleton outfits at the gate
+- type: text
+  title: Responsibilities
+  desc: Costume modeling, retopology based on studio requirements, UV unwrapping, texture preparation, game-ready optimization, following the official production documentation and preparing the asset for
+    in-game use.
