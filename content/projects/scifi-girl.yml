@@ -36,52 +36,24 @@ overview:
   - Texturing
   - Hair
 blocks:
-- type: text
-  title: Character development
-  desc: Hard-surface armor and fabric were designed and sculpted together, then the body was sculpted in ZBrush as a base for a clean game-ready mesh.
 - type: image
-  src: /assets/projects/scifi-girl/high.webp
-  tag: High poly
-  alt: High-poly sculpt
+  src: /assets/projects/scifi-girl/b1.webp
+  alt: Image 1
 - type: image
-  src: /assets/projects/scifi-girl/retopo.webp
-  tag: Retopology and UVs
-  alt: Retopology and UV layout
-- type: text
-  title: Armor, face and hair
-  desc: Armor pieces were modeled separately. The face carries pores and freckles from a hand-built skin setup, and the hair groom was made for the design.
+  src: /assets/projects/scifi-girl/b2.webp
+  alt: Image 2
 - type: image
-  src: /assets/projects/scifi-girl/armor.webp
-  tag: Armor
-  alt: Armor development
+  src: /assets/projects/scifi-girl/b3.webp
+  alt: Image 3
 - type: image
-  src: /assets/projects/scifi-girl/face.webp
-  tag: Face
-  alt: Face development
+  src: /assets/projects/scifi-girl/b4.webp
+  alt: Image 4
 - type: image
-  src: /assets/projects/scifi-girl/hair.webp
-  tag: Hair
-  alt: Hair groom
+  src: /assets/projects/scifi-girl/b5.webp
+  alt: Image 5
 - type: image
-  src: /assets/projects/scifi-girl/hand.webp
-  tag: Gloves
-  alt: Glove development
-- type: text
-  title: Final presentation
-  desc: The final character, shown in a moody sci-fi environment and in a neutral pose.
+  src: /assets/projects/scifi-girl/b6.webp
+  alt: Image 6
 - type: image
-  src: /assets/projects/scifi-girl/r2.webp
-  alt: Character in environment
-- type: gallery
-  cols: 2
-  images:
-  - src: /assets/projects/scifi-girl/r1.webp
-    alt: Front view
-  - src: /assets/projects/scifi-girl/r3.webp
-    alt: A-pose
-- type: image
-  src: /assets/projects/scifi-girl/r4.webp
-  alt: Front and back
-- type: text
-  title: Responsibilities
-  desc: Lead character artist supervision, high-poly sculpting, hard-surface armor, fabric, retopology, UVs, skin and material texturing, hair groom and final presentation.
+  src: /assets/projects/scifi-girl/b7.webp
+  alt: Image 7

@@ -36,63 +36,27 @@ overview:
   - Texturing
   - Rendering
 blocks:
-- type: text
-  title: Cloth and form
-  desc: Garments were simulated in Marvelous Designer for natural folds, then sculpted in ZBrush to push shape and stylization.
 - type: image
-  src: /assets/projects/dog-outfits/mvl.webp
-  tag: Marvelous Designer
-  alt: Garment base in Marvelous Designer
+  src: /assets/projects/dog-outfits/b1.webp
+  alt: Image 1
 - type: image
-  src: /assets/projects/dog-outfits/sculpt.webp
-  tag: ZBrush sculpt
-  alt: Hoodie sculpt
+  src: /assets/projects/dog-outfits/b2.webp
+  alt: Image 2
 - type: image
-  src: /assets/projects/dog-outfits/high.webp
-  tag: High poly
-  alt: High-poly hoodies
-- type: text
-  title: Collar and accessories
-  desc: 'The spiked collar adds hard-surface detail to the soft cloth: stitched leather, brass rings and metal spikes.'
-- type: gallery
-  cols: 2
-  images:
-  - src: /assets/projects/dog-outfits/collar-a.webp
-    tag: Collar
-    alt: ''
-  - src: /assets/projects/dog-outfits/collar-b.webp
-    tag: Collar
-    alt: ''
+  src: /assets/projects/dog-outfits/b3.webp
+  alt: Image 3
 - type: image
-  src: /assets/projects/dog-outfits/neck.webp
-  tag: Collar sets
-  alt: Collar variations
-- type: text
-  title: Texturing
-  desc: Materials were painted in Substance Painter with stitching, wear and fabric detail, keeping to a mobile-friendly texture budget.
-- type: gallery
-  cols: 2
-  images:
-  - src: /assets/projects/dog-outfits/tex-a.webp
-    tag: Hoodie, grey
-    alt: Textured hoodie
-  - src: /assets/projects/dog-outfits/tex-b.webp
-    tag: Hoodie, grey
-    alt: Textured hoodie, detail
+  src: /assets/projects/dog-outfits/b4.webp
+  alt: Image 4
 - type: image
-  src: /assets/projects/dog-outfits/final.webp
-  tag: Hoodie, orange
-  alt: Orange hoodie
-- type: text
-  title: The collection
-  desc: The full set with its color variations, ready for the game.
+  src: /assets/projects/dog-outfits/b5.webp
+  alt: Image 5
 - type: image
-  src: /assets/projects/dog-outfits/sets.webp
-  tag: Outfit collection
-  alt: Full collection
+  src: /assets/projects/dog-outfits/b6.webp
+  alt: Image 6
 - type: image
-  src: /assets/projects/dog-outfits/render.webp
-  alt: Final presentation render
-- type: text
-  title: Responsibilities
-  desc: Lead artist supervision, 3D outfit modeling, outfit design, stylized cloth sculpting, game-ready optimization, material and texture development and the final presentation renders.
+  src: /assets/projects/dog-outfits/b7.webp
+  alt: Image 7
+- type: image
+  src: /assets/projects/dog-outfits/b8.webp
+  alt: Image 8
