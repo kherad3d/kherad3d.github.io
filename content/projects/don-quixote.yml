@@ -59,10 +59,10 @@ blocks:
 - type: gallery
   cols: 2
   images:
-  - src: /assets/projects/don-quixote/skin-ui.webp
+  - src: /assets/projects/don-quixote/tex-sheet.webp
     tag: Facial texturing
     alt: Facial texturing in Substance Painter
-  - src: /assets/projects/don-quixote/groom-ui.webp
+  - src: /assets/projects/don-quixote/bp.webp
     tag: Strand grooming
     alt: Grooming setup
 - type: gallery
@@ -97,7 +97,7 @@ blocks:
     tag: Topology, back
     alt: Armor topology, back
 - type: image
-  src: /assets/projects/don-quixote/tex-sheet.webp
+  src: /assets/projects/don-quixote/skin-ui.webp
   tag: Texture set
   alt: Armor texture maps
 - type: gallery
@@ -128,10 +128,6 @@ blocks:
 - type: text
   title: Unreal Engine implementation
   desc: 'Everything was brought into Unreal Engine 5 and wired with Blueprints: the telephone interaction, prop attachment and cable physics, so the character can pick up the phone, talk and put it back.'
-- type: image
-  src: /assets/projects/don-quixote/bp.webp
-  tag: Blueprint
-  alt: Level blueprint for the interaction
 - type: text
   title: Final result
   desc: A fully animated, lip-synced realistic character that works inside Unreal Engine, ready for cinematics or interactive use.
