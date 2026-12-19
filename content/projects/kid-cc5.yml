@@ -26,8 +26,7 @@ facts:
 overview:
   title: Project overview
   text:
-  - A realistic child character built from a single reference image, created in Character Creator 5 and prepared for animation in iClone 8. The goal was a strong likeness and a character that is fully ready
-    to animate.
+  - A realistic child character built from a single reference image, created in Character Creator 5 and prepared for animation in iClone 8. The goal was a strong likeness and a character that is fully ready to animate.
   - The face was shaped from scratch with manual morph corrections, all clothing was made from scratch from high poly to final mesh, and the hair was built by hand with a custom hair-card workflow in Blender.
   tasks:
   - Likeness
@@ -39,28 +38,43 @@ overview:
 blocks:
 - type: image
   src: /assets/projects/kid-cc5/b1.webp
-  alt: Image 1
+  alt: b1
 - type: image
   src: /assets/projects/kid-cc5/b2.webp
-  alt: Image 2
+  alt: b2
 - type: image
   src: /assets/projects/kid-cc5/b3.webp
-  alt: Image 3
+  alt: b3
+- type: text
+  title: Started from head
+  desc: The project began with head modeling, sculpting and texturing to establish a solid and realistic foundation. High quality topology, clean geometry and detailed textures were created to achieve realism and accurate resemblance to the reference.
 - type: image
   src: /assets/projects/kid-cc5/b4.webp
-  alt: Image 4
+  alt: b4
+- type: text
+  title: Clothing production workflow
+  desc: 'From high-poly sculpt to final game mesh: wire frame (final), topology stats, 4K texture maps (base color, normal, roughness, height, AO, metallic) and a close-up final render.'
 - type: image
   src: /assets/projects/kid-cc5/b5.webp
-  alt: Image 5
+  alt: b5
 - type: image
   src: /assets/projects/kid-cc5/b6.webp
-  alt: Image 6
+  alt: b6
+- type: text
+  title: Hair creation workflow
+  desc: 100% handcrafted hair cards created from scratch. All hair assets were completely created from scratch using a hair cards workflow.
 - type: image
   src: /assets/projects/kid-cc5/b7.webp
-  alt: Image 7
+  alt: b7
+- type: text
+  title: Fully rigged for animation
+  desc: 'The entire character, including the outfit, is fully rigged and prepared for animation. Complete outfit rigging: all clothing pieces were fully rigged with correct skin weights and deformation, ensuring clean and realistic movement during animation.'
 - type: image
   src: /assets/projects/kid-cc5/b8.webp
-  alt: Image 8
+  alt: b8
+- type: text
+  title: Final character preview
+  desc: Created and prepared in Character Creator 5. This is the final character, fully created, detailed and optimized in Character Creator 5 and ready for any type of animation.
 - type: image
   src: /assets/projects/kid-cc5/b9.webp
-  alt: Image 9
+  alt: b9

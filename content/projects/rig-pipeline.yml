@@ -37,11 +37,17 @@ overview:
 blocks:
 - type: image
   src: /assets/projects/rig-pipeline/b1.webp
-  alt: Image 1
+  alt: b1
+- type: text
+  title: Character rig and control rig
+  desc: Production-ready rig setup for a reusable character animation pipeline. Front view, 3/4 view and reverse 3/4 view. Blender • Auto-Rig Pro • Rigging / control rig.
 - type: image
   src: /assets/projects/rig-pipeline/b2.webp
-  alt: Image 2
+  alt: b2
+- type: text
+  title: Motion capture workflow
+  desc: 'Retargeting and cleanup for the final production character. Left: raw mocap. Right: retargeted and cleaned up.'
 - type: loop
   src: /assets/projects/rig-pipeline/b3.mp4
-  tag: ''
-  alt: Animation 3
+  tag: Raw mocap to cleanup
+  alt: b3.mp4

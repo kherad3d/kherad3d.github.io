@@ -27,8 +27,7 @@ overview:
   title: Project overview
   text:
   - I created a Halloween outfit set for PAYDAY 2, following the studio's official technical documentation for topology, polygon count, UVs, textures and game-ready optimization.
-  - The final asset was prepared for real-time gameplay and used inside the game. The set is a skeleton-themed suit with a long coat, vest, trousers and a top hat over a skull mask, in black, maroon and
-    ivory.
+  - The final asset was prepared for real-time gameplay and used inside the game. The set is a skeleton-themed suit with a long coat, vest, trousers and a top hat over a skull mask, in black, maroon and ivory.
   tasks:
   - Costume modeling
   - Retopology
@@ -38,16 +37,20 @@ overview:
 blocks:
 - type: image
   src: /assets/projects/payday-halloween/b1.webp
-  alt: Image 1
+  alt: b1
 - type: image
   src: /assets/projects/payday-halloween/b2.webp
-  alt: Image 2
+  alt: b2
 - type: image
   src: /assets/projects/payday-halloween/b3.webp
-  alt: Image 3
+  alt: b3
+- type: youtube
+  id: e7PSqar6AFc
+  alt: PAYDAY 2 Halloween outfit video
+  tag: ''
 - type: image
   src: /assets/projects/payday-halloween/b5.webp
-  alt: Image 4
+  alt: b5
 - type: image
   src: /assets/projects/payday-halloween/b6.webp
-  alt: Image 5
+  alt: b6

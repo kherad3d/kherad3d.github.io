@@ -34,21 +34,27 @@ overview:
   - UVs
   - Texturing
 blocks:
+- type: text
+  title: DD02 character design
+  desc: 'Mobile game project: base model, helmets, armor and accessories.'
 - type: image
   src: /assets/projects/modular-mobile/b1.webp
-  alt: Image 1
+  alt: b1
 - type: image
   src: /assets/projects/modular-mobile/b2.webp
-  alt: Image 2
+  alt: b2
 - type: image
   src: /assets/projects/modular-mobile/b3.webp
-  alt: Image 3
+  alt: b3
 - type: image
   src: /assets/projects/modular-mobile/b4.webp
-  alt: Image 4
+  alt: b4
+- type: text
+  title: High poly modeling
+  desc: All character and accessory assets were meticulously sculpted in high poly to capture every detail and form. High poly modeling, retopology, UV unwrapping and texturing.
 - type: image
   src: /assets/projects/modular-mobile/b5.webp
-  alt: Image 5
+  alt: b5
 - type: image
   src: /assets/projects/modular-mobile/b6.webp
-  alt: Image 6
+  alt: b6

@@ -110,6 +110,11 @@ def render_block(b):
     if t == "video":  # normal video with controls
         v, ar = video_el(b, controls=True)
         return f'<div class="blk blk-video">{frame(v, b).replace(chr(34)+"frm-in"+chr(34), chr(34)+"frm-in wm wm-ctl"+chr(34))}</div>'
+    if t == "youtube":  # YouTube embed (privacy-friendly domain), loads on click
+        yid = esc(b["id"])
+        inner = (f'<div class="yt" style="aspect-ratio:16/9;position:relative;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/{yid}" title="{esc(b.get("alt", "Video"))}" loading="lazy" '
+                 'style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>')
+        return f'<div class="blk blk-video">{frame(inner, b)}</div>'
     if t == "compare":  # before / after slider
         _, _, wh = image_info(b["after"])
         ar = f"{wh[0]}/{wh[1]}" if wh else "16/9"
