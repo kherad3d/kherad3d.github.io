@@ -226,3 +226,17 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .pj-top{font-size:.85rem;color:#d9d3cc;display:inline-flex;gap:8px;align-items:center;padding:8px 0;transition:color .3s}
 .pj-top:hover{color:var(--accent)}
 .embed .pj-foot{display:none}
+
+/* All projects page */
+.all-lead{margin:14px 0 0;max-width:60ch;color:var(--mute,#b9aeb2);font-size:clamp(.98rem,1.2vw,1.1rem);line-height:1.55}
+.all-filters{display:flex;flex-wrap:wrap;gap:8px;padding:clamp(22px,3vw,34px) var(--gutter) 0}
+.all-filters button{appearance:none;cursor:pointer;padding:9px 15px;border:1px solid var(--line-2);border-radius:99px;background:transparent;color:inherit;font:500 .8rem/1 var(--body);letter-spacing:.04em;transition:background .25s,border-color .25s}
+.all-filters button:hover{border-color:#ffffff55}
+.all-filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.all-grid{padding:0 var(--gutter);margin-top:clamp(22px,3vw,36px)}
+.all-grid .project[hidden]{display:none}
+.all-grid .project{aspect-ratio:1.5}
+.all-grid .project-title{font-size:clamp(1.2rem,1.9vw,1.8rem)}
+.all-pj .pj-foot{margin-top:clamp(70px,10vw,140px)}
+@media (max-width:1100px){.all-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.all-grid{grid-template-columns:1fr}}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0a0a">
+<title>All projects · Mohammad Kherad</title>
+<meta name="description" content="Every 3D character and game-art project by Mohammad Kherad: realistic and stylized characters, MetaHumans, outfits, rigging and real-time pipelines.">
+<link rel="canonical" href="{{ site.url }}/projects/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="All projects · Mohammad Kherad">
+<meta property="og:url" content="{{ site.url }}/projects/">
+<link rel="preload" href="/assets/fonts/inter-display-600.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/css/card.css">
+<link rel="stylesheet" href="/assets/css/project.css?v={{ css_v }}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <a class="brand" href="/" aria-label="Kherad, home"><span class="brand-mark"></span>KHERAD</a>
+  <button class="menu-toggle" type="button" aria-label="Menu" aria-controls="main-menu" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  <nav id="main-menu" aria-label="Main">
+    <a href="/projects/" aria-current="page">Projects</a><a href="/#capabilities">Services</a><a href="/#about">About</a><a href="/#contact">Contact</a>
+  </nav>
+  <span class="status"><i></i>Available</span>
+</header>
+<main id="main">
+<article class="pj all-pj">
+  <div class="pj-head">
+    <a class="btn back" href="/"><span class="arrow">←</span> Home</a>
+    <h1>All projects</h1>
+    <p class="all-lead">{{ cards|length }} projects across realistic and stylized characters, digital humans, game outfits and real-time pipelines.</p>
+  </div>
+  <div class="all-filters" role="group" aria-label="Filter projects">
+    <button type="button" class="on" data-tag="">All</button>
+    {% for t in tags %}<button type="button" data-tag="{{ t }}">{{ t }}</button>{% endfor %}
+  </div>
+  <section class="all-grid pj-more-grid" id="all-grid">
+    {% for o in cards %}<a class="project" href="{{ o.url }}" data-tags="{{ o.tags|join('|') }}">
+      <img class="project-cover" src="{{ o.src }}" srcset="{{ o.srcset }}" sizes="(max-width:700px) 92vw, (max-width:1100px) 48vw, 32vw" style="object-position:{{ o.position }}" alt="" loading="{{ 'eager' if loop.index <= 3 else 'lazy' }}" decoding="async">
+      <span class="project-copy">
+        <span class="project-title{% if o.titleImage %} has-image has-art{% endif %}">{% if o.titleImage %}<img class="project-title-image" src="{{ o.tsrc }}" srcset="{{ o.tsrcset }}" sizes="180px" alt="" loading="lazy">{% endif %}<span class="project-title-label">{{ o.title }}</span></span>
+        <span class="project-details"><span class="project-details-inner"><span class="project-summary">{{ o.line }}</span>{% if o.tags %}<span class="project-categories">{% for g in o.tags %}<span>{{ g }}</span>{% endfor %}</span>{% endif %}</span></span>
+      </span>
+    </a>{% endfor %}
+  </section>
+  <footer class="pj-foot">
+    <div class="pj-foot-line">
+      <a class="brand" href="/" aria-label="Kherad, home"><span class="brand-mark"></span>KHERAD</a>
+      <a class="pj-top" href="#main">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</article>
+</main>
+<script src="/assets/js/project.js?v={{ js_v }}" defer></script>
+<script>
+(function(){var bs=[].slice.call(document.querySelectorAll(".all-filters button")),cs=[].slice.call(document.querySelectorAll("#all-grid .project"));
+bs.forEach(function(b){b.addEventListener("click",function(){var t=b.dataset.tag;bs.forEach(function(x){x.classList.toggle("on",x===b)});
+cs.forEach(function(c){c.hidden=!!t&&c.dataset.tags.split("|").indexOf(t)<0})})})})();
+</script>
+</body>
+</html>
