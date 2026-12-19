@@ -1,0 +1,111 @@
+title: Realistic Kid Character
+order: 60
+category: Realistic characters
+card:
+  image: /assets/projects/kid-cc5/r4.webp
+  position: 50% 30%
+  title: ''
+  line: A realistic kid character built in Character Creator 5 and prepared for real-time animation in iClone.
+  tags:
+  - Realistic
+  - Character Creator 5
+  - iClone
+  - Animation-ready
+summary: 'A realistic child character made from a single reference: face, clothing and hair built from scratch and prepared in Character Creator 5 for animation in iClone 8.'
+hero:
+  image: /assets/projects/kid-cc5/hero.webp
+  position: 50% 30%
+  alt: Realistic kid character portrait
+facts:
+  Type: Realistic Kid Character for Real-Time Animation
+  Role: Character Artist
+  Year: '2026'
+  Duration: 1 Month
+  Tools: Character Creator 5, ZBrush, Marvelous Designer, Substance Painter, Blender, iClone 8
+  Scope: Likeness, Clothing, Hair Cards, Rigging, Animation Readiness
+overview:
+  title: Project overview
+  text:
+  - A realistic child character built from a single reference image, created in Character Creator 5 and prepared for animation in iClone 8. The goal was a strong likeness and a character that is fully ready
+    to animate.
+  - The face was shaped from scratch with manual morph corrections, all clothing was made from scratch from high poly to final mesh, and the hair was built by hand with a custom hair-card workflow in Blender.
+  tasks:
+  - Likeness
+  - Face morphs
+  - Clothing
+  - Hair cards
+  - Texturing
+  - Rigging
+blocks:
+- type: text
+  title: Started from the head
+  desc: 'The project began with the head: modeling, sculpting and texturing to build a solid foundation. Clean topology, clean geometry and detailed textures keep the face close to the reference.'
+- type: gallery
+  cols: 3
+  images:
+  - src: /assets/projects/kid-cc5/h1.webp
+    tag: Head
+    alt: ''
+  - src: /assets/projects/kid-cc5/h2.webp
+    tag: Head
+    alt: ''
+  - src: /assets/projects/kid-cc5/h3.webp
+    tag: Head and hair
+    alt: ''
+- type: text
+  title: Clothing production
+  desc: 'Every garment was created from scratch: high poly sculpt in Marvelous Designer and ZBrush, retopology, UVs, baking and final textures in Substance Painter. The outfit is fully rigged to the Character
+    Creator skeleton, so cloth deforms cleanly during animation.'
+- type: gallery
+  cols: 2
+  images:
+  - src: /assets/projects/kid-cc5/a1.webp
+    tag: Full body
+    alt: ''
+  - src: /assets/projects/kid-cc5/a2.webp
+    tag: Upper body
+    alt: ''
+- type: image
+  src: /assets/projects/kid-cc5/a3.webp
+  tag: Outfit
+  alt: Character outfit
+- type: text
+  title: Hair creation
+  desc: All hair assets were built from scratch with a hair-card workflow in Blender, handcrafted card by card to get a natural, soft result that works in real time.
+- type: text
+  title: Facial performance
+  desc: A facial test confirms the face works with expressions and speech in iClone.
+- type: loop
+  src: /assets/projects/kid-cc5/facial.mp4
+  tag: Facial test
+  alt: Facial animation test
+- type: text
+  title: Final renders
+  desc: The finished character, prepared in Character Creator 5 and ready for any type of animation.
+- type: gallery
+  cols: 2
+  images:
+  - src: /assets/projects/kid-cc5/r1.webp
+    alt: Portrait
+  - src: /assets/projects/kid-cc5/r4.webp
+    alt: Portrait
+- type: gallery
+  cols: 2
+  images:
+  - src: /assets/projects/kid-cc5/r2.webp
+    alt: Full body
+  - src: /assets/projects/kid-cc5/r3.webp
+    alt: Full body
+- type: gallery
+  cols: 2
+  images:
+  - src: /assets/projects/kid-cc5/r6.webp
+    alt: Portrait
+  - src: /assets/projects/kid-cc5/r7.webp
+    alt: Portrait
+- type: image
+  src: /assets/projects/kid-cc5/r5.webp
+  alt: Front and side
+- type: text
+  title: Responsibilities
+  desc: Face likeness and morph corrections, clothing from scratch, hair cards, texturing, rigging and weight work, and iClone 8 readiness.
