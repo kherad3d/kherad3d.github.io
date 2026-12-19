@@ -191,6 +191,11 @@ def main():
     css_v, js_v = md5(ROOT / "assets/css/project.css"), md5(ROOT / "assets/js/project.js")
     cards = [c for c in (card_info(x) for x in listed) if c]
     (ROOT / "assets/js/cards-data.js").write_text("window.PROJECT_CARDS=" + json.dumps(cards, ensure_ascii=False) + ";\n", encoding="utf-8")
+    from collections import Counter
+    cnt = Counter(t for c in cards for t in c["tags"])
+    tags = [t for t, n in cnt.most_common() if n >= 2]
+    (OUT / "index.html").write_text(env.get_template("projects.html").render(site=site, cards=cards, tags=tags, css_v=css_v, js_v=js_v), encoding="utf-8")
+    print("built projects/index.html")
     for p in projects:
         hero_src = hero_srcset = hero_wh = None
         if p.get("hero", {}).get("image"):
